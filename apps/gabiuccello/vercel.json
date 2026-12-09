@@ -11,5 +11,25 @@
       "destination": "https://libro.gabiuccello.com",
       "permanent": true
     }
+  ],
+  "headers": [
+    {
+      "source": "/propuestas/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/propuestas",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
   ]
 }
