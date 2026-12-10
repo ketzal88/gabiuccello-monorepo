@@ -4,23 +4,124 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="description" content="Taller de 4 clases para alumnos de 4.º y 5.º año y sus familias: cada participante se lleva un asistente de IA propio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/propuestas/propuestas.css">
 <style>
-.hero h1{font-size:clamp(34px,5.4vw,64px);max-width:960px}
-.txt p{font-size:18px;color:var(--muted);max-width:760px;margin-bottom:18px}
-.cls{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
-.cls h4{font-family:"Inter Tight",sans-serif;font-size:22px;margin:0 0 6px}
-.cls p{color:var(--muted);max-width:760px;margin:0 0 8px}.cls .pr{color:var(--ink)}
-.cls .ex{background:var(--accent-soft);border-radius:10px;padding:10px 14px;display:inline-block;color:var(--ink)}
-.evl{font-size:18px;color:var(--muted);max-width:760px;padding-left:20px}.evl li{margin-bottom:8px}
-@media(max-width:600px){.wrap{padding:0 20px}.cls{grid-template-columns:40px 1fr}}
-</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">Gabi Uccello<span class="dot">.</span></a><span class="mono muted">Taller</span></div></header>
-<section class="hero"><div class="wrap">
+.hero{padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:18px 0 16px}
+.hero .sub{font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--accent);letter-spacing:-.02em;margin-bottom:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pill.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+/* mock del asistente */
+.mock{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -24px rgba(11,13,18,.28);overflow:hidden}
+.mock .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#D5DAE5;display:block}
+.mock .bar .mono{margin-left:auto;color:#8A92A3}
+.mock .body{padding:20px 22px;display:grid;gap:14px}
+.mock .name{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
+.mock .badge{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px}
+.mock .f{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.mock .f .mono{color:var(--accent);font-size:11px;display:block;margin-bottom:4px}
+.mock .f p{font-size:14px;color:var(--muted);line-height:1.45}
+.mock .live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ok);font-weight:600}
+.mock .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.ex-tag{margin-top:10px;font-size:12px;color:#8A92A3;text-align:center}
+/* método */
+.msteps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.mstep{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+.mstep .k{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:500;margin-bottom:16px}
+.mstep h3{font-size:19px;margin-bottom:6px}
+.mstep p{font-size:15px;color:var(--muted)}
+/* clases */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 24px 40px -24px rgba(37,70,245,.35)}
+.card .top2{display:flex;align-items:center;justify-content:space-between}
+.card .big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:56px;line-height:1;color:var(--accent);letter-spacing:-.04em}
+.card .tag{font-size:12px}
+.card h3{font-size:24px;line-height:1.1}
+.card p.d{color:var(--muted);font-size:16px}
+.prac{margin-top:auto;background:var(--surface);border-radius:14px;padding:14px 16px;font-size:15px}
+.prac b{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.take{background:var(--accent);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:500}
+.take b{font-weight:700}
+/* para qué */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:1px solid var(--dline);background:var(--dark2);border-radius:999px;padding:12px 20px;font-size:16px;font-weight:500}
+section.dark h2.t{max-width:760px}
+section.dark p.lead2{color:var(--dmuted);font-size:19px;max-width:640px}
+/* requisitos */
+.reqs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.req{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff}
+.req .ic{font-size:28px;margin-bottom:14px;display:block}
+.req h3{font-size:20px;margin-bottom:6px}
+.req p{color:var(--muted);font-size:16px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.msteps{grid-template-columns:repeat(2,1fr)}.grid2,.reqs{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 20px}.msteps{grid-template-columns:1fr}section.s{padding:72px 0}.card .big{font-size:44px}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Gabi Uccello<span class="dot">.</span></a><span class="mono muted">Taller para el colegio</span></div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+<div>
 <span class="mono dot">4.º y 5.º año y familias · 4 clases</span>
-<h1>Tu primer asistente de IA: qué es, cómo se usa y cómo se configura<span class="dot">.</span></h1>
-<div class="meta"><span class="chip"><b>Profesor</b> Gabriel Uccello</span><span class="chip"><b>Duración</b> 4 clases de 60 a 90 minutos</span><span class="chip"><b>Se llevan</b> Un asistente funcionando</span></div>
+<h1>Tu primer asistente de IA<span class="dot">.</span></h1>
+<p class="sub">Qué es, cómo se usa y cómo se configura.</p>
+<p class="lead">En cuatro clases aprendés a usar la inteligencia artificial y te vas con un asistente propio, armado para lo que elegiste.</p>
+<div class="meta"><span class="chip"><b>Profesor</b> Gabriel Uccello</span><span class="chip"><b>Duración</b> 4 clases de 60 a 90 minutos</span></div>
+<div class="cta-row"><a class="pill blue" href="#clases">Ver las 4 clases</a><a class="pill ghost" href="#requisitos">Qué se necesita</a></div>
+</div>
+<div>
+<div class="mock">
+<div class="bar"><i></i><i></i><i></i><span class="mono">Mi asistente</span></div>
+<div class="body">
+<div class="name"><span class="badge">✦</span>Estudio de Biología</div>
+<div class="f"><span class="mono">Rol</span><p>Sos mi profe particular. Explicás simple y me tomás examen.</p></div>
+<div class="f"><span class="mono">Contexto</span><p>4.º año. Temario y apuntes de la materia cargados.</p></div>
+<div class="f"><span class="mono">Reglas</span><p>No me des la respuesta de entrada. Si no sabés, decilo.</p></div>
+<div class="live">Funcionando · versión 3</div>
+</div>
+</div>
+<p class="ex-tag">Ejemplo de lo que cada uno arma en la clase 3</p>
+</div>
 </div></section>
-<section class="s"><div class="wrap txt"><span class="mono dot eyebrow">De qué se trata</span><p>En cuatro clases, alumnos y familias aprenden qué es la inteligencia artificial, cómo usarla y cómo configurarla, y se llevan un asistente propio para lo que eligieron: estudiar una materia, organizarse, explorar carreras, armar un proyecto, un trabajo o un hobby. Se enseña un método simple que sirve con cualquier herramienta: decir qué se necesita, dar contexto, revisar la respuesta y volver a probar. Al final de la última clase, cada participante tiene su asistente funcionando y una guía de una página para seguir mejorándolo por su cuenta.</p></div></section>
-<section class="s alt"><div class="wrap"><span class="mono dot eyebrow">Las 4 clases</span><div class="cls"><div class="num mono dot">01</div><div><h4>Qué es la IA y para qué la quiero</h4><p>Cómo funciona en simple, qué hace bien y en qué se equivoca. Cada uno elige el "para qué" de su asistente.</p><p class="pr"><b>Práctica.</b> probar una primera consulta sobre su tema y ver qué falla.</p></div></div><div class="cls"><div class="num mono dot">02</div><div><h4>Cómo usarla</h4><p>Los cuatro pasos: decir qué necesito, dar contexto, revisar la respuesta y volver a probar. Cómo detectar cuando inventa.</p><p class="pr"><b>Práctica.</b> mejorar la consulta de la clase 1 con contexto y comparar resultados.</p></div></div><div class="cls"><div class="num mono dot">03</div><div><h4>Cómo configurarla</h4><p>De pedir una vez a armar un asistente reutilizable: rol, instrucciones, reglas, ejemplos y archivos de contexto.</p><p class="pr"><b>Práctica.</b> cada uno construye la primera versión de su asistente.</p></div></div><div class="cls"><div class="num mono dot">04</div><div><h4>Probarlo y seguir evolucionándolo</h4><p>Ajustar el asistente con casos reales, mejorar instrucciones y sumar contexto. Cómo incorporar herramientas nuevas sin empezar de cero. Privacidad y cuidados básicos.</p><p class="pr"><b>Práctica.</b> probar el asistente con tres casos y presentarlo al grupo.</p><p class="ex"><b>Se llevan:</b> su asistente funcionando y una guía de una página para seguir mejorándolo solos.</p></div></div></div></section>
-<section class="s"><div class="wrap"><span class="mono dot eyebrow">Qué se necesita</span><ul class="evl"><li>Una computadora por participante.</li><li>Una cuenta paga de un asistente de IA que permita instrucciones personalizadas (Claude, Grok o Codex, de unos 20 USD mensuales), a cargo de cada participante.</li><li>Edad mínima: 4.º año.</li><li>Sin conocimientos previos.</li></ul></div></section>
+
+<section class="s alt"><div class="wrap">
+<span class="mono dot eyebrow">El método</span>
+<h2 class="t">Cuatro pasos que sirven con cualquier herramienta</h2>
+<div class="msteps">
+<div class="mstep"><div class="k">1</div><h3>Decir qué necesito</h3><p>Un pedido claro y con un objetivo.</p></div>
+<div class="mstep"><div class="k">2</div><h3>Dar contexto</h3><p>Quién soy, para qué lo quiero y con qué material cuento.</p></div>
+<div class="mstep"><div class="k">3</div><h3>Revisar la respuesta</h3><p>Chequear lo que devuelve y detectar cuando inventa.</p></div>
+<div class="mstep"><div class="k">4</div><h3>Volver a probar</h3><p>Ajustar el pedido y comparar con la versión anterior.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="clases"><div class="wrap">
+<span class="mono dot eyebrow">Las 4 clases</span>
+<h2 class="t">De usar la IA a tener tu propio asistente</h2>
+<div class="grid2">
+<div class="card"><div class="top2"><span class="big">01</span><span class="mono muted tag">Clase 1</span></div><h3>Qué es la IA y para qué la quiero</h3><p class="d">Cómo funciona en simple, qué hace bien y en qué se equivoca. Cada uno elige el "para qué" de su asistente.</p><div class="prac"><b>Práctica</b>Probar una primera consulta sobre su tema y ver qué falla.</div></div>
+<div class="card"><div class="top2"><span class="big">02</span><span class="mono muted tag">Clase 2</span></div><h3>Cómo usarla</h3><p class="d">Los cuatro pasos: decir qué necesito, dar contexto, revisar la respuesta y volver a probar. Cómo detectar cuando inventa.</p><div class="prac"><b>Práctica</b>Mejorar la consulta de la clase 1 con contexto y comparar resultados.</div></div>
+<div class="card"><div class="top2"><span class="big">03</span><span class="mono muted tag">Clase 3</span></div><h3>Cómo configurarla</h3><p class="d">De pedir una vez a armar un asistente reutilizable: rol, instrucciones, reglas, ejemplos y archivos de contexto.</p><div class="prac"><b>Práctica</b>Cada uno construye la primera versión de su asistente.</div></div>
+<div class="card"><div class="top2"><span class="big">04</span><span class="mono muted tag">Clase 4</span></div><h3>Probarlo y seguir evolucionándolo</h3><p class="d">Ajustar el asistente con casos reales, mejorar instrucciones y sumar contexto. Cómo incorporar herramientas nuevas sin empezar de cero. Privacidad y cuidados básicos.</p><div class="prac"><b>Práctica</b>Probar el asistente con tres casos y presentarlo al grupo.</div><div class="take"><b>Se llevan:</b> su asistente funcionando y una guía de una página para seguir mejorándolo solos.</div></div>
+</div>
+</div></section>
+
+<section class="s dark"><div class="wrap">
+<span class="mono eyebrow">Tu asistente, tu elección</span>
+<h2 class="t">Cada uno lo arma para lo que le sirve</h2>
+<p class="lead2">En la primera clase elegís el "para qué". Todo el taller se trabaja sobre eso, y es lo que te llevás al final.</p>
+<div class="chips"><span>Estudiar una materia</span><span>Organizarme</span><span>Explorar carreras</span><span>Armar un proyecto</span><span>Un trabajo</span><span>Un hobby</span><span>La casa y la familia</span></div>
+</div></section>
+
+<section class="s" id="requisitos"><div class="wrap">
+<span class="mono dot eyebrow">Qué se necesita</span>
+<h2 class="t">Tres cosas y ganas de probar</h2>
+<div class="reqs">
+<div class="req"><span class="ic">💻</span><h3>Una computadora</h3><p>Una por participante, para trabajar durante la clase.</p></div>
+<div class="req"><span class="ic">✦</span><h3>La cuenta de un asistente de IA</h3><p>Cuenta paga de Claude, Grok o Codex, de unos 20 USD mensuales, a cargo de cada participante.</p></div>
+<div class="req"><span class="ic">🎓</span><h3>Desde 4.º año</h3><p>Sin conocimientos previos de IA ni de tecnología.</p></div>
+</div>
+</div></section>
+
 <footer><div class="wrap"><b>Gabi Uccello<span class="dot">.</span></b><span>Marketing, código e IA. © 2026</span></div></footer>
 </body></html>
