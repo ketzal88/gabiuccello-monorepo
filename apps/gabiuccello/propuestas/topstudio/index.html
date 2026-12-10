@@ -90,6 +90,30 @@ ul.list[style*="grid-template-columns"]{grid-template-columns:1fr!important}
 .dark .mt .m{color:#7F95FF}
 .mt .m{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
 }
+@media(max-width:760px){
+.tm-rp{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.tm-rp span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}
+.tm-v{width:2px;height:26px;background:var(--accent);margin:0 auto;position:relative}
+.tm-v::after{content:"";position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:8px solid var(--accent);border-bottom:0}
+.tm-own{background:#0B0D12;border-radius:16px;padding:16px;text-align:center}
+.tm-own b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;color:#fff;letter-spacing:-.02em}
+.tm-own span{font-size:13px;color:#A3ABBA}
+.tm-sp{position:relative;margin-left:14px;padding-left:26px}
+.tm-sp::before{content:"";position:absolute;left:0;top:-26px;bottom:62px;width:2px;background:var(--accent)}
+.tm-a{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tm-a.hi{border:2px solid var(--accent)}
+.tm-a::before{content:"";position:absolute;left:-26px;top:26px;width:26px;height:2px;background:var(--accent)}
+.tm-a::after{content:"";position:absolute;left:-7px;top:21px;border:5px solid transparent;border-left:8px solid var(--accent);border-right:0}
+.tm-a i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block}
+.tm-a b{font-family:"Inter Tight",sans-serif;font-size:18px;letter-spacing:-.02em;display:block}
+.tm-a span{font-size:13.5px;color:var(--muted);line-height:1.38;display:block;margin-top:2px}
+.fm{display:flex;flex-direction:column;align-items:center}
+.fm-s{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center}
+.fm-s em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:99px;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.fm-s b{font-family:"Inter Tight",sans-serif;font-size:17px;letter-spacing:-.02em}
+.fm-s span{font-size:12px;color:var(--muted);width:100%}
+.fm-s.last{background:var(--accent);border-color:var(--accent)}.fm-s.last b{color:#fff}.fm-s.last em{color:#fff;border-color:#fff}
+}
 @media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#stage{position:static;transform:none!important;width:1280px;height:auto;overflow:visible}.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ui,.bar,.nav{display:none}}
 </style>
 </head>
@@ -142,13 +166,17 @@ ul.list[style*="grid-template-columns"]{grid-template-columns:1fr!important}
 </g>
 <g stroke="#2546F5" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"><path d="M640 460V478" opacity="0"/></g>
 </svg>
-<div class="mob">
-<div class="mt dk"><b>Los dueños</b><span>Administran todo y deciden una vez por mes con tres informes: administración, ventas y marketing.</span></div>
-<div class="mt ac"><div class="m">Área 1</div><b>Franquicias</b><span>Urquiza hoy, las próximas en 2027. Se pagan con caja y tienen venta propia.</span></div>
-<div class="mt"><div class="m">Área 2</div><b>Spillfit propio</b><span>Saavedra y Libertador. Llenar las bandas horarias y retener alumnos.</span></div>
-<div class="mt"><div class="m">Área 3</div><b>Marca de Mariale</b><span>Tu comunidad y tu perfil. Trae gente a Spillfit y a las franquicias.</span></div>
-<div class="mt"><div class="m">Área 4</div><b>Top Studio</b><span>Escuela de danza. Saber cuánto deja de verdad y decidir con eso.</span></div>
-</div>
+<div class="mob tm">
+<div class="tm-rp"><span>Administración</span><span>Ventas</span><span>Marketing</span></div>
+<div class="tm-v"></div>
+<div class="tm-own"><b>Los dueños</b><span>Administran todo y deciden una vez por mes</span></div>
+<div class="tm-v"></div>
+<div class="tm-sp">
+<div class="tm-a"><i>Área 1</i><b>Franquicias</b><span>Urquiza hoy, las próximas en 2027. Se pagan con caja y tienen venta propia.</span></div>
+<div class="tm-a hi"><i>Área 2</i><b>Spillfit propio</b><span>Saavedra y Libertador. Llenar las bandas horarias y retener alumnos.</span></div>
+<div class="tm-a"><i>Área 3</i><b>Marca de Mariale</b><span>Tu comunidad y tu perfil. Trae gente a Spillfit y a las franquicias.</span></div>
+<div class="tm-a"><i>Área 4</i><b>Top Studio</b><span>Escuela de danza. Saber cuánto deja de verdad y decidir con eso.</span></div>
+</div></div>
 
 </div>
 </section>
@@ -239,7 +267,7 @@ ul.list[style*="grid-template-columns"]{grid-template-columns:1fr!important}
 <rect x="950" y="20" width="170" height="64" rx="14" fill="#2546F5"/><text x="1035" y="58" fill="#fff" font-size="16">Firma</text></g>
 <g stroke="#2546F5" stroke-width="2" fill="none" marker-end="url(#a2)"><path d="M164 52H186"/><path d="M354 52H376"/><path d="M544 52H566"/><path d="M734 52H756"/><path d="M924 52H946"/></g>
 </svg>
-<div class="mob"><div class="mt"><div class="m">1</div><b>Formulario recibido</b></div><div class="mt"><div class="m">2</div><b>Calificado</b><span>Zona y capital.</span></div><div class="mt"><div class="m">3</div><b>Reunión informativa</b></div><div class="mt"><div class="m">4</div><b>Visita a Urquiza</b></div><div class="mt"><div class="m">5</div><b>Propuesta enviada</b></div><div class="mt ac"><div class="m">6</div><b>Firma</b></div></div>
+<div class="mob fm"><div class="fm-s" style="width:100%"><em>1</em><b>Formulario recibido</b></div><div class="tm-v"></div><div class="fm-s" style="width:93%"><em>2</em><b>Calificado</b><span>zona y capital</span></div><div class="tm-v"></div><div class="fm-s" style="width:86%"><em>3</em><b>Reunión informativa</b></div><div class="tm-v"></div><div class="fm-s" style="width:79%"><em>4</em><b>Visita a Urquiza</b></div><div class="tm-v"></div><div class="fm-s" style="width:72%"><em>5</em><b>Propuesta enviada</b></div><div class="tm-v"></div><div class="fm-s last" style="width:65%"><em>6</em><b>Firma</b></div></div>
 
 <p class="sub" style="font-size:15.5px;margin-top:6px">Cada etapa tiene su seguimiento por mail y WhatsApp. Así sabemos cuántos interesados hacen falta para cerrar una franquicia.</p>
 </div>
