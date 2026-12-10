@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#05060a;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 #stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#fff}
-.slide{position:absolute;inset:0;padding:60px 80px 60px;display:none;flex-direction:column;color:var(--ink);background:#fff}
+.slide{position:absolute;inset:0;padding:56px 80px 52px;display:none;flex-direction:column;color:var(--ink);background:#fff}
 .slide.on{display:flex}
 .slide.dark{background-color:#0B0D12;color:var(--di);background-image:radial-gradient(520px 320px at 88% 100%,rgba(37,70,245,.5),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
 .slide.light{background:var(--surface)}
@@ -20,36 +20,39 @@ html,body{height:100%;overflow:hidden;background:#05060a;font-family:Inter,syste
 .cover{background-color:#fff;background-image:radial-gradient(560px 380px at 82% 30%,rgba(37,70,245,.22),transparent 70%),linear-gradient(#EEF1F7 1px,transparent 1px),linear-gradient(90deg,#EEF1F7 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;justify-content:center}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.03em}
 h1{font-size:88px;line-height:.98}
-h2{font-size:44px;line-height:1.04;margin-bottom:8px}
-h3{font-size:24px;line-height:1.1}
+h2{font-size:42px;line-height:1.04;margin-bottom:6px}
+h3{font-size:22px;line-height:1.12}
 .mono{font-family:"JetBrains Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
 .dark .mono{color:#7F95FF}.blue .mono{color:#fff}
 .dot{color:var(--accent)}.dark .dot{color:#6680FF}.blue .dot{color:#fff}
 .mut{color:#8A92A3}
-.sub{font-size:19px;color:var(--muted);max-width:780px;margin-top:10px;line-height:1.4}
+.sub{font-size:18px;color:var(--muted);max-width:820px;margin-top:8px;line-height:1.4}
 .dark .sub{color:var(--dm)}.blue .sub{color:#fff}
-.head{margin-bottom:22px}
+.head{margin-bottom:18px}
 .body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-.row{display:flex;gap:18px}
-.card{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 14px 32px rgba(11,13,18,.08);display:flex;flex-direction:column;gap:8px}
-.card p,.card li{font-size:16px;color:var(--muted);line-height:1.45}
+.row{display:flex;gap:16px}
+.card{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 32px rgba(11,13,18,.08);display:flex;flex-direction:column;gap:8px}
+.card p,.card li{font-size:15.5px;color:var(--muted);line-height:1.42}
 .card.hi{border:2px solid var(--accent);box-shadow:0 30px 60px rgba(37,70,245,.24)}
 .card.fill{background:var(--accent);border-color:var(--accent)}
 .card.fill p,.card.fill .mono{color:#fff}
-ul.list{list-style:none;display:grid;gap:8px}
-ul.list li{display:flex;gap:10px}ul.list li::before{content:"→";color:var(--accent)}
+.dcard{background:var(--d2);border:1px solid var(--dl);border-radius:16px;padding:20px;flex:1;display:flex;flex-direction:column;gap:8px}
+.dcard h3{color:var(--di)}.dcard p{color:var(--dm);font-size:15.5px;line-height:1.42}
+ul.list{list-style:none;display:grid;gap:7px}
+ul.list li{display:flex;gap:10px}ul.list li::before{content:"→";color:var(--accent);flex:none}
 .steps{display:grid}
-.st{display:flex;gap:20px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--dl)}
-.st .n{font-family:"JetBrains Mono",monospace;font-size:14px;color:#7F95FF;padding-top:7px;width:30px}
-.st h3{color:var(--di);font-size:26px;margin-bottom:3px}.st p{color:var(--dm);font-size:17px;line-height:1.4}
+.st{display:flex;gap:20px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--dl)}
+.st .n{font-family:"JetBrains Mono",monospace;font-size:14px;color:#7F95FF;padding-top:6px;width:30px;flex:none}
+.st h3{color:var(--di);font-size:24px;margin-bottom:3px}.st p{color:var(--dm);font-size:16.5px;line-height:1.4}
 table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);font-size:15px}
 th{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:var(--surface);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);line-height:1.35}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);line-height:1.35}
 td:first-child{font-weight:600}
 .tbd{font-family:"JetBrains Mono",monospace;font-size:11px;color:#8A92A3;white-space:nowrap}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px;background:rgba(255,255,255,.88)}
+.price{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:64px;letter-spacing:-.04em;line-height:1}
 svg text{font-family:Inter,sans-serif}
-.ui{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8A92A3;pointer-events:none;z-index:3}
+.ui{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8A92A3;pointer-events:none;z-index:3}
 .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);z-index:4;transition:width .25s}
 .nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:9}
 .nav button{width:44px;height:44px;border-radius:99px;border:0;background:#0B0D12;color:#fff;font-size:18px;cursor:pointer;opacity:.7}
@@ -60,23 +63,26 @@ svg text{font-family:Inter,sans-serif}
 <body>
 <div id="stage">
 
+<!-- 1 portada -->
 <section class="slide cover">
 <p class="mono">Propuesta · Diciembre 2026 a mayo 2027</p>
 <h1 style="margin:22px 0 26px">Spillfit y Top Studio.<br><span class="mut">Plan de 6 meses</span><span class="dot">.</span></h1>
 <p class="sub" style="font-size:22px">Pasar de un emprendimiento que funciona a una empresa que se maneja con números.</p>
-<div style="display:flex;gap:12px;margin-top:34px"><span class="chip"><b>Para</b> Mariale</span><span class="chip"><b>De</b> Gabriel Uccello</span><span class="chip"><b>Franquicia propia</b> abre en agosto 2027</span></div>
+<div style="display:flex;gap:12px;margin-top:34px"><span class="chip"><b>Para</b> Mariale</span><span class="chip"><b>De</b> Gabriel Uccello</span><span class="chip"><b>Franquicia propia</b> abre en agosto</span></div>
 </section>
 
+<!-- 2 objetivo -->
 <section class="slide">
 <div class="head"><p class="mono">Objetivo</p><h2>Cada área sabe cuánto entra,<br><span class="mut">cuánto sale y qué hacer el mes siguiente</span><span class="dot">.</span></h2></div>
 <div class="body"><div class="row">
 <div class="card hi"><p class="mono">Cómo arrancamos</p><h3>Por lo que no cuesta plata</h3><p>Subimos la inversión a medida que los números lo justifican.</p></div>
-<div class="card"><p class="mono">Los datos</p><h3>Salen de la charla del 4 de diciembre</h3><p>Los que faltan confirmar van marcados "(a confirmar)" y los validamos con tus registros en la primera semana.</p></div>
+<div class="card"><p class="mono">Los datos</p><h3>Salen de la charla del 4 de diciembre</h3><p>Los que faltan confirmar van marcados "a confirmar" y los validamos con tus registros en la primera semana.</p></div>
 </div></div>
 </section>
 
+<!-- 3 estructura -->
 <section class="slide light">
-<div class="head" style="margin-bottom:4px"><p class="mono">01 · Estructura</p><h2>Cómo queda armada la empresa<span class="dot">.</span></h2></div>
+<div class="head" style="margin-bottom:2px"><p class="mono">01 · Estructura</p><h2>Cómo queda armada la empresa<span class="dot">.</span></h2></div>
 <div class="body">
 <svg viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="Diagrama: los dueños reciben tres informes y debajo hay cuatro áreas">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#2546F5" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
@@ -86,15 +92,14 @@ svg text{font-family:Inter,sans-serif}
 <rect x="740" y="6" width="230" height="52" rx="26" fill="#fff" stroke="#E3E7EF"/><text x="855" y="38" fill="#0B0D12">Informe de marketing</text>
 </g>
 <g stroke="#2546F5" stroke-width="2" fill="none" marker-end="url(#ar)"><path d="M265 58V104Q265 124 300 124H368"/><path d="M560 58V112"/><path d="M855 58V104Q855 124 820 124H752"/></g>
-<text x="560" y="96" text-anchor="middle" font-size="11" fill="#4A5263" font-family="JetBrains Mono" letter-spacing="1.2" dx="62">LOS PRIMEROS 5 DÍAS HÁBILES</text>
 <rect x="370" y="116" width="380" height="96" rx="20" fill="#0B0D12"/>
 <text x="560" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Inter Tight">Los dueños</text>
 <text x="560" y="184" text-anchor="middle" font-size="15" fill="#A3ABBA">Administran todo y deciden una vez por mes</text>
-<g stroke="#2546F5" stroke-width="2" fill="none"><path d="M560 212V250"/><path d="M130 250H990"/></g>
+<g stroke="#2546F5" stroke-width="2" fill="none"><path d="M560 212V250"/><path d="M130 250H895"/></g>
 <g stroke="#2546F5" stroke-width="2" fill="none" marker-end="url(#ar)"><path d="M130 250V292"/><path d="M385 250V292"/><path d="M640 250V292"/><path d="M895 250V292"/></g>
 <g>
 <rect x="10" y="296" width="240" height="164" rx="18" fill="#fff" stroke="#E3E7EF"/><text x="30" y="328" font-size="12" fill="#2546F5" font-family="JetBrains Mono" letter-spacing="1.2">ÁREA 1</text><text x="30" y="358" font-size="22" font-weight="700" font-family="Inter Tight" fill="#0B0D12">Franquicias</text>
-<text font-size="14" fill="#4A5263"><tspan x="30" y="384">Urquiza hoy, las próximas</tspan><tspan x="30" y="403">en 2027. Cada una se paga</tspan><tspan x="30" y="422">con caja de la empresa.</tspan></text>
+<text font-size="14" fill="#4A5263"><tspan x="30" y="384">Urquiza hoy, las próximas</tspan><tspan x="30" y="403">en 2027. Se pagan con caja</tspan><tspan x="30" y="422">y tienen venta propia.</tspan></text>
 <rect x="265" y="296" width="240" height="164" rx="18" fill="#fff" stroke="#2546F5" stroke-width="2"/><text x="285" y="328" font-size="12" fill="#2546F5" font-family="JetBrains Mono" letter-spacing="1.2">ÁREA 2</text><text x="285" y="358" font-size="22" font-weight="700" font-family="Inter Tight" fill="#0B0D12">Spillfit propio</text>
 <text font-size="14" fill="#4A5263"><tspan x="285" y="384">Saavedra y Libertador.</tspan><tspan x="285" y="403">Llenar las bandas horarias</tspan><tspan x="285" y="422">y retener alumnos.</tspan></text>
 <rect x="520" y="296" width="240" height="164" rx="18" fill="#fff" stroke="#E3E7EF"/><text x="540" y="328" font-size="12" fill="#2546F5" font-family="JetBrains Mono" letter-spacing="1.2">ÁREA 3</text><text x="540" y="358" font-size="22" font-weight="700" font-family="Inter Tight" fill="#0B0D12">Marca de Mariale</text>
@@ -102,71 +107,123 @@ svg text{font-family:Inter,sans-serif}
 <rect x="775" y="296" width="240" height="164" rx="18" fill="#fff" stroke="#E3E7EF"/><text x="795" y="328" font-size="12" fill="#2546F5" font-family="JetBrains Mono" letter-spacing="1.2">ÁREA 4</text><text x="795" y="358" font-size="22" font-weight="700" font-family="Inter Tight" fill="#0B0D12">Top Studio</text>
 <text font-size="14" fill="#4A5263"><tspan x="795" y="384">Escuela de danza.</tspan><tspan x="795" y="403">Saber cuánto deja de</tspan><tspan x="795" y="422">verdad y decidir con eso.</tspan></text>
 </g>
+<g stroke="#2546F5" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"><path d="M640 460V478" opacity="0"/></g>
 </svg>
 </div>
 </section>
 
+<!-- 4 marcas -->
 <section class="slide">
-<div class="head"><p class="mono">02 · Marcas</p><h2>Una marca para cada cosa<span class="dot">.</span></h2><p class="sub">Hoy se mezclan en los mismos perfiles. La gente tiene que entender en una frase qué es cada una.</p></div>
+<div class="head"><p class="mono">02 · Marcas</p><h2>Una marca para cada cosa<span class="dot">.</span></h2><p class="sub">Hoy se mezclan en los mismos perfiles y mensajes. La gente tiene que entender en una frase qué es cada una.</p></div>
 <div class="body"><div class="row">
 <div class="card hi"><p class="mono">Spillfit</p><h3>El método que se vende y se franquicia</h3><p>Pilates más fuerza, en grupos chicos por hora (hasta 12 personas, 16 en Spillfit Plus). Es la marca que recibe la pauta.</p></div>
 <div class="card"><p class="mono">Top Studio</p><h3>La escuela de danza</h3><p>Mantiene su público y su comunicación aparte.</p></div>
-<div class="card"><p class="mono">Mariale</p><h3>La cara de las dos</h3><p>Cuenta el método, muestra el detrás de escena y lleva a la clase de prueba o a la landing de franquicias.</p></div>
-</div>
-<p class="sub" style="margin-top:24px;font-size:17px">En enero cerramos juntos la frase de cada una y la probamos con alumnos actuales antes de usarla en anuncios.</p></div>
+<div class="card"><p class="mono">Marca personal de Mariale</p><h3>La cara de las dos</h3><p>Con contenido propio además del fitness: espectáculos, noticias y presencia en streams. Esa audiencia cuenta el método, muestra el detrás de escena y lleva a la clase de prueba o a la landing de franquicias.</p></div>
+</div></div>
 </section>
 
+<!-- 5 sin costo -->
 <section class="slide dark">
-<div class="head"><p class="mono">03 · Primera etapa · Llenar Spillfit</p><h2>Sin costo<span class="dot">.</span></h2></div>
+<div class="head" style="margin-bottom:6px"><p class="mono">03 · Primera etapa · Llenar Spillfit</p><h2>Sin costo<span class="dot">.</span></h2></div>
 <div class="body"><div class="steps">
 <div class="st"><span class="n">01</span><div><h3>Cancelación a 6 horas</h3><p>En todas las sedes, comunicada por WhatsApp y en el lugar.</p></div></div>
-<div class="st"><span class="n">02</span><div><h3>Mapa de bandas horarias</h3><p>Cuántas personas hay en cada hora de cada sede durante dos semanas. Así sabemos qué horarios llenar primero.</p></div></div>
-<div class="st"><span class="n">03</span><div><h3>Página de Facebook vinculada al administrador de anuncios</h3><p>Toda la pauta sale de una sola cuenta y se puede medir.</p></div></div>
+<div class="st"><span class="n">02</span><div><h3>Mapa de bandas horarias</h3><p>Cuántas personas hay en cada hora de cada sede durante dos semanas. Con eso sabemos qué horarios llenar primero.</p></div></div>
+<div class="st"><span class="n">03</span><div><h3>Ordenar toda la estructura digital</h3><p>Mails de cada marca, Business Manager, accesos y permisos, y cuentas de Instagram de Spillfit, Top Studio, tu marca y cada franquicia. Incluye vincular la página de Facebook al administrador de anuncios.</p></div></div>
+<div class="st"><span class="n">04</span><div><h3>Estrategia de comunicación para cada etapa</h3><p>Qué se dice, en qué cuenta y con qué objetivo: verano, llenado de bandas, venta de franquicias, preventa y apertura de la propia.</p></div></div>
 </div></div>
 </section>
 
+<!-- 6 baja -->
 <section class="slide dark">
-<div class="head" style="margin-bottom:8px"><p class="mono">03 · Primera etapa · Llenar Spillfit</p><h2>Inversión baja<span class="dot">.</span></h2></div>
+<div class="head" style="margin-bottom:6px"><p class="mono">03 · Primera etapa · Llenar Spillfit</p><h2>Inversión baja<span class="dot">.</span></h2></div>
 <div class="body"><div class="steps">
-<div class="st"><span class="n">04</span><div><h3>Reservas por WhatsApp</h3><p>Respuestas armadas para consulta, prueba, reserva y cancelación. Después, un bot para lo básico.</p></div></div>
-<div class="st"><span class="n">05</span><div><h3>Web simple</h3><p>Una página por sede con horarios y botón a WhatsApp. El método se explica en redes.</p></div></div>
-<div class="st"><span class="n">06</span><div><h3>CRM</h3><p>Cada consulta con su origen, si vino a la prueba y si se anotó. Se terminan las listas sueltas.</p></div></div>
-<div class="st"><span class="n">07</span><div><h3>Email automatizado</h3><p>Bienvenida, recordatorio después de la clase de prueba y mensaje para quien dejó de venir.</p></div></div>
+<div class="st"><span class="n">05</span><div><h3>Reservas por WhatsApp</h3><p>Respuestas armadas para consulta, prueba, reserva y cancelación. Más adelante, un bot para lo básico.</p></div></div>
+<div class="st"><span class="n">06</span><div><h3>Web simple</h3><p>Una página por sede con horarios y botón a WhatsApp. El método se explica en redes; la web lleva a la consulta o a la clase de prueba.</p></div></div>
+<div class="st"><span class="n">07</span><div><h3>CRM desde cero</h3><p>Elegimos la herramienta y definimos etapas (consulta, prueba agendada, vino, se anotó, se dio de baja) y datos por contacto: sede, horario de interés y origen. Conectamos WhatsApp y el formulario de franquicias. Es la base de los informes.</p></div></div>
+<div class="st"><span class="n">08</span><div><h3>Email automatizado y reseñas</h3><p>Bienvenida, recordatorio después de la prueba y mensaje para quien dejó de venir. En cada contacto pedimos una reseña en Google de la sede (después de la prueba, al primer mes, en los buenos momentos). Sirven como prueba en anuncios y en la landing de franquicias.</p></div></div>
 </div></div>
 </section>
 
+<!-- 7 media -->
 <section class="slide dark">
 <div class="head"><p class="mono">03 · Primera etapa · Llenar Spillfit</p><h2>Inversión media<span class="dot">.</span></h2></div>
-<div class="body"><div class="steps">
-<div class="st"><span class="n">08</span><div><h3>Anuncios por banda horaria</h3><p>Campañas que empujan los horarios con lugar, siempre a WhatsApp o clase de prueba.</p></div></div>
-<div class="st"><span class="n">09</span><div><h3>Bajar el abandono</h3><p>Aviso cuando alguien falta dos semanas seguidas, mensaje personal y encuesta corta a quien se da de baja.</p></div></div>
-<div class="st"><span class="n">10</span><div><h3>Venta adicional</h3><p>Infrarrojo en Saavedra, indumentaria y productos bajo la marca Spillfit y alquiler de horarios libres a entrenadores externos.</p></div></div>
+<div class="body"><div class="row">
+<div class="dcard" style="flex:1.3"><p class="mono">09</p><h3>Anuncios por banda horaria</h3><p>Campañas que empujan los horarios con lugar, siempre a WhatsApp o clase de prueba.</p><p style="color:#fff">Ángulo principal: la demanda. Spillfit es tan pedido que los horarios fuertes están siempre llenos y se liberan pocos lugares. El lugar libre se comunica como oportunidad, no como falta de alumnos.</p></div>
+<div class="dcard"><p class="mono">10</p><h3>Bajar el abandono</h3><p>Aviso cuando alguien falta dos semanas seguidas, llamado o mensaje personal y encuesta corta a quien se da de baja.</p></div>
 </div></div>
 </section>
 
+<!-- 8 venta adicional -->
+<section class="slide dark">
+<div class="head"><p class="mono">03 · Inversión media · 11</p><h2>Venta adicional, de a una<span class="dot">.</span></h2><p class="sub">Ingresos que salen de alumnos que ya tenemos y de horarios vacíos. Cada línea entra al informe mensual y sigue solo si deja margen.</p></div>
+<div class="body"><div class="row">
+<div class="dcard"><p class="mono">Dic · Ene</p><h3>Infrarrojo en Saavedra</h3><p>Servicio suelto en diciembre. En enero, pack con la cuota, ofrecido en la bienvenida y en la renovación.</p></div>
+<div class="dcard"><p class="mono">Marzo</p><h3>Horarios libres</h3><p>Con el mapa de bandas, las horas vacías se alquilan a entrenadores externos con contrato simple y tarifa por hora.</p></div>
+<div class="dcard"><p class="mono">Abr · May</p><h3>Indumentaria Spillfit</h3><p>Abril: diseño y proveedor. Mayo: preventa entre alumnos, sin stock inmovilizado. Después, también en franquicias.</p></div>
+<div class="dcard"><p class="mono">Jun · Jul</p><h3>Productos complementarios</h3><p>Línea Spillfit (por ejemplo, creatina) con proveedor que ya fabrique para terceros. Se ofrece en recepción y por WhatsApp.</p></div>
+</div></div>
+</section>
+
+<!-- 9 oferta -->
 <section class="slide">
 <div class="head"><p class="mono">04 · Oferta y precios</p><h2>A definir juntos<span class="dot">.</span></h2></div>
 <div class="body">
 <table><thead><tr><th>Qué</th><th>Propuesta</th><th>Precio</th></tr></thead><tbody>
-<tr><td>Plan de verano (ene y feb)</td><td>20% de descuento solo para alumnos nuevos, con fecha de cierre y comunicado a tu comunidad</td><td class="tbd">a definir</td></tr>
+<tr><td>Plan de verano (ene y feb)</td><td>20% de descuento solo para alumnos nuevos, con fecha de cierre y comunicado a tu comunidad de Instagram</td><td class="tbd">a definir</td></tr>
 <tr><td>Pago semestral o anual</td><td>Descuento por pagar adelantado; mejora la caja y reduce las bajas</td><td class="tbd">a definir</td></tr>
-<tr><td>Tarifa de tarde</td><td>Precio especial solo para bandas de tarde con lugar</td><td class="tbd">a definir</td></tr>
+<tr><td>Tarifa de tarde</td><td>Precio especial solo para bandas de tarde con lugar, sin que los alumnos de tarifa plena puedan pasarse</td><td class="tbd">a definir</td></tr>
 <tr><td>Cancelación a 6 horas</td><td>La clase cancelada fuera de plazo se cuenta como tomada</td><td>sin costo</td></tr>
 <tr><td>Infrarrojo (Saavedra)</td><td>Servicio adicional, también en pack con la cuota</td><td class="tbd">a definir</td></tr>
 </tbody></table>
-<p class="sub" style="margin-top:18px;font-size:16px">Toda promoción tiene fecha de inicio y de fin, y es para gente nueva o para llenar un horario puntual. Nunca un descuento general.</p></div>
+<p class="sub" style="margin-top:16px;font-size:16px">Toda promoción tiene fecha de inicio y de fin, y es para gente nueva o para llenar un horario puntual. Nunca un descuento general.</p></div>
 </section>
 
+<!-- 10 franquicias: embudo -->
 <section class="slide light">
-<div class="head"><p class="mono">05 · Franquicias</p><h2>Cómo vender la próxima<span class="dot">.</span></h2></div>
-<div class="body"><div class="row" style="flex-wrap:wrap">
-<div class="card" style="flex:1 1 440px"><p class="mono">01</p><h3>Landing con formulario</h3><p>Qué es Spillfit, qué incluye y un formulario con zona, capital y plazo. Cada respuesta entra al CRM.</p></div>
-<div class="card" style="flex:1 1 440px"><p class="mono">02</p><h3>Lives</h3><p>Con vos contando el método y la experiencia de Urquiza, para llevar a quienes ya te siguen al formulario.</p></div>
-<div class="card" style="flex:1 1 440px"><p class="mono">03</p><h3>Caso Urquiza</h3><p>Inaugurada el 15 de octubre, de 180 a 190 personas en el primer mes y medio (a confirmar). Es la prueba principal.</p></div>
-<div class="card fill" style="flex:1 1 440px"><p class="mono">04 · Meta 2027</p><h3 style="color:#fff">2 o 3 externas y 1 propia en agosto</h3><p>Zonas como Escobar o Tigre. La propia se financia con caja de la empresa.</p></div>
+<div class="head" style="margin-bottom:6px"><p class="mono">05 · Franquicias</p><h2>Meta 2027<span class="dot">.</span></h2></div>
+<div class="row" style="margin-bottom:14px">
+<div class="card fill" style="flex:1"><p class="mono">Externas</p><h3 style="color:#fff">2 o 3 franquicias</h3></div>
+<div class="card fill" style="flex:1"><p class="mono">Propia · abre en agosto</p><h3 style="color:#fff">1 en Escobar o Tigre</h3></div>
+</div>
+<div class="body">
+<p class="mono" style="margin-bottom:8px">Landing con formulario y embudo propio en el CRM</p>
+<svg viewBox="0 0 1120 120" width="1120" height="120" role="img" aria-label="Embudo de franquicias en seis etapas">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#2546F5" stroke-width="1.6"/></marker></defs>
+<g font-size="14" font-weight="600" text-anchor="middle" fill="#0B0D12">
+<rect x="0" y="20" width="162" height="64" rx="14" fill="#fff" stroke="#E3E7EF"/><text x="81" y="48">Formulario</text><text x="81" y="68">recibido</text>
+<rect x="190" y="20" width="162" height="64" rx="14" fill="#fff" stroke="#E3E7EF"/><text x="271" y="48">Calificado</text><text x="271" y="68" font-weight="400" font-size="12" fill="#4A5263">zona y capital</text>
+<rect x="380" y="20" width="162" height="64" rx="14" fill="#fff" stroke="#E3E7EF"/><text x="461" y="48">Reunión</text><text x="461" y="68">informativa</text>
+<rect x="570" y="20" width="162" height="64" rx="14" fill="#fff" stroke="#E3E7EF"/><text x="651" y="48">Visita</text><text x="651" y="68">a Urquiza</text>
+<rect x="760" y="20" width="162" height="64" rx="14" fill="#fff" stroke="#E3E7EF"/><text x="841" y="48">Propuesta</text><text x="841" y="68">enviada</text>
+<rect x="950" y="20" width="170" height="64" rx="14" fill="#2546F5"/><text x="1035" y="58" fill="#fff" font-size="16">Firma</text></g>
+<g stroke="#2546F5" stroke-width="2" fill="none" marker-end="url(#a2)"><path d="M164 52H186"/><path d="M354 52H376"/><path d="M544 52H566"/><path d="M734 52H756"/><path d="M924 52H946"/></g>
+</svg>
+<p class="sub" style="font-size:15.5px;margin-top:6px">Cada etapa tiene su seguimiento por mail y WhatsApp. Así sabemos cuántos interesados hacen falta para cerrar una franquicia.</p>
+</div>
+</section>
+
+<!-- 11 lives y casos -->
+<section class="slide">
+<div class="head"><p class="mono">05 · Franquicias</p><h2>Lives y casos de las dos aperturas<span class="dot">.</span></h2></div>
+<div class="body"><div class="row">
+<div class="card"><p class="mono">Lives</p><h3>Con vos contando el método</h3><p>Y las aperturas de Urquiza y Libertador, para mover a quienes ya te siguen hacia el formulario.</p></div>
+<div class="card hi"><p class="mono">Caso Urquiza</p><h3>Cómo funciona una franquicia</h3><p>Inaugurada el 15 de octubre. De 180 a 190 personas en el primer mes y medio.</p></div>
+<div class="card"><p class="mono">Caso Libertador</p><h3>Cómo arranca una sede desde cero</h3><p>La sede propia más nueva, con el método y la marca. Las dos aperturas son la prueba principal para los próximos franquiciados.</p></div>
 </div></div>
 </section>
 
+<!-- 12 franquicia propia -->
+<section class="slide light">
+<div class="head" style="margin-bottom:10px"><p class="mono">05 · Franquicia propia · Escobar o Tigre</p><h2>Plan de preventa<span class="dot">.</span></h2><p class="sub" style="margin-top:4px;font-size:16.5px">Se financia con caja de la empresa. Búsqueda de local en abril, local cerrado en mayo, hacen falta al menos 60 personas para arrancar. Obra y habilitación se confirman cuando haya local.</p></div>
+<div class="body"><div class="row">
+<div class="card"><p class="mono">1 · Mayo</p><h3>Lista de espera</h3><p>Página de la sede con formulario, anuncios a la zona y difusión en tu comunidad. Cada inscripto entra al CRM con su horario de interés: armamos la grilla con demanda real.</p></div>
+<div class="card hi"><p class="mono">2 · Junio</p><h3>Oferta de fundadores</h3><p>Cupos limitados, precio de fundador, prioridad de horario y fecha de cierre. Se asegura con seña o primer mes adelantado.</p></div>
+<div class="card"><p class="mono">3 · Jun y Jul</p><h3>Presencia en la zona</h3><p>Clases abiertas al aire libre, visitas a la obra y alianzas con comercios y gimnasios del barrio.</p></div>
+<div class="card"><p class="mono">4 · Semanal</p><h3>Seguimiento</h3><p>Inscriptos, señas y fundadores contra la meta de 60. Si a mediados de julio no llegamos, reforzamos pauta y zona antes de mover la fecha.</p></div>
+</div></div>
+</section>
+
+<!-- 13 reportes -->
 <section class="slide">
 <div class="head"><p class="mono">06 · Reportes</p><h2>Tres informes por mes para los dueños<span class="dot">.</span></h2><p class="sub">Una página por área, los primeros 5 días hábiles. Cierran con tres renglones: qué hacemos, qué decidimos, qué falta.</p></div>
 <div class="body"><div class="row">
@@ -176,73 +233,91 @@ svg text{font-family:Inter,sans-serif}
 </div></div>
 </section>
 
+<!-- 14 caja -->
 <section class="slide light">
-<div class="head" style="margin-bottom:12px"><p class="mono">07 · Caja</p><h2>Caja a 6 meses<span class="dot">.</span></h2></div>
+<div class="head" style="margin-bottom:8px"><p class="mono">07 · Caja</p><h2>Caja a 6 meses<span class="dot">.</span></h2></div>
 <div class="body">
-<ul class="list" style="font-size:16px;color:var(--muted);margin-bottom:16px;grid-template-columns:1fr 1fr;gap:6px 28px">
-<li>Los ingresos cubren primero sueldos, alquileres, anuncios y equipo.</li><li>Lo que sobra queda en la empresa.</li>
-<li>Las franquicias nuevas se financian con caja de la empresa.</li><li>Cada área tiene su planilla; el contador ordena monotributo y colaboradores.</li></ul>
-<table><thead><tr><th>Concepto</th><th>Dic</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th></tr></thead><tbody>
+<ul class="list" style="font-size:14.5px;color:var(--muted);margin-bottom:12px;grid-template-columns:1fr 1fr;gap:6px 26px;line-height:1.38">
+<li>Los ingresos cubren primero sueldos, alquileres, anuncios, equipo y un retiro fijo mensual de los dueños para gastos personales, el mismo monto y fecha todos los meses.</li>
+<li>Lo que sobra queda en la empresa, en una cuenta aparte de la operativa: reserva para la franquicia propia y los imprevistos.</li>
+<li>Las franquicias nuevas se financian con caja de la empresa, no con aportes sueltos.</li>
+<li>Cada área tiene su planilla; el contador ordena monotributo y colaboradores.</li></ul>
+<table style="font-size:13.5px"><thead><tr><th>Concepto</th><th>Dic</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th></tr></thead><tbody>
 <tr><td>Ingresos Spillfit (por sede)</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
 <tr><td>Ingresos Top Studio</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
 <tr><td>Ingresos franquicias</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
 <tr><td>Sueldos, alquileres, anuncios y equipo</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
-<tr><td>Reserva para franquicia propia</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
+<tr><td>Retiro de los dueños</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
+<tr><td>Reserva franquicia propia</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td><td class="tbd">a definir</td></tr>
 </tbody></table>
-<p class="sub" style="margin-top:12px;font-size:15px">La completamos en diciembre con tus registros de ingresos y egresos.</p></div>
+<p class="sub" style="margin-top:8px;font-size:14px">La completamos en diciembre con tus registros de ingresos y egresos.</p></div>
 </section>
 
+<!-- 15 cronograma -->
 <section class="slide dark">
-<div class="head" style="margin-bottom:2px"><p class="mono">08 · Cronograma</p><h2>Diciembre a agosto<span class="dot">.</span></h2></div>
+<div class="head" style="margin-bottom:0"><p class="mono">08 · Cronograma</p><h2>Diciembre a agosto<span class="dot">.</span></h2></div>
 <div class="body">
-<svg viewBox="0 0 1120 450" width="1120" height="450" role="img" aria-label="Cronograma de diciembre 2026 a agosto 2027">
+<svg viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="Cronograma de diciembre 2026 a agosto 2027">
 <g font-family="JetBrains Mono" font-size="12" fill="#A3ABBA" text-anchor="middle" letter-spacing="1">
-<text x="365" y="16">DIC</text><text x="445" y="16">ENE</text><text x="525" y="16">FEB</text><text x="605" y="16">MAR</text><text x="685" y="16">ABR</text><text x="765" y="16">MAY</text><text x="845" y="16">JUN</text><text x="925" y="16">JUL</text><text x="1005" y="16" fill="#9DB0FF">AGO</text></g>
-<g stroke="#262B37"><path d="M325 26V440M405 26V440M485 26V440M565 26V440M645 26V440M725 26V440M805 26V440M885 26V440M965 26V440M1045 26V440"/></g>
-<rect x="725" y="26" width="80" height="414" fill="#2546F5" opacity=".12"/>
-<g font-size="14" fill="#F2F4F7" font-weight="500">
-<text x="0" y="52">Cancelación, plan de verano, infrarrojo</text>
-<text x="0" y="90">Posicionamiento de las tres marcas</text>
-<text x="0" y="128">Mapa de bandas, WhatsApp y CRM</text>
-<text x="0" y="166">Web por sede y email automatizado</text>
-<text x="0" y="204">Anuncios por banda horaria</text>
-<text x="0" y="242">Tarifa de tarde y venta adicional</text>
-<text x="0" y="280">Landing y lives de franquicias</text>
-<text x="0" y="318">Búsqueda de local (franquicia propia)</text>
-<text x="0" y="356">Obra, habilitación y preventa</text>
-<text x="0" y="394">Apertura franquicia propia</text>
-<text x="0" y="432">Informes mensuales para los dueños</text></g>
+<text x="365" y="14">DIC</text><text x="445" y="14">ENE</text><text x="525" y="14">FEB</text><text x="605" y="14">MAR</text><text x="685" y="14">ABR</text><text x="765" y="14">MAY</text><text x="845" y="14">JUN</text><text x="925" y="14">JUL</text><text x="1005" y="14" fill="#9DB0FF">AGO</text></g>
+<g stroke="#262B37"><path d="M325 24V436M405 24V436M485 24V436M565 24V436M645 24V436M725 24V436M805 24V436M885 24V436M965 24V436M1045 24V436"/></g>
+<rect x="965" y="24" width="80" height="412" fill="#2546F5" opacity=".14"/>
+<g font-size="13.5" fill="#F2F4F7" font-weight="500">
+<text x="0" y="50">Cancelación, verano, infrarrojo, digital</text>
+<text x="0" y="84">Marcas y estrategia de comunicación</text>
+<text x="0" y="118">Mapa de bandas, WhatsApp, CRM, web</text>
+<text x="0" y="152">Email y landing de franquicias</text>
+<text x="0" y="186">Anuncios por banda horaria</text>
+<text x="0" y="220">Tarifa de tarde y alquiler de horarios</text>
+<text x="0" y="254">Lives, casos y búsqueda de local</text>
+<text x="0" y="288">Indumentaria Spillfit</text>
+<text x="0" y="322">Local cerrado y lista de espera</text>
+<text x="0" y="356">Obra, fundadores y productos</text>
+<text x="0" y="390">Apertura franquicia propia</text>
+<text x="0" y="424">Informes mensuales para los dueños</text></g>
 <g fill="#6680FF">
-<rect x="333" y="38" width="64" height="20" rx="10"/>
-<rect x="413" y="76" width="64" height="20" rx="10"/>
-<rect x="413" y="114" width="144" height="20" rx="10"/>
-<rect x="493" y="152" width="144" height="20" rx="10"/>
-<rect x="493" y="190" width="224" height="20" rx="10"/>
-<rect x="573" y="228" width="144" height="20" rx="10"/>
-<rect x="493" y="266" width="224" height="20" rx="10"/>
-<rect x="653" y="304" width="144" height="20" rx="10"/>
-<rect x="813" y="342" width="144" height="20" rx="10" fill="none" stroke="#6680FF" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="413" y="418" width="632" height="20" rx="10" fill="#2546F5" opacity=".6"/></g>
-<path d="M1005 380l11 11-11 11-11-11z" fill="#fff"/>
-<text x="1030" y="396" font-size="12" fill="#fff" font-weight="700">Agosto</text>
+<rect x="333" y="36" width="64" height="18" rx="9"/>
+<rect x="413" y="70" width="64" height="18" rx="9"/>
+<rect x="413" y="104" width="64" height="18" rx="9"/>
+<rect x="493" y="138" width="64" height="18" rx="9"/>
+<rect x="493" y="172" width="224" height="18" rx="9"/>
+<rect x="573" y="206" width="64" height="18" rx="9"/>
+<rect x="653" y="240" width="64" height="18" rx="9"/>
+<rect x="653" y="274" width="144" height="18" rx="9"/>
+<rect x="733" y="308" width="64" height="18" rx="9"/>
+<rect x="813" y="342" width="144" height="18" rx="9"/>
+<rect x="413" y="410" width="632" height="18" rx="9" fill="#2546F5" opacity=".6"/></g>
+<path d="M1005 376l11 11-11 11-11-11z" fill="#fff"/>
 </svg>
-<p class="sub" style="margin-top:6px;font-size:14px">Los cambios grandes de operación arrancan en enero, después de tu mudanza. Mayo cierra los 6 meses: qué funcionó, qué se corta y plan del semestre siguiente. Plazos de obra a confirmar.</p>
+<p class="sub" style="margin-top:4px;font-size:13.5px">Los cambios grandes de operación arrancan en enero, después de tu mudanza. Mayo cierra los 6 meses: qué funcionó, qué se corta y plan del semestre siguiente. Revisión contra la meta de 60 personas más por sede en marzo (a confirmar). Plazos de obra a confirmar.</p>
 </div>
 </section>
 
+<!-- 16 próximos pasos -->
 <section class="slide">
-<div class="head" style="margin-bottom:12px"><p class="mono">09 · Próximos pasos</p><h2>Qué hace cada uno<span class="dot">.</span></h2></div>
+<div class="head" style="margin-bottom:10px"><p class="mono">09 · Próximos pasos</p><h2>Qué hace cada uno<span class="dot">.</span></h2></div>
 <div class="body"><div class="row">
 <div class="card hi" style="flex:.8"><p class="mono">Gabriel</p><ul class="list">
-<li>Enviar la propuesta con la documentación para formalizar el inicio.</li><li>Conectarte con el contador.</li><li>Documento de estrategia de contenidos y procesos de redes.</li><li>Planilla de caja y formato de los tres informes.</li></ul></div>
+<li>Enviar la propuesta con la documentación para formalizar el inicio.</li><li>Conectarte con el contador (monotributo y colaboradores).</li><li>Documento de estrategia de contenidos y procesos de redes.</li><li>Planilla de caja y formato de los tres informes.</li></ul></div>
 <div class="card"><p class="mono">Mariale</p><ul class="list">
-<li>Plan de verano para enero y febrero.</li><li>Lanzar el infrarrojo en Saavedra antes de fin de mes.</li><li>Cambiar la cancelación a 6 horas.</li><li>Vincular la página de Facebook al administrador de anuncios.</li><li>Texto de la landing de franquicias (lo revisamos juntos).</li><li>Costo y pago por alumno del convenio con Sport Club.</li><li>Registros de ingresos y egresos de los últimos meses.</li></ul></div>
+<li>Plan de verano para enero y febrero.</li><li>Lanzar el infrarrojo en Saavedra antes de fin de mes.</li><li>Cambiar la cancelación a 6 horas.</li><li>Vincular la página de Facebook al administrador de anuncios.</li><li>Texto de la landing de franquicias (lo revisamos juntos).</li><li>Costo y modalidad de pago por alumno del convenio con Sport Club.</li><li>Registros de ingresos y egresos de los últimos meses.</li></ul></div>
 </div></div>
 </section>
 
+<!-- 17 inversión -->
+<section class="slide light">
+<div class="head"><p class="mono">10 · Inversión mensual</p><h2>Dos formas de trabajar juntos<span class="dot">.</span></h2></div>
+<div class="body"><div class="row">
+<div class="card" style="padding:28px"><p class="mono">Estrategia</p><p class="price" style="color:#0B0D12">USD 300<span style="font-size:20px;letter-spacing:0;color:#8A92A3;font-weight:500"> / mes</span></p>
+<ul class="list" style="margin-top:10px"><li>Estrategia de marketing, ventas y administración.</li><li>Seguimiento del plan y de los tres informes mensuales.</li><li>Una reunión por mes.</li><li>La ejecución la hace una agencia o una persona del equipo interno, con la estrategia que definimos.</li></ul></div>
+<div class="card hi" style="padding:28px"><p class="mono">Estrategia y desarrollo</p><p class="price" style="color:#2546F5">USD 500<span style="font-size:20px;letter-spacing:0;color:#8A92A3;font-weight:500"> / mes</span></p>
+<ul class="list" style="margin-top:10px"><li>Todo lo del plan de estrategia.</li><li>Armado del CRM y capacitación para usarlo.</li><li>Diseño y programación de las landings de reserva.</li><li>Cualquier otro trabajo técnico o de desarrollo que necesite la marca, hasta 10 horas por mes.</li></ul></div>
+</div></div>
+</section>
+
+<!-- 18 cierre -->
 <section class="slide blue" style="justify-content:center">
 <h1 style="font-size:100px">Primero ordenar,<br>después crecer.</h1>
-<p class="sub" style="margin-top:28px;font-size:22px">Inversión: a definir con Gabriel.</p>
 </section>
 
 <div class="ui"><span>Gabi Uccello · Propuesta Spillfit y Top Studio</span><span id="cnt"></span></div>
