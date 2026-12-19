@@ -556,6 +556,9 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 .who .brand{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;color:#F2F4F7}
 .who .brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font:700 14px "Inter Tight";font-style:normal;color:#fff}
 @media(max-width:860px){.who{grid-template-columns:1fr;gap:36px}.who .ph{max-width:420px}.who .st b{font-size:38px}.who .nums{grid-template-columns:1fr 1fr 1fr;gap:8px}.who .nums b{font-size:19px}.who .nums div{padding:12px}}
+.nm-s{display:none}
+[data-checkout]{white-space:nowrap}
+@media(max-width:560px){.nm-l{display:none}.nm-s{display:inline}}
 </style>
 </head>
 <body>
@@ -762,7 +765,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
       <div class="pr"><div class="big" id="precio">USD 50</div><p>Pago único, sin mensualidades · o $82.500 por Mercado Pago</p></div>
       <div class="lim" data-regalo>Sesión 1:1 de regalo por tiempo limitado<b data-cd-inline>48:00:00</b></div>
       <div class="combo"><span class="tag">✓ Esto es lo que te llevás</span><ul class="items" id="items"></ul></div>
-      <a class="btn shine" href="#" data-checkout>Quiero Code Framework · USD 50 <span class="arr">→</span></a>
+      <a class="btn shine" href="#" data-checkout>Quiero <span class="nm-l">Code Framework</span><span class="nm-s">el framework</span> · USD 50 <span class="arr">→</span></a>
       <a class="btn line" href="#" data-checkout-ars>Pagar en pesos · $82.500</a>
       <ul class="after"><li>Después de pagar reservás tu sesión al toque</li><li>Te compartimos tu proyecto en GitHub</li><li>Stripe en dólares · Mercado Pago en pesos</li></ul>
     </div>
