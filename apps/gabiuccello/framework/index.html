@@ -806,9 +806,9 @@ const CONFIG = {
   regaloHoras: 48,
   items: [
     ["Code Framework completo", ""],
-    ["Guía de arranque y 10 pedidos de ejemplo", ""],
+    ["Guía de arranque y 10 pedidos de ejemplo", "USD 15"],
     ["Sesión 1:1 de 30 min, de regalo", "USD 100"],
-    ["Actualizaciones por 6 meses", ""]
+    ["Actualizaciones por 6 meses", "USD 20"]
   ]
 };
 // contador del regalo: arranca en la primera visita de cada persona y vence de verdad
@@ -847,7 +847,7 @@ const ICON = {
   notion: LH("notion"), obsidian: SI("obsidian"), n8n: LH("n8n-color")
 };
 
-document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : /de regalo/.test(n) ? `<li class="gift-row"><span>+ Regalo: ${n.replace(", de regalo","")}</span><s>${v}</s></li>` : `<li><span>+ ${n}</span><em>Incluido</em></li>`).join("");
+document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : /de regalo/.test(n) ? `<li class="gift-row"><span>+ Regalo: ${n.replace(", de regalo","")}</span><s>${v}</s></li>` : `<li><span>+ ${n}</span>${v ? `<s>${v}</s>` : `<em>Incluido</em>`}</li>`).join("");
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
 document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
 
