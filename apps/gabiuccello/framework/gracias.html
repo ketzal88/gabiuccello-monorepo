@@ -58,6 +58,17 @@ a{color:inherit}
 .card .btn{width:100%;margin-top:8px}
 .fine{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
 footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
+.estado{padding:60px 0 120px}
+.estado .lead{max-width:600px}
+.form{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.form input{font:500 16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:0;color:var(--ink);width:100%}
+.form .btn{align-self:flex-start;border:0;cursor:pointer;font-family:inherit}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:14px;min-height:20px}
+.s1 .msg{color:#fff}
+.s1 .msg.err{background:#fff;color:var(--signal);border-radius:10px;padding:8px 10px}
+.s a.lk{font-weight:600}
+[hidden]{display:none!important}
 @media(max-width:860px){.steps,.grid{grid-template-columns:1fr}.alt{margin-top:-60px}.pro{padding:64px 0}}
 </style>
 </head>
@@ -65,32 +76,59 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 
 <div class="wrap">
   <nav class="nav"><a class="logo" href="https://gabiuccello.com">Gabi Uccello<i></i></a></nav>
-  <span class="ok">● Pago confirmado</span>
-  <h1>Gracias. Ahora arrancamos tu proyecto.</h1>
-  <p class="lead">Tres pasos. Hoy solo tenés que hacer el primero.</p>
 
-  <div class="steps">
-    <div class="s s1">
-      <span class="n">01</span>
-      <h3>Reservá tu sesión de 30 min</h3>
-      <p>En el formulario dejá tu usuario de GitHub. ¿No tenés? <a href="https://github.com/signup" target="_blank" rel="noopener">Crealo gratis</a>.</p>
-      <a class="btn lt" href="#" data-agenda target="_blank" rel="noopener">Reservar mi sesión</a>
-    </div>
-    <div class="s s2">
-      <span class="n">02</span>
-      <h3>Aceptá la invitación</h3>
-      <p>Te llega por mail de GitHub dentro del día hábil siguiente. Abrí <b>INSTALACION.md</b>.</p>
-    </div>
-    <div class="s s3">
-      <span class="n">03</span>
-      <h3>Traé tu idea</h3>
-      <p>Si querés adelantar, probá un pedido de ejemplo. Si no, lo hacemos juntos.</p>
-    </div>
+  <!-- Estado inicial: no muestra nada de la compra hasta que el servidor confirma el pago -->
+  <div class="estado" id="cargando">
+    <h2>Confirmando tu pago...</h2>
+    <p class="lead">Tarda unos segundos.</p>
   </div>
-  <p class="alt">¿No podés agendar todavía? Mandame tu usuario de GitHub por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.</p>
+
+  <div class="estado" id="sinpago" hidden>
+    <h2 id="sinpago-t">No encontramos un pago confirmado.</h2>
+    <p class="lead" id="sinpago-p">Si acabás de pagar, esperá un minuto y recargá esta página. Si pagaste y sigue sin aparecer, escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a> o respondé el mail de confirmación del pago.</p>
+    <p class="lead"><a class="btn" href="/framework/">Ver Code Framework</a></p>
+  </div>
+
+  <div id="ok" hidden>
+    <span class="ok">● Pago confirmado</span>
+    <h1>Gracias. Ahora arrancamos tu proyecto.</h1>
+    <p class="lead" id="ok-lead">Hoy solo tenés que hacer el primer paso.</p>
+
+    <div class="steps">
+      <div class="s s1">
+        <span class="n">01</span>
+        <h3 id="gh-t">Cargá tu usuario de GitHub</h3>
+        <form class="form" id="gh-form" novalidate>
+          <p>Con ese usuario te damos acceso a la plantilla. ¿No tenés? <a href="https://github.com/signup" target="_blank" rel="noopener">Crealo gratis</a> y volvé acá.</p>
+          <input id="gh" name="github" placeholder="tu-usuario" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="39">
+          <input id="em" name="email" type="email" placeholder="tu mail" autocomplete="email" hidden>
+          <button class="btn lt" type="submit" id="gh-btn">Darme acceso</button>
+        </form>
+        <p class="msg" id="gh-msg" aria-live="polite"></p>
+        <p id="mail-dest" hidden></p>
+      </div>
+      <div class="s s2">
+        <span class="n">02</span>
+        <h3>Aceptá la invitación</h3>
+        <p>GitHub te manda un mail con la invitación. Aceptala desde ahí<span id="inv-link"></span>. Después tocá <b>Use this template</b> y abrí <b>INSTALACION.md</b>.</p>
+      </div>
+      <div class="s s3" id="paso3-regalo" hidden>
+        <span class="n">03</span>
+        <h3>Reservá tu sesión de 30 min</h3>
+        <p>Está incluida en tu compra. Traé la idea que querés armar.</p>
+        <a class="btn" href="#" id="agenda" target="_blank" rel="noopener">Reservar mi sesión</a>
+      </div>
+      <div class="s s3" id="paso3-pedidos" hidden>
+        <span class="n">03</span>
+        <h3>Probá tu primer pedido</h3>
+        <p>En <b>PEDIDOS.md</b> hay 10 pedidos listos para copiar. Empezá por el 1.</p>
+      </div>
+    </div>
+    <p class="alt">¿Algo no anda? Respondé el mail de bienvenida o escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.</p>
+  </div>
 </div>
 
-<section class="pro">
+<section class="pro" id="pro" hidden>
   <div class="wrap grid">
     <div>
       <span class="kicker">Para más adelante</span>
@@ -112,7 +150,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
       <div class="big">USD 400</div>
       <a class="btn" href="#" data-pro>Quiero la Sesión Pro</a>
       <a class="btn line" href="#" data-pro-ars>Pagar en pesos · $660.000</a>
-      <p class="fine">No hace falta decidir hoy: lo hablamos en tu sesión.</p>
+      <p class="fine" id="pro-fine">No hace falta decidir hoy.</p>
     </div>
   </div>
 </section>
@@ -120,14 +158,89 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 <footer>Code Framework · Gabi Uccello</footer>
 
 <script>
+// La agenda y el acceso salen solo del servidor (/api/pago), nunca de esta página.
 const CONFIG = {
-  agenda: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1V915VWQK8YcAKMBQmTabl91OztcMGh-RfkNp-TiPrcYFLHMKnVedY8-Bksp1cbOV5Gw2VkxgR", // Google Calendar Worker, lun a vie 16 a 18
   pro: "https://buy.stripe.com/fZueVc3URfJaaVEh207IY05",   // Stripe Beast Machine, Sesión Pro USD 400
   proArs: "https://mpago.la/2oNBn3f"                       // Mercado Pago, Sesión Pro $660.000
 };
-document.querySelectorAll("[data-agenda]").forEach(a => a.href = CONFIG.agenda);
 document.querySelectorAll("[data-pro]").forEach(a => a.href = CONFIG.pro);
 document.querySelectorAll("[data-pro-ars]").forEach(a => a.href = CONFIG.proArs);
+
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const ident = {};
+if (qs.get("session_id")) ident.session_id = qs.get("session_id");
+else if (qs.get("payment_id") || qs.get("collection_id")) {
+  ident.payment_id = qs.get("payment_id") || qs.get("collection_id");
+  ident.external_reference = qs.get("external_reference") || "";
+}
+
+function sinPago(motivo) {
+  $("cargando").hidden = true; $("sinpago").hidden = false;
+  if (motivo === "pendiente") {
+    $("sinpago-t").textContent = "Tu pago está en proceso.";
+    $("sinpago-p").textContent = "Cuando se acredite te llega un mail con el acceso. No hace falta que vuelvas a pagar.";
+  } else if (motivo === "error") {
+    $("sinpago-t").textContent = "No pudimos confirmar tu pago ahora.";
+    $("sinpago-p").innerHTML = 'Recargá la página en un minuto. Si sigue igual, escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.';
+  }
+}
+
+function pintar(d) {
+  $("cargando").hidden = true; $("ok").hidden = false; $("pro").hidden = false;
+  $(d.regalo && d.agenda ? "paso3-regalo" : "paso3-pedidos").hidden = false;
+  if (d.regalo && d.agenda) { $("agenda").href = d.agenda; $("pro-fine").textContent = "No hace falta decidir hoy: lo hablamos en tu sesión."; }
+  if (d.pro_url) document.querySelectorAll(d.medio === "mercadopago" ? "[data-pro-ars]" : "[data-pro]").forEach(a => a.href = d.pro_url);
+  $("em").hidden = !!d.email;
+  if (d.email) { $("mail-dest").hidden = false; $("mail-dest").textContent = "Los pasos también te llegan a " + d.email + "."; }
+  if (d.invitacion_estado && d.invitacion_estado !== "pendiente") {
+    $("gh-form").hidden = true;
+    $("gh-t").textContent = "Acceso listo";
+    $("gh-msg").textContent = d.invitacion_estado === "enviada"
+      ? "Invitamos a " + d.github_usuario + " a la plantilla. Revisá tu mail de GitHub."
+      : "Tu cuenta " + d.github_usuario + " ya tenía acceso a la plantilla.";
+    $("ok-lead").textContent = "Seguí con el paso 2.";
+  }
+  if (d.invitaciones_url) {
+    const a = document.createElement("a"); a.className = "lk"; a.href = d.invitaciones_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "este link";
+    $("inv-link").textContent = " o desde "; $("inv-link").appendChild(a);
+  } else if (d.plantilla_url) {
+    const a = document.createElement("a"); a.className = "lk"; a.href = d.plantilla_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "la plantilla";
+    $("inv-link").textContent = " o entrá directo a "; $("inv-link").appendChild(a);
+  }
+}
+
+const ERRORES = {
+  usuario_invalido: "Ese usuario no es válido. Es el nombre que aparece en tu perfil de GitHub, sin espacios.",
+  usuario_no_existe: "No encontramos ese usuario en GitHub. Revisalo o crealo en github.com/signup.",
+  ya_cargado: "Ya cargaste otro usuario para esta compra. Si te equivocaste, respondé el mail de bienvenida.",
+  sin_pago: "No encontramos un pago confirmado para esta página."
+};
+
+$("gh-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("gh-btn"), msg = $("gh-msg");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "Dando acceso...";
+  try {
+    const r = await fetch("/api/github-usuario", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...ident, github: $("gh").value.trim(), email: $("em").hidden ? undefined : $("em").value.trim() })
+    });
+    const d = await r.json();
+    if (!r.ok) { msg.className = "msg err"; msg.textContent = ERRORES[d.error] || "No pudimos darte acceso ahora. Probá de nuevo en un minuto."; return; }
+    msg.textContent = ""; pintar(d);
+  } catch { msg.className = "msg err"; msg.textContent = "No pudimos darte acceso ahora. Probá de nuevo en un minuto."; }
+  finally { btn.disabled = false; }
+});
+
+(async () => {
+  if (!ident.session_id && !ident.payment_id) return sinPago("no_encontrado");
+  try {
+    const r = await fetch("/api/pago?" + new URLSearchParams(ident));
+    const d = await r.json();
+    d.pagado ? pintar(d) : sinPago(d.motivo);
+  } catch { sinPago("error"); }
+})();
 </script>
 </body>
 </html>

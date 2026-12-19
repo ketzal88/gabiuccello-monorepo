@@ -801,7 +801,8 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 <script>
 const CONFIG = {
   checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",   // Stripe Beast Machine, USD 50 (2026-12-19)
-  checkoutArs: "https://mpago.la/138WCtx",                         // Mercado Pago, $82.500 (verificado 2026-12-19)
+  checkoutArs: "/api/mp-preferencia",                              // Mercado Pago Checkout Pro creado por API (entrega automática)
+  checkoutArsRespaldo: "https://mpago.la/138WCtx",                 // $82.500 (verificado 2026-12-19). Solo si la API falla: entrega manual
   // Testimonios (grabaciones del lun 21/12 y mié 23/12, quizás un tercero). Cada uno con video cargado aparece solo.
   testimonios: [
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
@@ -854,8 +855,24 @@ const ICON = {
 };
 
 document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : /de regalo/.test(n) ? `<li class="gift-row"><span>+ Regalo: ${n.replace(", de regalo","")}</span><s>${v}</s></li>` : `<li><span>+ ${n}</span>${v ? `<s>${v}</s>` : `<em>Incluido</em>`}</li>`).join("");
-document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
-document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
+// Primera visita viaja al cobro: el servidor decide si le toca la sesión de regalo (Stripe: client_reference_id, MP: external_reference).
+const VISITA = localStorage.getItem("cf_regalo_desde") || "";
+document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout + (/^\d{13}$/.test(VISITA) ? `?client_reference_id=v${VISITA}` : ""));
+document.querySelectorAll("[data-checkout-ars]").forEach(a => {
+  a.href = CONFIG.checkoutArsRespaldo;
+  a.addEventListener("click", async e => {
+    e.preventDefault();
+    if (a.dataset.cargando) return;
+    a.dataset.cargando = "1"; a.style.opacity = ".6";
+    try {
+      const r = await fetch(CONFIG.checkoutArs, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visita: VISITA }) });
+      const d = await r.json();
+      if (!r.ok || !d.url) throw new Error("sin url");
+      location.href = d.url;
+    } catch { location.href = CONFIG.checkoutArsRespaldo; }
+    finally { delete a.dataset.cargando; a.style.opacity = ""; }
+  });
+});
 
 // título: palabras que entran de a una
 (() => {
