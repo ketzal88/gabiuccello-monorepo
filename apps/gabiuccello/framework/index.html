@@ -536,6 +536,25 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
   .rv{opacity:1;transform:none;filter:none}
   .track{animation:none}
 }
+.who{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:64px;align-items:center}
+.who .ph{position:relative;border-radius:22px;padding:2px;background:conic-gradient(from var(--a),#2546F5,#6680FF,#FF8A45,#2546F5);animation:spin 6s linear infinite;box-shadow:0 30px 80px -20px rgba(37,70,245,.55)}
+.who .ph-in{position:relative;border-radius:20px;overflow:hidden;background:var(--dk2)}
+.who .ph img{display:block;width:100%;aspect-ratio:420/450;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.who .ph-in:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,18,.85),transparent 38%,transparent 62%,rgba(11,13,18,.9))}
+.who .st{position:absolute;left:24px;right:24px;top:22px;z-index:1}
+.who .st b{display:block;font:700 46px/1 "Inter Tight";letter-spacing:-.03em;color:#fff}
+.who .st span{display:block;margin-top:6px;font-size:15px;color:#E6E9F0}
+.who .cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:1;font:italic 15px/1.4 Georgia,serif;color:#E6E9F0}
+.who h2 em{font-style:italic;font-family:Georgia,serif;font-weight:400;color:#fff;border:1.5px solid var(--accentdk);border-radius:8px;padding:0 10px;background:rgba(102,128,255,.12)}
+.who p{color:var(--dkmute);font-size:17px;line-height:1.6;margin-top:18px;max-width:560px}
+.who p b{color:#F2F4F7;font-weight:600}
+.who .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:560px}
+.who .nums div{border:1px solid var(--dkline);border-radius:14px;padding:14px 16px;background:var(--dk2)}
+.who .nums b{display:block;font:700 24px "Inter Tight";color:#fff}
+.who .nums span{font-size:13px;color:var(--dkmute)}
+.who .brand{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;color:#F2F4F7}
+.who .brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font:700 14px "Inter Tight";font-style:normal;color:#fff}
+@media(max-width:860px){.who{grid-template-columns:1fr;gap:36px}.who .ph{max-width:420px}.who .st b{font-size:38px}.who .nums{grid-template-columns:1fr 1fr 1fr;gap:8px}.who .nums b{font-size:19px}.who .nums div{padding:12px}}
 </style>
 </head>
 <body>
@@ -773,6 +792,24 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
         <div class="step"><div class="n">05</div><div><b>Queda andando</b><small>Sin claves expuestas</small></div><div class="fx"><span class="live2">en línea</span></div></div>
       </div>
       <div class="status"><em id="stTxt">Instalando la app...</em><span class="pb"><i id="stBar"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dk" id="quien">
+  <div class="wrap who">
+    <div class="ph rv"><div class="ph-in">
+      <img src="gabi.jpg" alt="Gabi Uccello" loading="lazy" width="420" height="450">
+      <div class="st"><b>+100MM</b><span>de dólares generados para clientes</span></div>
+      <div class="cap">17 años construyendo marketing, ventas y software.</div>
+    </div></div>
+    <div class="rv rv-d1">
+      <span class="kicker">Quién lo creó</span>
+      <h2>Framework creado por alguien que <em>construye</em> todos los días.</h2>
+      <p>Soy Gabi Uccello. Empecé como <b>programador senior en JavaScript</b> y después fundé <b>Worker Digital Agency</b>, donde hoy trabajamos más de 20 profesionales.</p>
+      <p>Code Framework es lo que uso para construir los sistemas de la agencia, como Brain. Te lo doy armado para que hagas lo mismo sin escribir código.</p>
+      <div class="nums"><div><b>+17</b><span>años de experiencia</span></div><div><b>+100</b><span>clientes</span></div><div><b>+20</b><span>profesionales</span></div></div>
+      <div class="brand"><i>W</i>Gabi Uccello · Fundador de Worker</div>
     </div>
   </div>
 </section>
