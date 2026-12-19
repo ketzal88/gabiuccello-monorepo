@@ -214,6 +214,7 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 .screen{flex:1;position:relative;background:#fff;border:1px solid var(--dkline);border-bottom:0;border-right:0;overflow:hidden;color:var(--ink)}
 .scene{position:absolute;inset:0;opacity:0;transform:scale(.985);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
 .scene.on{opacity:1;transform:none;pointer-events:auto}
+.scene .shot{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .info{padding:34px 30px;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--dkline)}
 .info .num{font:500 12px "JetBrains Mono";color:var(--dkmute)}
 .info h3{font-size:28px;color:#fff}
@@ -676,74 +677,9 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
           <div class="bar-top"><i></i><i></i><i></i><span id="burl"></span></div>
           <div class="screen" id="screen">
 
-            <div class="scene" data-k="brain">
-              <div class="brain">
-                <aside><b>Brain</b><span class="on">Resumen</span><span>Campañas</span><span>Alertas</span><span>Clientes</span><span>Reportes</span></aside>
-                <main>
-                  <h4>Resumen de la semana</h4>
-                  <div class="kpis">
-                    <div class="kpi"><small>Inversión <em class="up">estable</em></small><svg viewBox="0 0 100 34"><path stroke="#2546F5" d="M0 24 L14 22 L28 25 L42 20 L56 22 L70 18 L84 19 L100 16"/></svg></div>
-                    <div class="kpi"><small>Ventas <em class="up">▲ suben</em></small><svg viewBox="0 0 100 34"><path stroke="#0F7A47" d="M0 30 L14 27 L28 28 L42 21 L56 18 L70 14 L84 9 L100 4"/></svg></div>
-                    <div class="kpi"><small>Costo x venta <em class="dn">▲ alerta</em></small><svg viewBox="0 0 100 34"><path stroke="#C2410C" d="M0 26 L14 25 L28 22 L42 23 L56 17 L70 15 L84 10 L100 7"/></svg></div>
-                  </div>
-                  <div class="chart" id="chart"></div>
-                  <div class="insight">El costo por venta subió en Meta. Te recomiendo rotar el anuncio que más se repite y pasar presupuesto a Google.</div>
-                </main>
-              </div>
-            </div>
-
-            <div class="scene" data-k="pedidos">
-              <div class="orders">
-                <header><h4>Pedidos de hoy</h4><span class="open">Abierto</span></header>
-                <div class="cols">
-                  <div class="col" data-c="0"><small>Nuevos <span>●</span></small></div>
-                  <div class="col" data-c="1"><small>En cocina</small></div>
-                  <div class="col" data-c="2"><small>Listos</small></div>
-                </div>
-                <div class="ticket" id="ticket">COMANDA<br>Mesa 4<br>2 x Roll<br>1 x Bebida<br>------<br>impresa ✓</div>
-              </div>
-            </div>
-
-            <div class="scene" data-k="libros">
-              <div class="books">
-                <div class="shelf"><div class="book"><small>Vol. 1</small>Mindful Coloring</div><div class="book"><small>Puzzles</small>Word Search Big Book</div><div class="book"><small>Journal</small>180 Days</div></div>
-                <ul class="pipe" id="pipe">
-                  <li><i>✓</i><div>Interior en PDF<small>páginas y márgenes de KDP</small></div></li>
-                  <li><i>✓</i><div>Tapa con lomo<small>calculado por páginas</small></div></li>
-                  <li><i>✓</i><div>Ficha para Amazon<small>título, descripción, palabras clave</small></div></li>
-                  <li><i>✓</i><div>Borrador cargado<small>listo para revisar</small></div></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="scene" data-k="lati">
-              <div class="lati">
-                <nav><b>lati</b><span>Tours · Destinos · Contacto</span></nav>
-                <div class="lhero"><div class="sun"></div><div class="mtn"></div><div class="mtn b"></div><h5>Experiencias en Argentina</h5><div class="search">¿A dónde querés ir?<em>Buscar</em></div></div>
-                <div class="tours">
-                  <div class="tour" style="--i:0;--g:linear-gradient(135deg,#9CC0E3,#2E3A55)"><i></i><p>Glaciares <span>Ver</span></p></div>
-                  <div class="tour" style="--i:1;--g:linear-gradient(135deg,#F6B48C,#C2410C)"><i></i><p>Quebradas <span>Ver</span></p></div>
-                  <div class="tour" style="--i:2;--g:linear-gradient(135deg,#8FD3B0,#0F7A47)"><i></i><p>Cataratas <span>Ver</span></p></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="scene" data-k="aires">
-              <div class="aires">
-                <div class="l">
-                  <h5>Tu marca en las calles de <span>CABA y GBA.</span></h5>
-                  <div class="map">
-                    <i class="pin" style="--x:22%;--y:30%;--d:0s"></i><i class="pin" style="--x:48%;--y:52%;--d:.4s"></i><i class="pin" style="--x:66%;--y:24%;--d:.8s"></i><i class="pin" style="--x:34%;--y:72%;--d:1.2s"></i><i class="pin" style="--x:80%;--y:64%;--d:1.6s"></i>
-                  </div>
-                </div>
-                <div class="r">
-                  <b>Pedí tu presupuesto</b>
-                  <div class="fld">Empresa</div><div class="fld">Zona</div><div class="fld">Cantidad de carteles</div>
-                  <div class="send">Enviar</div>
-                  <div class="pdf" id="pdf"><i>PDF</i>Presupuesto listo<em>✓ enviado</em></div>
-                </div>
-              </div>
-            </div>
+            <div class="scene" data-k="pedidos"><img class="shot" src="shots/pedidos.jpg" alt="Captura de hace-tu-pedido.site" loading="lazy" width="1280" height="800"></div>
+            <div class="scene" data-k="lati"><img class="shot" src="shots/lati.jpg" alt="Captura de latitravel.com" loading="lazy" width="1280" height="800"></div>
+            <div class="scene" data-k="aires"><img class="shot" src="shots/aires.jpg" alt="Captura de airespublicidad.com.ar" loading="lazy" width="1280" height="800"></div>
 
           </div>
         </div>
@@ -1036,18 +972,12 @@ document.querySelectorAll(".ask .bars").forEach(w => {
 
 // showcase
 const WORKS = [
-  { k: "brain", tab: "Brain", url: "brain.worker.ar", tipo: "Panel de métricas con IA",
-    ask: "Juntá las métricas de Meta, Google y las tiendas en un panel, y avisame cuando algo se rompe.",
-    res: "Lo usa todo el equipo de Worker para manejar las cuentas de sus clientes.", stack: ["claude","meta","googleads","shopify"] },
   { k: "pedidos", tab: "Hacé tu pedido", url: "hace-tu-pedido.site", tipo: "Panel de pedidos para restaurantes",
     ask: "Una carta con QR que mande el pedido por WhatsApp y lo imprima en la cocina.",
     res: "Pedidos por WhatsApp con la comanda impresa sola.", stack: ["whatsapp","supabase","vercel","github"] },
-  { k: "libros", tab: "Bookie", url: "fabrica-de-libros", tipo: "Fábrica de libros para Amazon",
-    ask: "Con un solo archivo, armá el interior, la tapa y la ficha de Amazon de cada libro.",
-    res: "Libros listos para publicar en Amazon KDP, con imágenes hechas con ChatGPT.", stack: ["claude","chatgpt","github"] },
   { k: "lati", tab: "Lati Travel", url: "latitravel.com", tipo: "Web de turismo",
     ask: "Rediseñá la web para que Google y las IA la encuentren, y que cada página termine en una reserva.",
-    res: "Web de tours y experiencias en Argentina.", stack: ["claude","vercel","googleads","github"] },
+    res: "Web de experiencias en cuatro países, con el precio y la reserva en cada ficha.", stack: ["claude","vercel","googleads","github"] },
   { k: "aires", tab: "Aires", url: "airespublicidad.com.ar", tipo: "Web y presupuestos",
     ask: "Una web de carteles con formulario, y un generador de presupuestos en PDF que salga por mail.",
     res: "Web de cartelería en CABA y GBA, con presupuestos en PDF.", stack: ["cloudflare","meta","googleads","github"] }
@@ -1059,7 +989,6 @@ const WORKS = [
   const btns = [...tabs.children];
   // gráfico de barras del Brain
   const H = [38,52,44,61,57,70,66,78,72,84,80,92];
-  document.getElementById("chart").innerHTML = H.map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join("");
   let cur = -1, timer, sub = [];
   const clearSub = () => { sub.forEach(clearInterval); sub.forEach(clearTimeout); sub = []; };
   function show(i) {
@@ -1072,9 +1001,6 @@ const WORKS = [
       <div class="ask-b"><small>El pedido</small>${w.ask}</div><p class="res"><b>✓</b> ${w.res}</p>
       <div class="stack">${w.stack.map(k => `<span><img src="${ICON[k]}" alt="">${NAME[k] || k[0].toUpperCase() + k.slice(1)}</span>`).join("")}</div></div>`;
     // animaciones propias de cada escena
-    if (w.k === "pedidos") runOrders();
-    if (w.k === "libros") { const lis = [...document.querySelectorAll("#pipe li")]; lis.forEach(l => l.classList.remove("ok")); lis.forEach((l, n) => sub.push(setTimeout(() => l.classList.add("ok"), 500 + n * 900))); }
-    if (w.k === "aires") { const p = document.getElementById("pdf"); p.classList.remove("show"); sub.push(setTimeout(() => p.classList.add("show"), 1800)); }
     clearTimeout(timer); timer = setTimeout(() => show((cur + 1) % WORKS.length), 6500);
   }
   function runOrders() {
