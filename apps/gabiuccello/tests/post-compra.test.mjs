@@ -1,0 +1,289 @@
+// Tests del post-compra con Stripe, Mercado Pago, GitHub y Resend simulados. Correr: npm test
+import { test, before, after, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import Stripe from "stripe";
+import { iniciarMock, envDePrueba } from "./mock-servicios.mjs";
+import { iniciarSitio } from "./servidor-local.mjs";
+import { _resetMemoria, store } from "../api/_lib/store.js";
+
+const stripe = new Stripe("sk_test_mock");
+const H = 3600e3;
+let mock, sitio;
+
+before(async () => {
+  mock = await iniciarMock();
+  envDePrueba(mock.url, "memory");
+  sitio = await iniciarSitio();
+});
+after(async () => { await sitio.cerrar(); await mock.cerrar(); });
+beforeEach(() => {
+  _resetMemoria();
+  for (const k of ["sesiones", "pagos", "usuarios", "idem", "filas"]) mock.st[k].clear();
+  mock.st.colaboradores.clear();
+  for (const k of ["preferencias", "invitaciones", "mails", "llamadas"]) mock.st[k].length = 0;
+  process.env.MP_WEBHOOK_SECRET = "";
+});
+
+// ---------- helpers ----------
+const nuevaSesion = ({ visitaHace = 1 * H, link = "plink_framework", pagado = true, email = "comprador@ejemplo.test" } = {}) => {
+  const id = `cs_test_${crypto.randomBytes(12).toString("hex")}`;
+  const s = {
+    id, object: "checkout.session", status: "complete", payment_status: pagado ? "paid" : "unpaid",
+    amount_total: link === "plink_framework" ? 5000 : 40000, currency: "usd", payment_link: link,
+    client_reference_id: visitaHace === null ? null : `v${Date.now() - visitaHace}`,
+    created: Math.floor(Date.now() / 1000), customer_details: { email },
+  };
+  mock.st.sesiones.set(id, s);
+  return s;
+};
+const webhookStripe = async (sesion, { secreto = "whsec_test_mock", tipo = "checkout.session.completed" } = {}) => {
+  const payload = JSON.stringify({ id: `evt_${crypto.randomBytes(6).toString("hex")}`, object: "event", type: tipo, data: { object: sesion } });
+  const header = stripe.webhooks.generateTestHeaderString({ payload, secret: secreto });
+  const r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": header, "Content-Type": "application/json" }, body: payload });
+  return { status: r.status, body: await r.json() };
+};
+const get = async p => { const r = await fetch(sitio.url + p); return { status: r.status, body: await r.json() }; };
+const post = async (p, data, headers = {}) => {
+  const r = await fetch(sitio.url + p, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(data) });
+  return { status: r.status, body: await r.json() };
+};
+const pagoMp = (estado, { visitaHace = 1 * H, monto = 82500, ref } = {}) => {
+  const id = String(1000000000 + Math.floor(Math.random() * 1e8));
+  const p = {
+    id: Number(id), status: estado, currency_id: "ARS", transaction_amount: monto,
+    external_reference: ref || `cf.${crypto.randomBytes(12).toString("hex")}${visitaHace === null ? "" : `.v${Date.now() - visitaHace}`}`,
+    date_created: new Date().toISOString(), date_approved: estado === "approved" ? new Date().toISOString() : null,
+    payer: { email: "comprador@ejemplo.test" },
+  };
+  mock.st.pagos.set(id, p);
+  return p;
+};
+
+// ---------- Stripe ----------
+test("Stripe: pago ok registra la compra, regalo dentro de 48 h y programa los 4 mails", async () => {
+  const s = nuevaSesion({ visitaHace: 2 * H });
+  const r = await webhookStripe(s);
+  assert.equal(r.status, 200);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.medio, "stripe");
+  assert.equal(rec.monto, 50);
+  assert.equal(rec.regalo, true);
+  assert.equal(rec.invitacion_estado, "pendiente");
+  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "dia7", "recordatorio_github"]);
+  const [bienvenida, ...programados] = mock.st.mails;
+  assert.equal(bienvenida.scheduled_at, null);
+  assert.match(bienvenida.text, /agenda\.test\/sesion/);
+  assert.match(bienvenida.text, new RegExp(`session_id=${s.id}`));
+  assert.equal(programados.length, 3);
+  for (const m of programados) assert.ok(Date.parse(m.scheduled_at) > Date.now() + 23 * H);
+});
+
+test("Stripe: firma inválida se rechaza y no registra nada", async () => {
+  const s = nuevaSesion();
+  const r = await webhookStripe(s, { secreto: "whsec_otro" });
+  assert.equal(r.status, 400);
+  assert.equal(await store().get(`stripe:${s.id}`), null);
+  assert.equal(mock.st.mails.length, 0);
+  const sinFirma = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", body: "{}" });
+  assert.equal(sinFirma.status, 400);
+});
+
+test("Stripe: webhook repetido no duplica compra ni mails", async () => {
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  await webhookStripe(s);
+  await webhookStripe(s, { tipo: "checkout.session.async_payment_succeeded" });
+  assert.equal(mock.st.mails.length, 4);
+  const p = await get(`/api/pago?session_id=${s.id}`); // gracias.html después del webhook
+  assert.equal(p.body.pagado, true);
+  assert.equal(mock.st.mails.length, 4);
+});
+
+test("Stripe: compra de otro link (Sesión Pro) no da acceso", async () => {
+  const s = nuevaSesion({ link: "plink_pro" });
+  const r = await webhookStripe(s);
+  assert.equal(r.body.ignorado, "otro_producto");
+  assert.equal((await get(`/api/pago?session_id=${s.id}`)).body.pagado, false);
+  assert.equal(mock.st.mails.length, 0);
+});
+
+test("Stripe: gracias.html confirma con Stripe aunque el webhook no haya llegado", async () => {
+  const s = nuevaSesion();
+  const r = await get(`/api/pago?session_id=${s.id}`);
+  assert.equal(r.body.pagado, true);
+  assert.equal(r.body.agenda, "https://agenda.test/sesion");
+  assert.equal(r.body.email, "comprador@ejemplo.test");
+  await webhookStripe(s); // llega después: no duplica
+  assert.equal(mock.st.mails.length, 4);
+});
+
+test("Stripe: sesión sin pagar no da acceso", async () => {
+  const s = nuevaSesion({ pagado: false });
+  assert.equal((await webhookStripe(s)).body.ignorado, "pendiente");
+  assert.equal((await get(`/api/pago?session_id=${s.id}`)).body.pagado, false);
+});
+
+// ---------- regalo ----------
+test("Regalo: fuera de 48 h no hay agenda en la página ni en los mails", async () => {
+  const s = nuevaSesion({ visitaHace: 50 * H });
+  await webhookStripe(s);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.regalo, false);
+  const p = await get(`/api/pago?session_id=${s.id}`);
+  assert.equal(p.body.regalo, false);
+  assert.equal(p.body.agenda, null);
+  for (const m of mock.st.mails) assert.doesNotMatch(m.text, /agenda\.test/);
+});
+
+test("Regalo: justo antes del límite sí, sin primera visita sigue la env var", async () => {
+  const dentro = nuevaSesion({ visitaHace: 47.9 * H });
+  await webhookStripe(dentro);
+  assert.equal((await store().get(`stripe:${dentro.id}`)).regalo, true);
+  const sinVisita = nuevaSesion({ visitaHace: null });
+  await webhookStripe(sinVisita);
+  assert.equal((await store().get(`stripe:${sinVisita.id}`)).regalo, true);
+  process.env.REGALO_SI_FALTA_VISITA = "0";
+  const sinVisita2 = nuevaSesion({ visitaHace: null });
+  await webhookStripe(sinVisita2);
+  assert.equal((await store().get(`stripe:${sinVisita2.id}`)).regalo, false);
+  process.env.REGALO_SI_FALTA_VISITA = "1";
+});
+
+// ---------- Mercado Pago ----------
+test("MP: la preferencia sale del servidor con monto, back_urls, auto_return y la primera visita", async () => {
+  const visita = Date.now() - H;
+  const r = await post("/api/mp-preferencia", { visita, monto: 1 });
+  assert.equal(r.status, 200);
+  assert.match(r.body.url, /mercadopago\.com\.ar/);
+  const pref = mock.st.preferencias[0];
+  assert.equal(pref.items[0].unit_price, 82500);
+  assert.equal(pref.items[0].currency_id, "ARS");
+  assert.equal(pref.auto_return, "approved");
+  assert.equal(pref.back_urls.success, "https://gabiuccello.com/framework/gracias.html");
+  assert.equal(pref.notification_url, "https://gabiuccello.com/api/mp-webhook");
+  assert.match(pref.external_reference, new RegExp(`^cf\\.[a-f0-9]{24}\\.v${visita}$`));
+});
+
+test("MP: pago aprobado registra, programa mails y el webhook repetido no duplica", async () => {
+  const p = pagoMp("approved");
+  const r1 = await post("/api/mp-webhook", { type: "payment", action: "payment.created", data: { id: String(p.id) } });
+  assert.equal(r1.status, 200);
+  const r2 = await fetch(`${sitio.url}/api/mp-webhook?topic=payment&id=${p.id}`, { method: "POST" }); // formato viejo (IPN)
+  assert.equal(r2.status, 200);
+  const rec = await store().get(`mp:${p.id}`);
+  assert.equal(rec.medio, "mercadopago");
+  assert.equal(rec.monto, 82500);
+  assert.equal(rec.regalo, true);
+  assert.equal(mock.st.mails.length, 4);
+  assert.match(mock.st.mails[0].text, /payment_id=\d+&external_reference=cf\./);
+  const g = await get(`/api/pago?payment_id=${p.id}&external_reference=${p.external_reference}`);
+  assert.equal(g.body.pagado, true);
+});
+
+test("MP: pendiente y rechazado no dan acceso ni mandan mails", async () => {
+  const pend = pagoMp("in_process");
+  const rech = pagoMp("rejected");
+  assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(pend.id) } })).body.ignorado, "pendiente");
+  assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(rech.id) } })).body.ignorado, "no_pagado");
+  assert.equal((await get(`/api/pago?payment_id=${pend.id}&external_reference=${pend.external_reference}`)).body.motivo, "pendiente");
+  assert.equal((await get(`/api/pago?payment_id=${rech.id}&external_reference=${rech.external_reference}`)).body.motivo, "no_pagado");
+  assert.equal(await store().get(`mp:${pend.id}`), null);
+  assert.equal(mock.st.mails.length, 0);
+});
+
+test("MP: monto menor, pago ajeno o referencia que no coincide no dan acceso", async () => {
+  const barato = pagoMp("approved", { monto: 100 });
+  assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(barato.id) } })).body.ignorado, "monto_invalido");
+  const ajeno = pagoMp("approved", { ref: "pedido-123" });
+  assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(ajeno.id) } })).body.ignorado, "otro_producto");
+  const ok = pagoMp("approved");
+  const otraRef = `cf.${"0".repeat(24)}`;
+  assert.equal((await get(`/api/pago?payment_id=${ok.id}&external_reference=${otraRef}`)).body.pagado, false);
+  assert.equal((await get(`/api/pago?payment_id=${ok.id}`)).body.pagado, false);
+});
+
+test("MP: con secreto configurado, firma inválida se rechaza y la válida pasa", async () => {
+  process.env.MP_WEBHOOK_SECRET = "mp_secreto_test";
+  const p = pagoMp("approved");
+  const mal = await post(`/api/mp-webhook?data.id=${p.id}&type=payment`, { type: "payment", data: { id: String(p.id) } }, { "x-signature": "ts=1,v1=abc", "x-request-id": "req-1" });
+  assert.equal(mal.status, 401);
+  const ts = String(Date.now());
+  const v1 = crypto.createHmac("sha256", "mp_secreto_test").update(`id:${p.id};request-id:req-2;ts:${ts};`).digest("hex");
+  const bien = await post(`/api/mp-webhook?data.id=${p.id}&type=payment`, { type: "payment", data: { id: String(p.id) } }, { "x-signature": `ts=${ts},v1=${v1}`, "x-request-id": "req-2" });
+  assert.equal(bien.status, 200);
+  assert.ok(await store().get(`mp:${p.id}`));
+});
+
+// ---------- GitHub ----------
+test("GitHub: usuario inexistente no invita; el válido invita una sola vez y cancela el recordatorio", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  mock.st.usuarios.set("una-org", { login: "una-org", type: "Organization" });
+  const s = nuevaSesion();
+  await webhookStripe(s);
+
+  const no = await post("/api/github-usuario", { session_id: s.id, github: "no-existe-123" });
+  assert.equal(no.status, 404);
+  assert.equal(no.body.error, "usuario_no_existe");
+  assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "una-org" })).body.error, "usuario_no_existe");
+  assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "mal usuario!" })).status, 400);
+  assert.equal(mock.st.invitaciones.length, 0);
+
+  const ok = await post("/api/github-usuario", { session_id: s.id, github: "@comprador-dev" });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.invitacion_estado, "enviada");
+  assert.equal(ok.body.github_usuario, "Comprador-Dev");
+  assert.deepEqual(mock.st.invitaciones[0], { repo: "dueno/code-framework", login: "comprador-dev", permiso: "pull" });
+
+  const rep = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(rep.status, 200);
+  assert.equal(mock.st.invitaciones.length, 1);
+  assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "otro" })).status, 409);
+
+  const recordatorio = mock.st.mails.find(m => m.subject === "Falta tu usuario de GitHub");
+  assert.equal(recordatorio.cancelado, true);
+  assert.equal(mock.st.mails.filter(m => /invitación a la plantilla/.test(m.subject)).length, 1);
+});
+
+test("GitHub: MP sin mail del pagador lo toma del formulario y manda los mails sin recordatorio", async () => {
+  mock.st.usuarios.set("compradora", { login: "compradora", type: "User" });
+  const p = pagoMp("approved");
+  delete p.payer.email;
+  await post("/api/mp-webhook", { type: "payment", data: { id: String(p.id) } });
+  assert.equal(mock.st.mails.length, 0);
+  const r = await post("/api/github-usuario", { payment_id: String(p.id), external_reference: p.external_reference, github: "compradora", email: "nueva@ejemplo.test" });
+  assert.equal(r.status, 200);
+  const asuntos = mock.st.mails.map(m => m.subject);
+  assert.deepEqual(asuntos, ["Tu acceso a Code Framework", "Tu primer pedido a Claude", "Una semana con Code Framework"]);
+  assert.match(mock.st.mails[0].text, /Ya cargaste tu usuario de GitHub \(compradora\)/);
+  assert.equal(mock.st.mails[0].to, "nueva@ejemplo.test");
+});
+
+// ---------- gracias.html sin pago ----------
+test("gracias.html sin pago: la API no confirma, no invita y la página no trae la agenda ni la plantilla", async () => {
+  assert.equal((await get("/api/pago")).body.pagado, false);
+  assert.equal((await get("/api/pago?session_id=cs_test_inventado1234567890")).body.motivo, "no_encontrado");
+  assert.equal((await get("/api/pago?session_id=../../etc")).body.motivo, "no_encontrado");
+  const g = await post("/api/github-usuario", { session_id: "cs_test_inventado1234567890", github: "alguien" });
+  assert.equal(g.status, 403);
+  assert.equal(mock.st.invitaciones.length, 0);
+  const html = await fs.readFile(new URL("../framework/gracias.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /calendar\.google\.com/);
+  assert.doesNotMatch(html, /github\.com\/[^/"]+\/code-framework/);
+  assert.match(html, /\/api\/pago/);
+});
+
+// ---------- textos ----------
+test("Mails: sin rayas largas, con voseo y links completos", async () => {
+  mock.st.usuarios.set("dev", { login: "dev", type: "User" });
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  await post("/api/github-usuario", { session_id: s.id, github: "dev" });
+  assert.equal(mock.st.mails.length, 5);
+  for (const m of mock.st.mails) {
+    assert.doesNotMatch(m.text + m.subject, /—/);
+    assert.doesNotMatch(m.text, /undefined|null/);
+  }
+  assert.match(mock.st.mails[0].text, /Cargá tu usuario de GitHub/);
+});

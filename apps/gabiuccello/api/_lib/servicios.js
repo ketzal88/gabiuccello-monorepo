@@ -1,0 +1,121 @@
+// Clientes mínimos de Stripe, Mercado Pago, GitHub y Resend (fetch). Las bases de URL son configurables
+// para poder probar contra servicios simulados.
+import crypto from "node:crypto";
+import Stripe from "stripe";
+import { cfg } from "./config.js";
+
+async function pedir(url, opts = {}) {
+  const r = await fetch(url, opts);
+  const txt = await r.text();
+  let body = txt;
+  try { body = txt ? JSON.parse(txt) : null; } catch { /* texto plano */ }
+  return { status: r.status, ok: r.ok, body };
+}
+
+// ---------- Stripe ----------
+let _stripe;
+export function verificarEventoStripe(raw, firma) {
+  const c = cfg().stripe;
+  if (!c.webhookSecret) throw new Error("falta STRIPE_WEBHOOK_SECRET");
+  _stripe ||= new Stripe(c.secret || "sk_test_sin_clave");
+  return _stripe.webhooks.constructEvent(raw, firma, c.webhookSecret); // tira error si la firma no coincide o venció (tolerancia 300 s)
+}
+
+export async function sesionStripe(id) {
+  const c = cfg().stripe;
+  const r = await pedir(`${c.api}/v1/checkout/sessions/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${c.secret}` },
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`stripe sesion ${r.status}`);
+  return r.body;
+}
+
+// ---------- Mercado Pago ----------
+export async function crearPreferenciaMp(pref, idem) {
+  const c = cfg().mp;
+  const r = await pedir(`${c.api}/checkout/preferences`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.token}`, "Content-Type": "application/json", "X-Idempotency-Key": idem },
+    body: JSON.stringify(pref),
+  });
+  if (!r.ok) throw new Error(`mp preferencia ${r.status}`);
+  return r.body;
+}
+
+export async function pagoMp(id) {
+  const c = cfg().mp;
+  const r = await pedir(`${c.api}/v1/payments/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${c.token}` },
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`mp pago ${r.status}`);
+  return r.body;
+}
+
+// Firma opcional de MP (x-signature: "ts=...,v1=..."). Manifest: id:<data.id>;request-id:<x-request-id>;ts:<ts>;
+export function firmaMpValida({ firma, requestId, dataId }) {
+  const secreto = cfg().mp.webhookSecret;
+  if (!secreto) return true; // sin secreto configurado se confía en la consulta GET /v1/payments/{id}
+  const partes = Object.fromEntries(String(firma || "").split(",").map(p => p.trim().split("=")));
+  if (!partes.ts || !partes.v1) return false;
+  let manifest = "";
+  if (dataId) manifest += `id:${String(dataId).toLowerCase()};`;
+  if (requestId) manifest += `request-id:${requestId};`;
+  manifest += `ts:${partes.ts};`;
+  const esperado = crypto.createHmac("sha256", secreto).update(manifest).digest("hex");
+  const a = Buffer.from(esperado), b = Buffer.from(String(partes.v1));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// ---------- GitHub ----------
+const ghHeaders = () => ({
+  Authorization: `Bearer ${cfg().github.token}`,
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  "User-Agent": "code-framework-entrega",
+});
+
+export async function usuarioGithub(login) {
+  const r = await pedir(`${cfg().github.api}/users/${encodeURIComponent(login)}`, { headers: ghHeaders() });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`github usuario ${r.status}`);
+  return r.body;
+}
+
+// 201 = invitación creada, 204 = ya tenía acceso.
+export async function invitarGithub(login) {
+  const g = cfg().github;
+  const r = await pedir(`${g.api}/repos/${g.owner}/${g.repo}/collaborators/${encodeURIComponent(login)}`, {
+    method: "PUT",
+    headers: { ...ghHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ permission: g.permiso }),
+  });
+  if (r.status === 201) return "enviada";
+  if (r.status === 204) return "ya_tenia_acceso";
+  throw new Error(`github invitar ${r.status}`);
+}
+
+// ---------- Resend ----------
+export async function enviarMail({ to, subject, text, html, scheduledAt, idem }) {
+  const c = cfg().resend;
+  const body = { from: c.from, to: [to], subject, text, html };
+  if (c.replyTo) body.reply_to = c.replyTo;
+  if (scheduledAt) body.scheduled_at = scheduledAt;
+  const r = await pedir(`${c.api}/emails`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json", "Idempotency-Key": idem },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`resend ${r.status}`);
+  return r.body.id;
+}
+
+export async function cancelarMail(id) {
+  const c = cfg().resend;
+  const r = await pedir(`${c.api}/emails/${encodeURIComponent(id)}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.key}` },
+  });
+  return r.ok;
+}

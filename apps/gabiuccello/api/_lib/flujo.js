@@ -1,0 +1,191 @@
+// Lógica del post-compra: clasificar el pago, registrar (idempotente), programar mails y entregar el acceso.
+import { cfg, log } from "./config.js";
+import { store } from "./store.js";
+import { sesionStripe, pagoMp, usuarioGithub, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
+import { armarMail } from "./mails.js";
+
+const H = 3600e3;
+export const RE_SESION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
+export const RE_PAGO_MP = /^\d{1,20}$/;
+export const RE_REF_MP = /^cf\.[a-f0-9]{24}(\.v\d{13})?$/;
+export const RE_GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+export const RE_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+
+// "v1734567890123" -> 1734567890123 (primera visita a la landing, ms)
+export function parseVisita(v) {
+  const m = /(?:^|\.)v(\d{13})$/.exec(String(v || ""));
+  return m ? Number(m[1]) : null;
+}
+
+export function decidirRegalo(primeraVisita, compradoEn) {
+  const c = cfg();
+  if (!primeraVisita || primeraVisita > compradoEn + 10 * 60e3) return c.regaloSiFaltaVisita; // falta o dato imposible
+  return compradoEn <= primeraVisita + c.regaloHoras * H;
+}
+
+// ---------- clasificar pagos ----------
+export function clasificarStripe(s) {
+  const c = cfg().stripe;
+  const esProducto = c.paymentLink
+    ? s.payment_link === c.paymentLink
+    : s.amount_total === c.montoCentavos && s.currency === c.moneda;
+  if (!esProducto) return { estado: "otro_producto" };
+  if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
+  return {
+    estado: "pagado",
+    compra: {
+      id: `stripe:${s.id}`,
+      medio: "stripe",
+      pago_id: s.id,
+      referencia: s.client_reference_id || null,
+      monto: s.amount_total / 100,
+      moneda: "USD",
+      comprado_en: new Date(s.created * 1000).toISOString(), // inicio del checkout: dentro de la ventana del regalo
+      primera_visita: parseVisita(s.client_reference_id),
+      email: s.customer_details?.email || null,
+    },
+  };
+}
+
+export function clasificarMp(p) {
+  const c = cfg().mp;
+  if (!RE_REF_MP.test(p.external_reference || "")) return { estado: "otro_producto" };
+  if (p.currency_id !== "ARS" || Number(p.transaction_amount) < c.monto) return { estado: "monto_invalido" };
+  if (p.status === "pending" || p.status === "in_process" || p.status === "authorized") return { estado: "pendiente" };
+  if (p.status !== "approved") return { estado: "no_pagado" };
+  return {
+    estado: "pagado",
+    compra: {
+      id: `mp:${p.id}`,
+      medio: "mercadopago",
+      pago_id: String(p.id),
+      referencia: p.external_reference,
+      monto: Number(p.transaction_amount),
+      moneda: "ARS",
+      comprado_en: p.date_created || p.date_approved || new Date().toISOString(),
+      primera_visita: parseVisita(p.external_reference),
+      email: p.payer?.email || null,
+    },
+  };
+}
+
+// ---------- registro + mails ----------
+export async function registrar(compra) {
+  const ahora = new Date().toISOString();
+  const regalo = decidirRegalo(compra.primera_visita, Date.parse(compra.comprado_en));
+  const { creado, rec } = await store().insertIfAbsent({
+    ...compra,
+    regalo,
+    github_usuario: null,
+    invitacion_estado: "pendiente",
+    invitacion_en: null,
+    mails: {},
+    creado_en: ahora,
+    actualizado_en: ahora,
+  });
+  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `regalo=${rec.regalo}`);
+  return asegurarMails(rec);
+}
+
+// Plan de mails desde el registro de la compra. Cada uno se manda una sola vez (registro + Idempotency-Key de Resend).
+const PLAN = [
+  { tipo: "bienvenida", horas: 0 },
+  { tipo: "recordatorio_github", horas: 24, siFaltaGithub: true },
+  { tipo: "dia2", horas: 48 },
+  { tipo: "dia7", horas: 168 },
+];
+
+export async function asegurarMails(rec) {
+  if (!rec.email) return rec; // MP a veces no trae el mail: se pide en gracias.html
+  const base = Date.parse(rec.creado_en);
+  for (const m of PLAN) {
+    if (rec.mails?.[m.tipo]) continue;
+    if (m.siFaltaGithub && rec.github_usuario) continue;
+    const cuando = base + m.horas * H;
+    const programado = cuando > Date.now() + 60e3 ? new Date(cuando).toISOString() : null;
+    rec = await mandar(rec, m.tipo, programado);
+  }
+  return rec;
+}
+
+async function mandar(rec, tipo, programado = null) {
+  const m = armarMail(tipo, rec);
+  const id = await enviarMail({ to: rec.email, ...m, scheduledAt: programado, idem: `cf-${rec.id}-${tipo}` });
+  log("mail", rec.id, `${tipo}${programado ? " programado" : ""}`);
+  const mails = { ...(rec.mails || {}), [tipo]: { id, programado, enviado_en: new Date().toISOString() } };
+  return store().patch(rec.id, { mails });
+}
+
+// ---------- resolver la compra desde gracias.html ----------
+// Devuelve { estado, rec? }. Nunca confía en la visita: consulta el registro o al medio de pago.
+export async function resolverCompra({ session_id, payment_id, external_reference }) {
+  if (session_id) {
+    if (!RE_SESION.test(session_id)) return { estado: "no_encontrado" };
+    let rec = await store().get(`stripe:${session_id}`);
+    if (rec) return { estado: "pagado", rec };
+    const s = await sesionStripe(session_id);
+    if (!s) return { estado: "no_encontrado" };
+    const r = clasificarStripe(s);
+    if (r.estado !== "pagado") return { estado: r.estado === "otro_producto" ? "no_encontrado" : r.estado };
+    return { estado: "pagado", rec: await registrar(r.compra) };
+  }
+  if (payment_id) {
+    if (!RE_PAGO_MP.test(payment_id) || !RE_REF_MP.test(external_reference || "")) return { estado: "no_encontrado" };
+    const rec = await store().get(`mp:${payment_id}`);
+    if (rec) return rec.referencia === external_reference ? { estado: "pagado", rec } : { estado: "no_encontrado" };
+    const p = await pagoMp(payment_id);
+    if (!p || p.external_reference !== external_reference) return { estado: "no_encontrado" };
+    const r = clasificarMp(p);
+    if (r.estado !== "pagado") return { estado: r.estado === "otro_producto" ? "no_encontrado" : r.estado };
+    return { estado: "pagado", rec: await registrar(r.compra) };
+  }
+  return { estado: "no_encontrado" };
+}
+
+// ---------- entrega ----------
+export async function cargarGithub(rec, loginPedido) {
+  const login = String(loginPedido || "").trim().replace(/^@/, "");
+  if (!RE_GITHUB.test(login)) return { error: "usuario_invalido" };
+  if (rec.invitacion_estado !== "pendiente") {
+    if (rec.github_usuario?.toLowerCase() === login.toLowerCase()) return { rec }; // reintento: no se duplica
+    return { error: "ya_cargado" };
+  }
+  const u = await usuarioGithub(login);
+  if (!u || u.type !== "User") return { error: "usuario_no_existe" };
+  const estado = await invitarGithub(u.login);
+  log("github_invitacion", rec.id, estado);
+  rec = await store().patch(rec.id, { github_usuario: u.login, invitacion_estado: estado, invitacion_en: new Date().toISOString() });
+
+  // ya no hace falta el recordatorio de 24 h
+  const rg = rec.mails?.recordatorio_github;
+  if (rg?.programado && Date.parse(rg.programado) > Date.now() && !rg.cancelado) {
+    const ok = await cancelarMail(rg.id);
+    rec = await store().patch(rec.id, { mails: { ...rec.mails, recordatorio_github: { ...rg, cancelado: ok } } });
+  }
+  // si la bienvenida todavía no salió (MP sin mail), la bienvenida ya incluye el acceso
+  if (rec.email && rec.mails?.bienvenida && !rec.mails?.acceso) rec = await mandar(rec, "acceso");
+  return { rec };
+}
+
+// Solo si el medio de pago no trajo el mail (pasa en MP). Los mails pendientes los manda asegurarMails.
+export async function cargarEmail(rec, email) {
+  if (rec.email || !RE_EMAIL.test(String(email || ""))) return rec;
+  return store().patch(rec.id, { email: String(email).trim() });
+}
+
+// Lo que ve el comprador en gracias.html (solo si está pago).
+export function vistaPublica(rec) {
+  const c = cfg();
+  return {
+    pagado: true,
+    medio: rec.medio,
+    regalo: !!rec.regalo,
+    agenda: rec.regalo ? c.agendaUrl || null : null,
+    email: rec.email,
+    github_usuario: rec.github_usuario,
+    invitacion_estado: rec.invitacion_estado,
+    plantilla_url: rec.invitacion_estado === "pendiente" ? null : c.github.plantillaUrl,
+    invitaciones_url: rec.invitacion_estado === "enviada" ? c.github.invitacionesUrl : null,
+    pro_url: c.proUrl[rec.medio] || null,
+  };
+}

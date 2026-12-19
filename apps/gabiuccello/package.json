@@ -1,0 +1,14 @@
+{
+  "name": "gabiuccello-web",
+  "private": true,
+  "type": "module",
+  "description": "Sitio estático gabiuccello.com + funciones de Vercel (api/) del post-compra de Code Framework.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/post-compra.test.mjs",
+    "e2e": "node tests/e2e-local.mjs"
+  },
+  "dependencies": {
+    "stripe": "^17.0.0"
+  }
+}
