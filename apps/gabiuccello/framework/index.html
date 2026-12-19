@@ -4,256 +4,293 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code Framework · Gabi Uccello</title>
-<meta name="description" content="Construí con IA lo que siempre te imaginaste, aunque nunca hayas programado. Code Framework, guía de arranque y una sesión 1:1 de 30 minutos para arrancar tu proyecto.">
+<meta name="description" content="Construí con IA lo que siempre te imaginaste, aunque nunca hayas programado. Code Framework, guía de arranque y una sesión 1:1 de regalo.">
 <meta property="og:title" content="Code Framework · Construí con IA lo que siempre te imaginaste">
-<meta property="og:description" content="Tu primera app, web o automatización andando con Claude, aunque nunca hayas programado.">
+<meta property="og:description" content="Apps, webs y automatizaciones con Claude, aunque nunca hayas programado.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0d12; --bg2:#12151c; --card:#161a23; --line:#262b38;
-  --tx:#eef0f5; --mute:#9aa3b5; --acc:#7cf0b4; --acc2:#5b8cff; --bad:#ff7a7a;
+  --paper:#FFFFFF; --surface:#F4F6FB; --line:#E3E7EF;
+  --ink:#0B0D12; --mute:#4A5263; --accent:#2546F5; --soft:#EAEEFF;
+  --signal:#C2410C; --ok:#0F7A47;
+  --dk:#0B0D12; --dk2:#151922; --dkline:#262B37; --dkmute:#A3ABBA; --accentdk:#6680FF;
+  --r-sm:6px; --r-md:12px; --r-lg:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
-h1{font-size:clamp(36px,7vw,64px);font-weight:800}
-h2{font-size:clamp(28px,4.6vw,40px);font-weight:800;margin-bottom:14px}
-h3{font-size:19px;font-weight:600;margin-bottom:6px}
-p.lead{color:var(--mute);font-size:19px;max-width:660px}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(44px,7vw,76px);font-weight:800}
+h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--mute);max-width:470px;margin-top:20px}
 .mono{font-family:"JetBrains Mono",monospace}
-.center{text-align:center}.center p.lead{margin-left:auto;margin-right:auto}
-.promo{background:#0f1f19;border-bottom:1px solid #2c4a3d;color:var(--acc);text-align:center;font-size:14px;padding:9px 16px;font-family:"JetBrains Mono",monospace}
-.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc);border:1px solid #2c4a3d;background:#0f1f19;padding:5px 12px;border-radius:99px;margin-bottom:22px}
-.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-block;background:var(--acc);color:#06150d;font-weight:800;padding:16px 28px;border-radius:12px;text-decoration:none;font-size:18px;transition:transform .15s;box-shadow:0 8px 30px -8px rgba(124,240,180,.5)}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);box-shadow:none;margin-left:10px}
-.sub{color:var(--mute);font-size:14px;margin-top:12px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.badges span{font-size:13px;color:var(--mute);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
-.hero{padding:76px 0 56px;background:radial-gradient(900px 400px at 70% -10%,rgba(91,140,255,.18),transparent),radial-gradient(700px 360px at 10% 0%,rgba(124,240,180,.12),transparent)}
-.hero p.lead{margin:22px 0 30px}
-.grid{display:grid;gap:16px;margin-top:34px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card p{color:var(--mute);font-size:16px}
-.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.x li,.ok li{list-style:none;padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--line)}
-.x li:last-child,.ok li:last-child{border:0}
-.x li:before{content:"×";position:absolute;left:0;color:var(--bad);font-weight:800;font-size:22px;line-height:1.2}
-.ok li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
-.num{font-family:"JetBrains Mono",monospace;color:var(--acc);font-size:14px;margin-bottom:8px}
-.term{background:#07090d;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px;max-width:720px}
-.term .bar{background:#10131a;padding:10px 14px;display:flex;gap:7px}
-.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a2f3c}
-.term pre{padding:18px 20px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.7;overflow-x:auto;color:#cfd5e4}
-.term .r{color:var(--bad)} .term .g{color:var(--acc)} .term .m{color:var(--mute)}
-.mini{margin-top:18px;border-radius:12px}
-.founder{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
-.chat{background:#07090d;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px;color:var(--tx)}
-.chat:before{content:"Pedido";display:block;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);margin-bottom:6px}
-.founder .big{font-size:22px;font-weight:600;line-height:1.35;max-width:640px}
-.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:34px}
-.vs .card.bad{border-color:#4a2c2c}
-.vs .card.good{border-color:#2c4a3d}
-.vs h3{font-family:"JetBrains Mono",monospace;font-size:15px;margin-bottom:10px}
-.stack{max-width:640px;margin:34px auto 0;background:var(--card);border:1px solid #2c4a3d;border-radius:22px;padding:30px 26px;box-shadow:0 0 80px -30px rgba(124,240,180,.4);text-align:left}
-.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.row b{font-weight:600}.row small{display:block;color:var(--mute);font-size:14px}
-.row s{color:var(--mute);white-space:nowrap}
-.total{display:flex;justify-content:space-between;padding:16px 0 4px;color:var(--mute)}
-.price{font-size:56px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:8px 0 2px}
-.price-l{text-align:center;color:var(--mute);font-size:14px}
-.stack .btn{display:block;text-align:center;margin-top:20px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px}
-summary{cursor:pointer;font-weight:600;font-size:18px}
-details p{color:var(--mute);margin-top:10px;font-size:16px}
-footer{padding:40px 0 110px;color:var(--mute);font-size:14px;text-align:center}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(11,13,18,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px;display:none;z-index:9;text-align:center}
-.sticky .btn{padding:13px 22px;font-size:16px;width:100%;max-width:420px;margin:0}
-@media(max-width:720px){section{padding:54px 0}.sticky{display:block}body{font-size:16px}.btn.ghost{margin:12px 0 0}}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#1736d8}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.mark{display:inline;background:linear-gradient(transparent 62%,var(--soft) 62%);font-weight:600;color:var(--ink)}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:"Inter Tight";font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:2px;margin-left:3px}
+.nav .btn{padding:10px 18px;font-size:14px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:40px 0 80px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .price{margin-top:18px;font-size:15px}
+.bento{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;gap:12px}
+.b{border-radius:var(--r-lg);padding:18px;position:relative;overflow:hidden}
+.b-blue{background:var(--accent);color:#fff;grid-row:span 2;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end}
+.b-blue:before{content:"";position:absolute;top:22px;left:22px;width:130px;height:90px;background-image:radial-gradient(#fff 2px,transparent 2.5px);background-size:22px 22px;opacity:.85}
+.b-dark{background:var(--dk);color:#E7EAF2}
+.b-soft{background:var(--soft)}
+.chat{background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+.chat small{display:block;font-family:"JetBrains Mono";font-size:11px;color:var(--mute);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.chat.me{margin-left:26px;margin-bottom:10px}
+.chat.cl{margin-right:26px;background:#10141d;color:#E7EAF2}
+.chat.cl small{color:var(--accentdk)}
+.chat.cl b{color:#3DD68C;font-weight:600}
+.term{font-family:"JetBrains Mono";font-size:12px;line-height:1.7}
+.term .r{color:#FF8A45}.term .g{color:#3DD68C}.term .m{color:var(--dkmute)}
+.tag{font-family:"JetBrains Mono";font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);display:block;margin-bottom:8px}
+.b-dark .tag{color:var(--dkmute)}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-top:6px}
+.check:before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent);color:#fff;font-size:12px}
+.sq{position:absolute;right:16px;bottom:16px;width:28px;height:28px;border-radius:8px;background:var(--signal)}
+
+/* pillars */
+.band{background:var(--accent);padding:44px 0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pill{background:#fff;border-radius:var(--r-lg);padding:24px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.ic svg{width:20px;height:20px}
+.pill ul{list-style:none;margin-top:12px}
+.pill li{display:flex;gap:9px;align-items:center;padding:4px 0;color:var(--mute)}
+.pill li:before{content:"✓";display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:5px;background:var(--soft);color:var(--accent);font-size:11px;font-weight:700}
+
+/* sections */
+section{padding:96px 0}
+.dk{background:var(--dk);color:#F2F4F7}
+.dk .lead{color:var(--dkmute)}
+.kicker{font-weight:600;font-size:15px;color:var(--accent);margin-bottom:14px;display:block}
+.dk .kicker{color:var(--accentdk)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dk .chip{border-color:var(--dkline);color:#D5DAE3}
+.dk .chip.on{background:var(--accentdk);border-color:var(--accentdk);color:#0B0D12}
+
+.asks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.ask{background:var(--dk2);border:1px solid var(--dkline);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px}
+.ask .chat{font-size:13.5px;box-shadow:none}
+.ask p{font-size:14px;color:var(--dkmute)}
+.ask p b{color:#F2F4F7;font-weight:600;display:block;font-size:15px;margin-bottom:2px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.flow{background:var(--dk);color:#E7EAF2;border-radius:var(--r-lg);padding:22px}
+.flow .top{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--dkmute);margin-bottom:14px}
+.flow .top span:last-child{color:#3DD68C}
+.step{display:flex;gap:14px;align-items:flex-start;padding:10px 0;opacity:.45;transition:opacity .4s}
+.step.on{opacity:1}
+.step .n{flex:none;width:38px;height:38px;border-radius:10px;background:var(--dk2);border:1px solid var(--dkline);display:grid;place-items:center;font-family:"JetBrains Mono";font-size:13px}
+.step.on .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.step b{display:block;font-weight:600}
+.step small{color:var(--dkmute);font-size:13px}
+
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;background:#fff;box-shadow:0 30px 60px -40px rgba(37,70,245,.45)}
+.items{list-style:none}
+.items li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
+.items li:before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent);color:#fff;font-size:12px;margin-right:-4px}
+.items li span{flex:1}
+.items s{color:var(--mute);font-weight:400;white-space:nowrap}
+.big{font-family:"JetBrains Mono";font-weight:700;font-size:52px;letter-spacing:-.04em;margin:20px 0 4px}
+.card .btn{width:100%;justify-content:center;margin-top:10px}
+.fine{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
+
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:8px}
+
+.end{background:var(--surface);text-align:center}
+.end .lead{margin:16px auto 28px}
+footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:9}
+.sticky .btn{width:100%;justify-content:center;box-shadow:0 10px 30px -8px rgba(37,70,245,.6)}
+
+@media(max-width:860px){
+  .hero,.split,.offer{grid-template-columns:1fr;gap:36px}
+  .pillars{grid-template-columns:1fr}
+  .asks{grid-template-columns:1fr 1fr}
+  section{padding:68px 0}
+  .sticky{display:block}
+}
+@media(max-width:520px){
+  .asks{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .b-blue{min-height:300px;grid-row:auto}
+  .nav .btn{display:none}
+}
 </style>
 </head>
 <body>
 
-<div class="promo">Pago único · Sin mensualidad · Sesión 1:1 de regalo</div>
+<div class="wrap">
+  <nav class="nav">
+    <a class="logo" href="https://gabiuccello.com">Gabi Uccello<i></i></a>
+    <a class="btn" href="#oferta">Quiero el framework</a>
+  </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="tag">Code Framework</span>
-    <h1>Construí con IA <span class="grad">lo que siempre te imaginaste</span></h1>
-    <p class="lead">Apps, webs, automatizaciones, agentes. Aunque nunca hayas programado: vos le contás a Claude lo que querés, Claude escribe el código y Code Framework controla que lo pruebe y no rompa lo que ya funciona.</p>
-    <a class="btn" href="#oferta" data-checkout>Quiero Code Framework</a><a class="btn ghost" href="#como">Cómo funciona</a>
-    <div class="badges"><span>Pago único</span><span>Sin terminal</span><span>Desde la app de Claude</span></div>
-    <div class="term" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i></div>
-<pre><span class="m">$</span> git push origin main
-<span class="r">pre-push-guard: push bloqueado</span>
-<span class="m">  motivo:</span> hay una clave de API en el commit
-<span class="m">  qué hacer:</span> sacala del código y guardala en .env
-<span class="g">Nada salió a internet.</span></pre>
-    </div>
-  </div>
-</header>
-
-<section>
-  <div class="wrap founder">
+  <header class="hero">
     <div>
-      <span class="tag">Quién lo armó</span>
-      <p class="big">Soy Gabi Uccello. Llevo una agencia de marketing y nunca aprendí a programar.</p>
-      <p class="lead" style="margin-top:14px">Le pido a Claude lo que antes le pedía a un programador: la tienda, las apps, los reportes. Aprendí a los golpes qué le tenés que pedir y qué controlar. Cada regla del framework salió de algo que se rompió y no quería que volviera a pasar.</p>
+      <h1>Construí con IA lo que siempre te imaginaste.</h1>
+      <p class="lead">Apps, webs y automatizaciones, aunque nunca hayas programado. Vos le pedís a Claude. El framework controla que funcione.</p>
+      <p class="price"><span class="mark">USD 50 · pago único · sesión 1:1 de regalo</span></p>
+      <div class="ctas">
+        <a class="btn" href="#oferta">Quiero Code Framework</a>
+        <a class="btn line" href="#como">Cómo funciona</a>
+      </div>
+    </div>
+    <div class="bento" aria-hidden="true">
+      <div class="b b-blue">
+        <div class="chat me"><small>Vos</small>Armame una landing para mi estudio, con un botón de WhatsApp.</div>
+        <div class="chat cl"><small>Claude</small>Lista. Probé el botón y los formularios: <b>todo pasa ✓</b></div>
+      </div>
+      <div class="b b-dark">
+        <span class="tag">Control</span>
+        <div class="term"><span class="r">push frenado</span><br><span class="m">hay una clave adentro</span><br><span class="g">nada salió a internet</span></div>
+      </div>
+      <div class="b b-soft">
+        <span class="tag">Antes de decir "listo"</span>
+        <div class="check">Lo prueba</div>
+        <div class="check">Se acuerda</div>
+        <div class="sq"></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="band">
+  <div class="wrap pillars">
+    <div class="pill">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Pedís como hablás</h3>
+      <ul><li>Desde la app de Claude</li><li>Sin terminal</li><li>10 pedidos de ejemplo</li></ul>
+    </div>
+    <div class="pill">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Claude se controla</h3>
+      <ul><li>Prueba antes de decir "listo"</li><li>No sube tus claves</li><li>Se acuerda de lo decidido</li></ul>
+    </div>
+    <div class="pill">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Arrancamos juntos</h3>
+      <ul><li>Sesión 1:1 de 30 min</li><li>Guía paso a paso</li><li>Actualizaciones 6 meses</li></ul>
     </div>
   </div>
-</section>
+</div>
 
-<section class="alt">
+<section class="dk">
   <div class="wrap">
-    <h2>Ideas, tenés. El problema es que se rompa.</h2>
-    <p class="lead">Claude Code arma lo que le pedís. A la semana, el proyecto ya tiene vida propia y empiezan los problemas.</p>
-    <div class="grid g3">
-      <div class="card"><h3>Se olvida de todo</h3><p>Decidieron algo ayer y hoy lo hace distinto.</p>
-        <div class="term mini"><pre><span class="m">vos:</span> usá la tabla que definimos
-<span class="r">claude:</span> ¿qué tabla?</pre></div></div>
-      <div class="card"><h3>Dice "listo" sin probar</h3><p>Te entrega algo que nunca corrió.</p>
-        <div class="term mini"><pre><span class="g">claude:</span> Listo, funciona.
-<span class="r">tests: 0 ejecutados</span></pre></div></div>
-      <div class="card"><h3>Sube tus claves</h3><p>Una contraseña en un commit y queda en internet.</p>
-        <div class="term mini"><pre><span class="r">+ API_KEY="sk-..."</span>
-<span class="m">git push → publicado</span></pre></div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap center">
-    <h2>Claude escribe. El framework controla.</h2>
-    <p class="lead">Tu proyecto ya viene armado con reglas, memoria y controles que Claude sigue solo. Vos pedís lo que querés construir.</p>
-    <div class="vs" style="text-align:left">
-      <div class="card bad"><h3>Claude Code solo</h3>
-        <ul class="x"><li>Cada sesión arranca de cero</li><li>Verifica si se acuerda</li><li>Las claves dependen de tu atención</li><li>Relee todo y gasta el plan</li></ul></div>
-      <div class="card good"><h3>Claude Code + Code Framework</h3>
-        <ul class="ok"><li>Reglas y memoria que persisten</li><li>Prueba antes de decir "listo"</li><li>Escáner de claves y push bloqueado</li><li>Reglas de consumo de contexto</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="como">
-  <div class="wrap">
-    <h2>Vos pedís, Claude construye.</h2>
-    <div class="grid g3">
-      <div class="card"><div class="num">01</div><h3>Instalás la app de Claude</h3><p>En Mac o Windows, y conectás tu cuenta gratuita de GitHub. La guía te lleva paso a paso.</p></div>
-      <div class="card"><div class="num">02</div><h3>Abrís tu proyecto</h3><p>Lo creás desde la plantilla con un botón. Ya trae el framework adentro: no hay nada que copiar ni configurar.</p></div>
-      <div class="card"><div class="num">03</div><h3>Le pedís lo que querés</h3><p>Como se lo contarías a una persona. Para arrancar tenés 10 pedidos de ejemplo listos para usar.</p></div>
-    </div>
-    <p class="lead" style="margin-top:26px">Y en la sesión de 30 minutos lo arrancamos juntos con tu idea.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Construí cualquier cosa.</h2>
-    <p class="lead">El sistema cuida el proceso, no el rubro.</p>
-    <div class="grid g2">
-      <div class="card"><h3>Apps y software</h3><p>Herramientas internas, paneles, productos propios.</p></div>
-      <div class="card"><h3>Webs y tiendas</h3><p>Landings, sitios a medida, integraciones.</p></div>
-      <div class="card"><h3>Automatizaciones</h3><p>Procesos que corren solos y tareas programadas.</p></div>
-      <div class="card"><h3>Agentes con IA</h3><p>Asistentes que hacen trabajo real, con controles.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
+    <span class="kicker">Lo que hice con esto</span>
     <h2>Así se lo pedí.</h2>
-    <p class="lead">Cosas que hice con esto. Es la versión limpia del pedido: la conversación real tuvo más vueltas.</p>
-    <div class="grid g2">
-      <div class="card"><h3>Descuento por cantidad en una tienda</h3>
-        <div class="chat">Quiero que en la ficha se vea cuánto ahorra el cliente si lleva más unidades. Antes de darlo por terminado, probá en el carrito que cobre exactamente ese precio.</div>
-        <p>Lo probó contra el checkout real. Cuando cambiamos los nombres de los packs se rompió, lo detectó y lo arregló.</p></div>
-      <div class="card"><h3>Una tienda cargada en Tiendanube</h3>
-        <div class="chat">Cargá las categorías y la promo por cantidad. Si ves algo que nos puede hacer perder plata, frená y avisame.</div>
-        <p>Avisó que la promo se sumaba al descuento por transferencia: hasta 32% menos. Lo corregimos antes de abrir.</p></div>
-      <div class="card"><h3>Manual de marca y diseño de la tienda</h3>
-        <div class="chat">Con todo lo que sabemos de la marca, armá el manual, la home, la ficha de producto y el menú.</div>
-        <p>Lo hizo en una tarde. Once días después lo cambiamos entero sin costo.</p></div>
-      <div class="card"><h3>La app de mi libro</h3>
-        <div class="chat">Armame una app para acompañar el libro: los 7 pasos, 10 objetivos y un registro diario de 180 días con racha.</div>
-        <p>Está en producción en libro.gabiuccello.com.</p></div>
+    <p class="lead">Nunca aprendí a programar. Esto lo hice escribiéndole a Claude.</p>
+    <div class="chips"><span class="chip on">Tiendas</span><span class="chip on">Apps</span><span class="chip">Diseño</span><span class="chip">Automatizaciones</span></div>
+    <div class="asks">
+      <div class="ask"><div class="chat"><small>Pedido</small>Mostrá cuánto ahorra si lleva más unidades y probá que el carrito cobre ese precio.</div><p><b>Descuento por cantidad</b>Lo probó en el checkout real.</p></div>
+      <div class="ask"><div class="chat"><small>Pedido</small>Cargá la promo. Si ves algo que nos haga perder plata, frená y avisame.</div><p><b>Tienda en Tiendanube</b>Frenó un descuento doble de hasta 32%.</p></div>
+      <div class="ask"><div class="chat"><small>Pedido</small>Con lo que sabemos de la marca, armá el manual, la home y la ficha.</div><p><b>Manual y diseño</b>Lo hizo en una tarde.</p></div>
+      <div class="ask"><div class="chat"><small>Pedido</small>Una app para el libro: 7 pasos, objetivos y un registro de 180 días.</div><p><b>App del libro</b>En producción en libro.gabiuccello.com.</p></div>
     </div>
   </div>
 </section>
 
-<section class="center" id="oferta">
-  <div class="wrap">
-    <h2>Lo que te llevás hoy</h2>
-    <p class="lead">Todo en un solo pago. Sin suscripción.</p>
-    <div class="stack">
-      <div id="items"></div>
-      <div class="total"><span>Valor total</span><s id="total"></s></div>
-      <div class="price-l">Hoy, pago único</div>
-      <div class="price" id="precio">USD 50</div>
+<section id="como">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Cómo funciona</span>
+      <h2>Vos pedís. Claude construye.</h2>
+      <p class="lead">Tu proyecto viene armado con el framework adentro. No hay nada que copiar ni configurar.</p>
+      <div class="chips"><span class="chip on">App de Claude</span><span class="chip">Mac o Windows</span><span class="chip">También desde el celular</span></div>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <div class="top"><span>TU PROYECTO</span><span>● EN MARCHA</span></div>
+      <div class="step on"><div class="n">01</div><div><b>Instalás la app de Claude</b><small>Y conectás tu GitHub gratis</small></div></div>
+      <div class="step"><div class="n">02</div><div><b>Abrís tu proyecto</b><small>Un botón, ya trae todo</small></div></div>
+      <div class="step"><div class="n">03</div><div><b>Le pedís lo que querés</b><small>Como se lo contarías a una persona</small></div></div>
+      <div class="step"><div class="n">04</div><div><b>Claude lo prueba</b><small>Y frena si algo está mal</small></div></div>
+      <div class="step"><div class="n">05</div><div><b>Queda andando</b><small>Sin claves expuestas</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta" style="background:var(--surface)">
+  <div class="wrap offer">
+    <div>
+      <span class="kicker">Todo en un pago</span>
+      <h2>Lo que te llevás.</h2>
+      <p class="lead">Y en la sesión de 30 minutos arrancamos tu idea juntos.</p>
+    </div>
+    <div class="card">
+      <ul class="items" id="items"></ul>
+      <div class="big" id="precio">USD 50</div>
+      <p style="color:var(--mute);font-size:14px">Pago único. Sin mensualidad.</p>
       <a class="btn" href="#" data-checkout>Quiero Code Framework · USD 50</a>
-      <a class="btn ghost" href="#" data-checkout-ars id="btn-ars">Pagar en pesos · $82.500</a>
-      <p class="sub center">Dólares con tarjeta por Stripe. Pesos por Mercado Pago. Necesitás una cuenta de Claude con plan Pro o superior.</p>
+      <a class="btn line" href="#" data-checkout-ars>Pagar en pesos · $82.500</a>
+      <p class="fine">Stripe en dólares · Mercado Pago en pesos<br>Necesitás Claude con plan Pro o superior.</p>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <h2>¿Dudas? Vamos al grano.</h2>
-    <details><summary>¿Tengo que saber programar?</summary><p>No. Todo se hace desde la app de Claude, en la computadora o en el celular, sin terminal. La guía te lleva paso a paso y en la sesión de regalo arrancamos tu proyecto juntos.</p></details>
-    <details><summary>¿Funciona con ChatGPT?</summary><p>No. Está hecho para Claude Code.</p></details>
-    <details><summary>¿Qué pasa después de pagar?</summary><p>Reservás tu sesión de 30 minutos y nos dejás tu usuario de GitHub. Te compartimos la plantilla de tu proyecto y te llega una invitación por mail. Con eso seguís la guía de arranque.</p></details>
-    <details><summary>¿Qué necesito?</summary><p>Una cuenta de Claude con plan Pro o superior (es tuya, no viene incluida), una cuenta gratuita de GitHub y una computadora con Mac o Windows.</p></details>
+<section>
+  <div class="wrap" style="max-width:760px">
+    <h2 style="margin-bottom:18px">Preguntas.</h2>
+    <details><summary>¿Tengo que saber programar?</summary><p>No. Todo se hace desde la app de Claude, sin terminal.</p></details>
+    <details><summary>¿Qué necesito?</summary><p>Claude con plan Pro o superior, una cuenta gratis de GitHub y una compu con Mac o Windows.</p></details>
+    <details><summary>¿Qué pasa después de pagar?</summary><p>Reservás tu sesión, nos dejás tu usuario de GitHub y te compartimos tu proyecto.</p></details>
+    <details><summary>¿Funciona con ChatGPT?</summary><p>No. Está hecho para Claude.</p></details>
     <details><summary>¿Tiene mensualidad?</summary><p>No. Es un pago único.</p></details>
-    <details><summary>¿Y si ya tengo un proyecto empezado?</summary><p>Lo sumás cuando quieras. Cada control que no configurás se saltea sin dar error, así que los activás de a uno.</p></details>
-    <details><summary>¿Cómo recibo las actualizaciones?</summary><p>Durante 6 meses te compartimos cada versión nueva del framework, con las instrucciones para sumarla a tu proyecto.</p></details>
-    <details><summary>¿Reemplaza a Claude Code?</summary><p>No. Se apoya en Claude Code y necesitás tu propio acceso. Es la capa de orden que va arriba.</p></details>
   </div>
 </section>
 
-<section class="center">
+<section class="end">
   <div class="wrap">
-    <h2>Tu idea ya la tenés. Dejá que la construya tu IA.</h2>
-    <p class="lead" style="margin-bottom:28px">Empezá hoy y en la sesión de regalo arrancamos tu primer proyecto juntos.</p>
-    <a class="btn" href="#" data-checkout>Quiero Code Framework</a>
+    <h2>Tu idea ya la tenés.</h2>
+    <p class="lead">Dejá que la construya tu IA.</p>
+    <a class="btn" href="#oferta">Quiero Code Framework</a>
   </div>
 </section>
 
-<footer><div class="wrap">Code Framework · Gabi Uccello</div></footer>
-<div class="sticky"><a class="btn" href="#oferta" data-checkout>Quiero Code Framework</a></div>
+<footer>Code Framework · Gabi Uccello</footer>
+<div class="sticky"><a class="btn" href="#oferta">Quiero Code Framework · USD 50</a></div>
 
 <script>
-/* COMPLETAR ANTES DE PUBLICAR: precios y link de checkout */
 const CONFIG = {
-  precio: "USD 50",
-  precioArs: "$82.500 ARS",        // USD 50 x 1.650 (Gabriel, 2026-12-19)
-  total: "",                       // sin valor total tachado: solo se muestra lo que tiene precio real
   checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",   // Stripe Beast Machine, USD 50 (2026-12-19)
   checkoutArs: "https://mpago.la/138WCtx",                         // Mercado Pago, $82.500 (verificado 2026-12-19)
   items: [
-    { n: "Code Framework completo", d: "Claude prueba antes de decir \"listo\" y no sube tus claves", v: "" },
-    { n: "Arranque guiado", d: "Instalación paso a paso, plantilla de primer proyecto y 10 pedidos de ejemplo", v: "" },
-    { n: "Sesión 1:1 de 30 minutos, de regalo", d: "Arrancamos tu proyecto juntos. Mi hora de sesión vale USD 200", v: "USD 100" },
-    { n: "Actualizaciones por 6 meses", d: "Cada versión nueva del framework", v: "" }
+    ["Code Framework completo", ""],
+    ["Guía de arranque y 10 pedidos de ejemplo", ""],
+    ["Sesión 1:1 de 30 min, de regalo", "USD 100"],
+    ["Actualizaciones por 6 meses", ""]
   ]
 };
-document.getElementById("precio").textContent = CONFIG.precio;
-if (CONFIG.total) document.getElementById("total").textContent = CONFIG.total; else document.getElementById("total").parentElement.style.display = "none";
-document.getElementById("items").innerHTML = CONFIG.items.map(i =>
-  `<div class="row"><div><b>${i.n}</b><small>${i.d}</small></div>${i.v ? `<s>${i.v}</s>` : ""}</div>`).join("");
-document.querySelectorAll("a[data-checkout]").forEach(a => {
-  if (a.getAttribute("href") === "#") a.href = CONFIG.checkout;
-});
-document.querySelectorAll("a[data-checkout-ars]").forEach(a => { a.href = CONFIG.checkoutArs; });
+document.getElementById("items").innerHTML = CONFIG.items.map(([n,v]) => `<li><span>${n}</span>${v ? `<s>${v}</s>` : ""}</li>`).join("");
+document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
+document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
+// flujo: enciende los pasos de a uno
+const steps=[...document.querySelectorAll(".step")]; let i=0;
+setInterval(()=>{ i=(i+1)%(steps.length+1); steps.forEach((s,k)=>s.classList.toggle("on",k<Math.max(i,1))); },1100);
 </script>
 </body>
 </html>
