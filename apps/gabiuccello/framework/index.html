@@ -423,13 +423,31 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 .offer{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .card{position:relative;border-radius:22px;padding:30px;background:#fff;box-shadow:0 40px 80px -40px rgba(37,70,245,.55)}
 .card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),var(--line) 0 65%,var(--accent) 82%,#FF8A45 90%,var(--line) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
-.items{list-style:none}
-.items li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
-.items li:before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent);color:#fff;font-size:12px;margin-right:-4px}
+.works{text-align:center}
+.works>small{display:block;font:600 13px Inter;color:var(--mute);margin-bottom:10px}
+.works .cl{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 22px 10px 14px;font:700 20px "Inter Tight";letter-spacing:-.02em;box-shadow:0 10px 24px -14px rgba(11,13,18,.35)}
+.works .cl img{width:28px;height:28px}
+.works p{font-size:12.5px;color:var(--mute);margin-top:10px}
+.pr{text-align:center;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.pr .big{font:800 64px/1 "Inter Tight";letter-spacing:-.045em;margin:0}
+.pr p{color:var(--mute);font-size:14px;margin-top:6px}
+.lim{margin:22px 0 10px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font:700 12.5px Inter;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 24px -12px rgba(11,13,18,.6)}
+.lim b{font-family:"JetBrains Mono";color:#FF8A45;letter-spacing:0;margin-left:6px}
+.combo{position:relative;border:2px solid var(--accent);border-radius:18px;padding:18px 10px 10px;margin-top:22px;background:var(--soft);box-shadow:0 0 0 6px rgba(37,70,245,.08),0 20px 40px -20px rgba(37,70,245,.6)}
+.combo .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:#fff;font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.items{list-style:none;border-radius:12px;overflow:hidden}
+.items li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;border-top:1px solid rgba(255,255,255,.18)}
 .items li span{flex:1}
-.items s{color:var(--mute);font-weight:400;white-space:nowrap}
-.big{font-family:"JetBrains Mono";font-weight:700;font-size:56px;letter-spacing:-.04em;margin:20px 0 4px}
-.card .btn{width:100%;justify-content:center;margin-top:10px}
+.items li em{font-style:normal;font:500 12px Inter;opacity:.8;white-space:nowrap}
+.items li s{opacity:.75;font-weight:500;white-space:nowrap}
+.items li.main{background:#fff;color:var(--ink);font:700 17px "Inter Tight";letter-spacing:-.01em;border:0;padding:14px 12px}
+.items li.main em{font:800 20px "Inter Tight";opacity:1;color:var(--ink)}
+.items li.gift-row{background:var(--signal)}
+.card .btn{width:100%;justify-content:center;margin-top:12px}
+.card .btn.shine{padding:18px 24px;font-size:17px}
+.after{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.after li{display:flex;gap:10px;font-size:14px;font-weight:500}
+.after li:before{content:"✓";color:var(--signal);font-weight:800}
 .fine{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
 
 details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -767,13 +785,13 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
       <p class="lead">Y en la sesión de 30 minutos arrancamos tu idea juntos.</p>
     </div>
     <div class="card rv rv-d1">
-      <ul class="items" id="items"></ul>
-      <div class="big" id="precio">USD 50</div>
-      <p style="color:var(--mute);font-size:14px">Pago único. Sin mensualidad.</p>
-      <p class="cd-line" data-cd-line></p>
+      <div class="works"><small>Funciona con</small><span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">Claude</span><p>La suscripción a Claude (plan Pro o superior) no está incluida.</p></div>
+      <div class="pr"><div class="big" id="precio">USD 50</div><p>Pago único, sin mensualidades · o $82.500 por Mercado Pago</p></div>
+      <div class="lim" data-regalo>Sesión 1:1 de regalo por tiempo limitado<b data-cd-inline>48:00:00</b></div>
+      <div class="combo"><span class="tag">✓ Esto es lo que te llevás</span><ul class="items" id="items"></ul></div>
       <a class="btn shine" href="#" data-checkout>Quiero Code Framework · USD 50 <span class="arr">→</span></a>
       <a class="btn line" href="#" data-checkout-ars>Pagar en pesos · $82.500</a>
-      <p class="fine">Stripe en dólares · Mercado Pago en pesos<br>Necesitás Claude con plan Pro o superior.</p>
+      <ul class="after"><li>Después de pagar reservás tu sesión al toque</li><li>Te compartimos tu proyecto en GitHub</li><li>Stripe en dólares · Mercado Pago en pesos</li></ul>
     </div>
   </div>
 </section>
@@ -856,7 +874,7 @@ const ICON = {
   notion: LH("notion"), obsidian: SI("obsidian"), n8n: LH("n8n-color")
 };
 
-document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v]) => `<li><span>${n}</span>${v ? `<s>${v}</s>` : ""}</li>`).join("");
+document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : /de regalo/.test(n) ? `<li class="gift-row"><span>+ Regalo: ${n.replace(", de regalo","")}</span><s>${v}</s></li>` : `<li><span>+ ${n}</span><em>Incluido</em></li>`).join("");
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
 document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
 
