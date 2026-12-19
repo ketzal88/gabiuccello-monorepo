@@ -410,6 +410,38 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 .rv.in{opacity:1;transform:none;filter:none}
 .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
 
+/* equipo de agentes */
+.team{padding:96px 0 72px;background:linear-gradient(180deg,#fff,var(--surface))}
+.team-in{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.team h2{font:800 clamp(32px,4vw,48px)/1.04 "Inter Tight";letter-spacing:-.035em}
+.team h2 em{font-style:normal;color:var(--accent)}
+.team .sub{color:var(--mute);font-size:17px;margin-top:16px;max-width:440px}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.roster span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font:500 13px Inter;transition:all .3s var(--ease)}
+.roster span i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px Inter;font-style:normal;background:var(--c)}
+.roster span.talk{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent);transform:translateY(-2px)}
+.live{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font:500 12px "JetBrains Mono";color:var(--ok);text-transform:uppercase;letter-spacing:.08em}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping2 1.6s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 rgba(15,122,71,.5)}70%{box-shadow:0 0 0 8px rgba(15,122,71,0)}100%{box-shadow:0 0 0 0 rgba(15,122,71,0)}}
+.thread{background:var(--dk);border-radius:22px;padding:18px;height:440px;display:flex;flex-direction:column;box-shadow:0 50px 100px -40px rgba(11,13,18,.55);position:relative;overflow:hidden}
+.thread-top{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--dkline);font:500 12px "JetBrains Mono";color:var(--dkmute)}
+.thread-top b{color:#E7EAF2;font-weight:600}
+.thread-top .av{display:flex;margin-left:auto}
+.thread-top .av i{width:20px;height:20px;border-radius:50%;border:2px solid var(--dk);margin-left:-6px;background:var(--c)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-top:14px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%)}
+.am{display:flex;gap:10px;align-items:flex-start;opacity:0;transform:translateY(10px);transition:all .45s var(--ease)}
+.am.show{opacity:1;transform:none}
+.am>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px Inter;font-style:normal;background:var(--c)}
+.am div{background:var(--dk2);border:1px solid var(--dkline);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:13.5px;line-height:1.45;color:#E7EAF2;max-width:88%}
+.am small{display:block;font:600 11px Inter;color:var(--c);margin-bottom:2px}
+.am.ok div{border-color:rgba(61,214,140,.4)}
+.am.bad div{border-color:rgba(255,138,69,.45)}
+.dots{display:inline-flex;gap:4px;padding:4px 0}
+.dots b{width:6px;height:6px;border-radius:50%;background:var(--dkmute);animation:dot 1s infinite}
+.dots b:nth-child(2){animation-delay:.15s}.dots b:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:960px){.team-in{grid-template-columns:1fr;gap:36px}.team{padding:72px 0 56px}}
+@media(max-width:560px){.thread{height:420px}}
 @media(max-width:960px){
   .hero,.split,.offer{grid-template-columns:1fr;gap:40px}
   .win{transform:none}
@@ -513,6 +545,21 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
   </div>
 </div>
 
+<section class="team" aria-label="Tu equipo de agentes">
+  <div class="wrap team-in">
+    <div class="rv">
+      <h2>Un equipo de especialistas trabajando <em>para vos, 24/7.</em></h2>
+      <p class="sub">Vos pedís una vez. Los agentes se reparten el trabajo, se corrigen entre ellos y te muestran algo que ya funciona.</p>
+      <div class="roster" id="roster"></div>
+      <div class="live">Disponibles 24/7</div>
+    </div>
+    <div class="thread rv rv-d1" aria-hidden="true">
+      <div class="thread-top"><b># tu-proyecto</b> · equipo<span class="av" id="avs"></span></div>
+      <div class="msgs" id="msgs"></div>
+    </div>
+  </div>
+</section>
+
 <div class="band">
   <div class="wrap pillars">
     <div class="pill spot rv">
@@ -528,7 +575,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
     <div class="pill spot rv rv-d2">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <h3>Arrancamos juntos</h3>
-      <ul><li data-regalo>Sesión 1:1 de 30 min de regalo si comprás en las próximas <b data-cd-inline style="color:var(--signal);font-family:'JetBrains Mono';font-weight:600">48:00:00</b></li><li>Guía paso a paso</li><li>Actualizaciones 6 meses</li></ul>
+      <ul><li data-regalo><span>Sesión 1:1 de 30 min de regalo si comprás en las próximas <b data-cd-inline style="color:var(--signal);font-family:'JetBrains Mono';font-weight:600">48:00:00</b></span></li><li>Guía paso a paso</li><li>Actualizaciones 6 meses</li></ul>
     </div>
   </div>
 </div>
@@ -824,6 +871,61 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     url.textContent = D.url; site.classList.add("built"); await wait(300); ship.classList.add("show"); reply.classList.add("idle");
     await wait(4200);
   }
+})();
+
+// equipo de agentes conversando
+(() => {
+  const T = {
+    cto: ["CTO", "#2546F5", "CT"], dis: ["Diseño", "#C026D3", "DI"], dev: ["Desarrollo", "#0F7A47", "DE"],
+    mkt: ["Marketing", "#C2410C", "MK"], qa: ["Revisión", "#0891B2", "QA"]
+  };
+  const roster = document.getElementById("roster"), avs = document.getElementById("avs"), box = document.getElementById("msgs");
+  roster.innerHTML = Object.entries(T).map(([k,[n,c,a]]) => `<span data-k="${k}" style="--c:${c}"><i>${a}</i>${n}</span>`).join("");
+  avs.innerHTML = Object.values(T).map(([,c]) => `<i style="--c:${c}"></i>`).join("");
+  const CHATS = [
+    [["cto","Pedido nuevo: una web de turnos para un consultorio. Me divido el trabajo con ustedes."],
+     ["dis","Armo la estructura y uso los colores de su logo."],
+     ["mkt","Escribo los textos y sumo el botón de WhatsApp."],
+     ["dev","Conecto el calendario y el aviso por mail."],
+     ["qa","Probé una reserva desde el celular: el mail no llega.","bad"],
+     ["dev","Era la dirección de envío. Corregido, probalo de nuevo."],
+     ["qa","Ahora pasa todo ✓","ok"],
+     ["cto","Listo para mostrárselo."]],
+    [["cto","Nos piden un panel con las ventas del mes. ¿Quién arranca?"],
+     ["dev","Traigo los datos de la tienda y de Mercado Pago."],
+     ["dis","Gráficos simples, que se lean en el celular."],
+     ["mkt","Sumo un resumen de qué conviene hacer esta semana."],
+     ["qa","Hay una clave a la vista en el código.","bad"],
+     ["dev","La saqué y quedó guardada aparte."],
+     ["qa","Revisado de nuevo: sin claves, todo pasa ✓","ok"],
+     ["cto","Se lo muestro."]]
+  ];
+  const roles = [...roster.children];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const add = (k, txt, cls) => {
+    const [n,c,a] = T[k], el = document.createElement("div");
+    el.className = "am " + (cls || ""); el.style.setProperty("--c", c);
+    el.innerHTML = `<i>${a}</i><div><small>${n}</small>${txt}</div>`;
+    box.append(el); requestAnimationFrame(() => el.classList.add("show"));
+    while (box.children.length > 7) box.firstElementChild.remove();
+    return el;
+  };
+  let started = false;
+  const run = async () => {
+    for (let c = 0; ; c = (c + 1) % CHATS.length) {
+      for (const [k, txt, cls] of CHATS[c]) {
+        roles.forEach(r => r.classList.toggle("talk", r.dataset.k === k));
+        const typing = add(k, `<span class="dots"><b></b><b></b><b></b></span>`);
+        await wait(RM ? 200 : 900);
+        typing.querySelector("div").innerHTML = `<small>${T[k][0]}</small>${txt}`;
+        if (cls) typing.classList.add(cls);
+        await wait(RM ? 600 : 1500);
+      }
+      roles.forEach(r => r.classList.remove("talk"));
+      await wait(2500);
+    }
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !started) { started = true; o.disconnect(); run(); } }, { threshold: .3 }).observe(box);
 })();
 
 // showcase
