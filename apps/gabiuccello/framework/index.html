@@ -78,6 +78,29 @@ a{color:inherit}
 
 /* sections */
 section{padding:96px 0}
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.testi{display:flex;flex-direction:column;gap:16px}
+.frame{position:relative;aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--dk);cursor:pointer;border:0;padding:0;width:100%;color:#fff;text-align:left}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,13,18,.78))}
+.frame.playing:after,.frame.playing .play,.frame.playing .dur,.frame.playing .res{display:none}
+.frame video{z-index:3}
+.mock{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px) 0 0/16px 16px,var(--bg,var(--accent))}
+.mock b{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:800 120px/1 "Inter Tight";letter-spacing:-.04em;opacity:.18}
+.play{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:999px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:transform .2s}
+.frame:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.play:before{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--ink)}
+.dur{position:absolute;top:14px;right:14px;z-index:2;font:500 12px "JetBrains Mono";background:rgba(11,13,18,.6);padding:4px 8px;border-radius:999px}
+.res{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;font:600 15px/1.3 Inter}
+.res small{display:block;font:500 11px "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-bottom:4px}
+.testi blockquote{font-family:"Inter Tight";font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.testi blockquote:before{content:"“";color:var(--accent)}
+.testi blockquote:after{content:"”";color:var(--accent)}
+.testi figcaption{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;line-height:1.35}
+.testi figcaption i{flex:none;width:34px;height:34px;border-radius:999px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font:700 14px "Inter Tight";font-style:normal}
+.testi figcaption b{display:block;color:var(--ink);font-weight:600}
+.demo-flag{display:inline-block;margin-left:12px;font:500 11px "JetBrains Mono";letter-spacing:0;color:var(--signal);border:1px solid currentColor;border-radius:999px;padding:3px 9px;vertical-align:middle}
+@media(max-width:860px){.testis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-22px;padding-right:22px;scrollbar-width:none}.testi{scroll-snap-align:start}}
 .dk{background:var(--dk);color:#F2F4F7}
 .dk .lead{color:var(--dkmute)}
 .kicker{font-weight:600;font-size:15px;color:var(--accent);margin-bottom:14px;display:block}
@@ -94,11 +117,6 @@ section{padding:96px 0}
 .ask p{font-size:14px;color:var(--dkmute)}
 .ask p b{color:#F2F4F7;font-weight:600;display:block;font-size:15px;margin-bottom:2px}
 
-.testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:20px;margin-top:40px}
-.testis figure{display:flex;flex-direction:column;gap:14px}
-.testis video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-lg);background:var(--dk)}
-.testis blockquote{font-family:"Inter Tight";font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.2}
-.testis figcaption{color:var(--mute);font-size:14px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .flow{background:var(--dk);color:#E7EAF2;border-radius:var(--r-lg);padding:22px}
 .flow .top{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--dkmute);margin-bottom:14px}
@@ -224,6 +242,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
   <div class="wrap">
     <span class="kicker">Lo usaron antes que vos</span>
     <h2>Lo que dicen.</h2>
+    <p class="lead">Gente que no programa, con su proyecto andando.</p>
     <div class="testis"></div>
   </div>
 </section>
@@ -293,9 +312,9 @@ const CONFIG = {
   checkoutArs: "https://mpago.la/138WCtx",                         // Mercado Pago, $82.500 (verificado 2026-12-19)
   // Testimonios (grabaciones del lun 21/12 y mié 23/12, quizás un tercero). Cada uno con video cargado aparece solo.
   testimonios: [
-    { video: "", poster: "", frase: "", quien: "" },
-    { video: "", poster: "", frase: "", quien: "" },
-    { video: "", poster: "", frase: "", quien: "" }
+    { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
+    { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
+    { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" }
   ],
   items: [
     ["Code Framework completo", ""],
@@ -307,12 +326,29 @@ const CONFIG = {
 document.getElementById("items").innerHTML = CONFIG.items.map(([n,v]) => `<li><span>${n}</span>${v ? `<s>${v}</s>` : ""}</li>`).join("");
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
 document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
-const TS = CONFIG.testimonios.filter(t => t.video);
+// Vista de diseño con datos de prueba: abrir con ?demo (sin el parámetro nunca se ve)
+const DEMO = new URLSearchParams(location.search).has("demo");
+const MOCK = [
+  { quien: "Martina", rol: "Tienda de ropa en Tiendanube", frase: "Armé las promos de Navidad sola y Claude me frenó un descuento que me hacía perder plata.", resultado: "Promo cargada en una tarde", dur: "0:48", bg: "#2546F5" },
+  { quien: "Diego", rol: "Estudio contable", frase: "Pensé que necesitaba un programador. Hoy tengo la app de turnos funcionando.", resultado: "App de turnos en 2 semanas", dur: "1:05", bg: "#151922" },
+  { quien: "Lucía", rol: "Psicóloga, marca personal", frase: "Le hablo como a una persona y me arma la web, los mails y el manual de marca.", resultado: "Web propia publicada", dur: "0:39", bg: "#C2410C" }
+];
+const TS = DEMO ? MOCK : CONFIG.testimonios.filter(t => t.video);
 if (TS.length) {
   const sec = document.getElementById("testimonios"); sec.hidden = false;
-  sec.querySelector(".testis").innerHTML = TS.map(t =>
-    `<figure><video controls playsinline preload="metadata" src="${t.video}"${t.poster ? ` poster="${t.poster}"` : ""}></video>` +
-    `${t.frase ? `<blockquote>${t.frase}</blockquote>` : ""}<figcaption>${t.quien}</figcaption></figure>`).join("");
+  if (DEMO) sec.querySelector("h2").insertAdjacentHTML("beforeend", '<span class="demo-flag">datos de prueba</span>');
+  sec.querySelector(".testis").innerHTML = TS.map((t, i) =>
+    `<figure class="testi"><button class="frame" data-i="${i}" aria-label="Ver testimonio de ${t.quien}">` +
+    (t.poster ? `<img src="${t.poster}" alt="" loading="lazy">` : `<span class="mock" style="--bg:${t.bg || "var(--accent)"}"><b>${t.quien[0]}</b></span>`) +
+    `<span class="play"></span>${t.dur ? `<span class="dur">${t.dur}</span>` : ""}` +
+    `${t.resultado ? `<span class="res"><small>Resultado</small>${t.resultado}</span>` : ""}</button>` +
+    `${t.frase ? `<blockquote>${t.frase}</blockquote>` : ""}` +
+    `<figcaption><i>${t.quien[0]}</i><span><b>${t.quien}</b>${t.rol || ""}</span></figcaption></figure>`).join("");
+  sec.querySelectorAll(".frame").forEach(f => f.addEventListener("click", () => {
+    const t = TS[f.dataset.i]; if (!t.video || f.classList.contains("playing")) return;
+    f.classList.add("playing");
+    f.insertAdjacentHTML("beforeend", `<video src="${t.video}" controls autoplay playsinline></video>`);
+  }));
 }
 // flujo: enciende los pasos de a uno
 const steps=[...document.querySelectorAll(".step")]; let i=0;
