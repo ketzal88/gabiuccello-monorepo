@@ -76,7 +76,22 @@ a{color:inherit}
 .hero h1 .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(14px);animation:wordin .8s var(--ease) forwards}
 @keyframes wordin{to{opacity:1;filter:blur(0);transform:none}}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.hero .price{margin-top:20px;font-size:15px}
+.offerbox{margin-top:24px;display:flex;flex-direction:column;gap:12px;max-width:500px}
+.solo{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.solo span{font:600 17px Inter;color:var(--mute)}
+.solo b{font:800 clamp(38px,4.4vw,52px)/1 "Inter Tight";letter-spacing:-.04em;background:linear-gradient(transparent 62%,#C9D1FF 62%,#C9D1FF 92%,transparent 92%);padding:0 4px}
+.solo em{font-style:normal;font:500 14px Inter;color:var(--mute)}
+.gift{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px -20px rgba(37,70,245,.5)}
+.gift .gi{flex:none;width:38px;height:38px;border-radius:10px;background:var(--signal);color:#fff;display:grid;place-items:center}
+.gift .gi svg{width:20px;height:20px}
+.gift p{flex:1;min-width:180px;font-size:14.5px;line-height:1.35}
+.gift p b{display:block;font-size:15.5px}
+.gift p small{color:var(--mute);font-size:13px}
+.cd{display:flex;gap:5px;font:700 18px "JetBrains Mono"}
+.cd span{display:flex;flex-direction:column;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:6px 7px 4px;min-width:44px}
+.cd small{font:500 9px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--dkmute);margin-top:1px}
+.gift.over{opacity:.6;box-shadow:none}.gift.over .cd{display:none}
+.cd-line{font:500 13px Inter;color:var(--signal);text-align:center;margin-top:10px}
 .fade-up{opacity:0;transform:translateY(12px);animation:wordin .9s var(--ease) forwards}
 
 /* ventana de Claude del hero */
@@ -436,7 +451,14 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
         <div class="badge fade-up"><b>Nuevo</b>Code Framework para Claude</div>
         <h1 id="h1">Construí con IA lo que siempre te imaginaste <span class="hl">sin saber programar.</span></h1>
         <p class="lead fade-up" style="animation-delay:.7s">Apps, webs, automatizaciones y software corporativo. Vos le pedís a Claude. El framework controla que funcione.</p>
-        <p class="price fade-up" style="animation-delay:.85s"><span class="mark">USD 50 · pago único · sesión 1:1 de regalo</span></p>
+        <div class="offerbox fade-up" style="animation-delay:.85s">
+          <div class="solo"><span>Solo por</span><b>USD 50</b><em>pago único</em></div>
+          <div class="gift" data-gift>
+            <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+            <p data-gift-txt><b>Sesión 1:1 de regalo (valor USD 100)</b><small>si comprás antes de que termine el contador</small></p>
+            <div class="cd" data-cd><span><i data-h>00</i><small>horas</small></span><span><i data-m>00</i><small>min</small></span><span><i data-s>00</i><small>seg</small></span></div>
+          </div>
+        </div>
         <div class="ctas fade-up" style="animation-delay:1s">
           <a class="btn shine" href="#oferta">Quiero Code Framework <span class="arr">→</span></a>
           <a class="btn line" href="#hecho">Ver lo que se puede hacer</a>
@@ -642,6 +664,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
       <ul class="items" id="items"></ul>
       <div class="big" id="precio">USD 50</div>
       <p style="color:var(--mute);font-size:14px">Pago único. Sin mensualidad.</p>
+      <p class="cd-line" data-cd-line></p>
       <a class="btn shine" href="#" data-checkout>Quiero Code Framework · USD 50 <span class="arr">→</span></a>
       <a class="btn line" href="#" data-checkout-ars>Pagar en pesos · $82.500</a>
       <p class="fine">Stripe en dólares · Mercado Pago en pesos<br>Necesitás Claude con plan Pro o superior.</p>
@@ -682,6 +705,8 @@ const CONFIG = {
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" }
   ],
+  // Regalo por tiempo: cada visitante tiene estas horas desde su primera visita. Al terminar, la página saca la sesión de la oferta.
+  regaloHoras: 48,
   items: [
     ["Code Framework completo", ""],
     ["Guía de arranque y 10 pedidos de ejemplo", ""],
@@ -689,6 +714,29 @@ const CONFIG = {
     ["Actualizaciones por 6 meses", ""]
   ]
 };
+// contador del regalo: arranca en la primera visita de cada persona y vence de verdad
+(() => {
+  const KEY = "cf_regalo_desde", now = Date.now();
+  let t0 = +localStorage.getItem(KEY); if (!t0) { t0 = now; localStorage.setItem(KEY, t0); }
+  const end = t0 + CONFIG.regaloHoras * 3600e3;
+  const pad = n => String(n).padStart(2, "0");
+  const tick = () => {
+    const left = end - Date.now();
+    if (left <= 0) {
+      document.querySelectorAll("[data-gift]").forEach(g => g.classList.add("over"));
+      document.querySelectorAll("[data-gift-txt]").forEach(p => p.innerHTML = "<b>El plazo de la sesión de regalo terminó</b><small>El framework sigue incluyendo la guía y las actualizaciones</small>");
+      document.querySelectorAll("#items li").forEach(li => { if (/de regalo/.test(li.textContent)) li.remove(); });
+      document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = "");
+      return clearInterval(iv);
+    }
+    const h = Math.floor(left / 3600e3), m = Math.floor(left / 60e3) % 60, sec = Math.floor(left / 1e3) % 60;
+    document.querySelectorAll("[data-h]").forEach(e => e.textContent = pad(h));
+    document.querySelectorAll("[data-m]").forEach(e => e.textContent = pad(m));
+    document.querySelectorAll("[data-s]").forEach(e => e.textContent = pad(sec));
+    document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = `La sesión de regalo vence en ${pad(h)}:${pad(m)}:${pad(sec)}`);
+  };
+  const iv = setInterval(tick, 1000); tick();
+})();
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LH = n => `https://unpkg.com/@lobehub/icons-static-svg@1/icons/${n}.svg`;
 const NAME = { chatgpt: "ChatGPT", googleads: "Google Ads", github: "GitHub", meta: "Meta Ads", whatsapp: "WhatsApp" };
@@ -700,7 +748,7 @@ const ICON = {
   notion: LH("notion"), obsidian: SI("obsidian"), n8n: LH("n8n-color")
 };
 
-document.getElementById("items").innerHTML = CONFIG.items.map(([n,v]) => `<li><span>${n}</span>${v ? `<s>${v}</s>` : ""}</li>`).join("");
+document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v]) => `<li><span>${n}</span>${v ? `<s>${v}</s>` : ""}</li>`).join("");
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
 document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
 
