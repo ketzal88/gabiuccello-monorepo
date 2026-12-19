@@ -528,7 +528,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
     <div class="pill spot rv rv-d2">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <h3>Arrancamos juntos</h3>
-      <ul><li>Sesión 1:1 de 30 min</li><li>Guía paso a paso</li><li>Actualizaciones 6 meses</li></ul>
+      <ul><li data-regalo>Sesión 1:1 de 30 min de regalo si comprás en las próximas <b data-cd-inline style="color:var(--signal);font-family:'JetBrains Mono';font-weight:600">48:00:00</b></li><li>Guía paso a paso</li><li>Actualizaciones 6 meses</li></ul>
     </div>
   </div>
 </div>
@@ -741,12 +741,14 @@ const CONFIG = {
       document.querySelectorAll("[data-gift-txt]").forEach(p => p.innerHTML = "<b>El plazo de la sesión de regalo terminó</b><small>El framework sigue incluyendo la guía y las actualizaciones</small>");
       document.querySelectorAll("#items li").forEach(li => { if (/de regalo/.test(li.textContent)) li.remove(); });
       document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = "");
+      document.querySelectorAll("[data-regalo]").forEach(l => l.remove());
       return clearInterval(iv);
     }
     const h = Math.floor(left / 3600e3), m = Math.floor(left / 60e3) % 60, sec = Math.floor(left / 1e3) % 60;
     document.querySelectorAll("[data-h]").forEach(e => e.textContent = pad(h));
     document.querySelectorAll("[data-m]").forEach(e => e.textContent = pad(m));
     document.querySelectorAll("[data-s]").forEach(e => e.textContent = pad(sec));
+    document.querySelectorAll("[data-cd-inline]").forEach(e => e.textContent = `${pad(h)}:${pad(m)}:${pad(sec)}`);
     document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = `La sesión de regalo vence en ${pad(h)}:${pad(m)}:${pad(sec)}`);
   };
   const iv = setInterval(tick, 1000); tick();
