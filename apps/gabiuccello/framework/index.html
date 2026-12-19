@@ -323,12 +323,26 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 
 /* pedidos chicos */
 .asks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-.ask{background:var(--dk2);border:1px solid var(--dkline);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s,transform .3s var(--ease)}
-.ask:hover{border-color:#3A4152;transform:translateY(-3px)}
-.ask .q{background:#fff;color:var(--ink);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45}
-.ask .q small{display:block;font:500 10.5px "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
-.ask p{font-size:14px;color:var(--dkmute)}
-.ask p b{color:#F2F4F7;font-weight:600;display:block;font-size:15px;margin-bottom:2px}
+.ask{--cr:#FAF9F5;--cr2:#F0EEE6;--crl:#E5E2D8;--crt:#3D3929;--crm:#8A8578;--or:#D97757;background:var(--cr);color:var(--crt);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transition:transform .3s var(--ease)}
+.ask:hover{transform:translateY(-3px)}
+.ask .bar{display:flex;align-items:center;gap:5px;padding:9px 11px;border-bottom:1px solid var(--crl);font:500 11px Inter;color:var(--crm)}
+.ask .bar i{width:8px;height:8px;border-radius:50%;background:#FF5F57}.ask .bar i:nth-child(2){background:#FEBC2E}.ask .bar i:nth-child(3){background:#28C840}
+.ask .bar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask .bd{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ask .q{align-self:flex-end;max-width:92%;background:var(--cr2);border-radius:13px 13px 4px 13px;padding:9px 11px;font-size:13px;line-height:1.45}
+.ask .q.voice{display:flex;flex-direction:column;gap:6px;min-width:85%}
+.ask .wave{display:flex;align-items:center;gap:8px}
+.ask .wave .pl{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+.ask .wave .pl:after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.ask .wave .bars{flex:1;display:flex;align-items:center;gap:2px;height:22px}
+.ask .wave .bars b{flex:1;background:#C9C4B5;border-radius:2px;height:var(--h);transition:background .2s}
+.ask .wave .bars b.on{background:var(--or)}
+.ask .wave em{font:500 11px "JetBrains Mono";font-style:normal;color:var(--crm)}
+.ask .q.voice small{font-size:11.5px;color:var(--crm);line-height:1.4}
+.ask .a{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45}
+.ask .a img{flex:none;width:17px;height:17px;margin-top:1px}
+.ask .a b{display:block;font-weight:600}
+.ask .a span{color:var(--crm)}
 .sub{margin-top:64px;font:600 15px Inter;color:#D5DAE3}
 
 /* testimonios */
@@ -673,10 +687,10 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 
     <p class="sub rv">Y en el día a día, pedidos así:</p>
     <div class="asks">
-      <div class="ask rv"><div class="q"><small>Pedido</small>Mostrá cuánto ahorra si lleva más unidades y probá que el carrito cobre ese precio.</div><p><b>Descuento por cantidad</b>Lo probó en el checkout real.</p></div>
-      <div class="ask rv rv-d1"><div class="q"><small>Pedido</small>Cargá la promo. Si ves algo que nos haga perder plata, frená y avisame.</div><p><b>Tienda en Tiendanube</b>Frenó un descuento doble de hasta 32%.</p></div>
-      <div class="ask rv rv-d2"><div class="q"><small>Pedido</small>Con lo que sabemos de la marca, armá el manual, la home y la ficha.</div><p><b>Manual y diseño</b>Lo hizo en una tarde.</p></div>
-      <div class="ask rv rv-d3"><div class="q"><small>Pedido</small>Una app para el libro: 7 pasos, objetivos y un registro de 180 días.</div><p><b>App del libro</b>En producción en libro.gabiuccello.com.</p></div>
+      <div class="ask rv"><div class="bar"><i></i><i></i><i></i><span>Descuento por cantidad</span></div><div class="bd"><div class="q">Mostrá cuánto ahorra si lleva más unidades y probá que el carrito cobre ese precio.</div><div class="a"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt=""><p><b>Listo, descuento por cantidad.</b><span>Lo probé en el checkout real.</span></p></div></div></div>
+      <div class="ask rv rv-d1"><div class="bar"><i></i><i></i><i></i><span>Tienda en Tiendanube</span></div><div class="bd"><div class="q voice"><div class="wave"><span class="pl"></span><span class="bars"><b style="--h:6px"></b><b style="--h:10px"></b><b style="--h:16px"></b><b style="--h:9px"></b><b style="--h:20px"></b><b style="--h:14px"></b><b style="--h:7px"></b><b style="--h:12px"></b><b style="--h:18px"></b><b style="--h:22px"></b><b style="--h:11px"></b><b style="--h:8px"></b><b style="--h:15px"></b><b style="--h:19px"></b><b style="--h:10px"></b><b style="--h:6px"></b><b style="--h:13px"></b><b style="--h:17px"></b><b style="--h:9px"></b><b style="--h:12px"></b><b style="--h:7px"></b><b style="--h:14px"></b><b style="--h:10px"></b><b style="--h:5px"></b></span><em>0:14</em></div><small>"Cargá la promo. Si ves algo que nos haga perder plata, frená y avisame."</small></div><div class="a"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt=""><p><b>Frené antes de cargarla.</b><span>Se sumaban dos descuentos: hasta 32% menos.</span></p></div></div></div>
+      <div class="ask rv rv-d2"><div class="bar"><i></i><i></i><i></i><span>Manual y diseño</span></div><div class="bd"><div class="q">Con lo que sabemos de la marca, armá el manual, la home y la ficha.</div><div class="a"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt=""><p><b>Manual, home y ficha listos.</b><span>Lo hice en una tarde.</span></p></div></div></div>
+      <div class="ask rv rv-d3"><div class="bar"><i></i><i></i><i></i><span>App del libro</span></div><div class="bd"><div class="q">Una app para el libro: 7 pasos, objetivos y un registro de 180 días.</div><div class="a"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt=""><p><b>App publicada.</b><span>En producción en libro.gabiuccello.com.</span></p></div></div></div>
     </div>
   </div>
 </section>
@@ -927,6 +941,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !started) { started = true; o.disconnect(); run(); } }, { threshold: .3 }).observe(box);
 })();
+
+// audio del pedido: la onda se va pintando como si sonara
+document.querySelectorAll(".ask .bars").forEach(w => {
+  const b = [...w.children]; let k = 0;
+  if (!RM) setInterval(() => { b.forEach((x, i) => x.classList.toggle("on", i < k)); k = k > b.length + 6 ? 0 : k + 1; }, 140);
+});
 
 // showcase
 const WORKS = [
