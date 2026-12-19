@@ -94,38 +94,51 @@ a{color:inherit}
 .cd-line{font:500 13px Inter;color:var(--signal);text-align:center;margin-top:10px}
 .fade-up{opacity:0;transform:translateY(12px);animation:wordin .9s var(--ease) forwards}
 
-/* ventana de Claude del hero */
-.win{position:relative;background:var(--dk);color:#E7EAF2;border-radius:22px;box-shadow:0 50px 100px -40px rgba(11,13,18,.6),0 0 0 1px rgba(255,255,255,.06) inset;overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .6s var(--ease)}
+/* ventana de Claude del hero: misma pinta que la app de escritorio */
+.win{--cr:#FAF9F5;--cr2:#F0EEE6;--crl:#E5E2D8;--crt:#3D3929;--crm:#8A8578;--or:#D97757;position:relative;background:var(--cr);color:var(--crt);border-radius:16px;box-shadow:0 50px 100px -40px rgba(61,57,41,.45),0 0 0 1px var(--crl);overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .6s var(--ease);font-family:Inter,system-ui,sans-serif}
 .win:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
-.win-top{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--dkline);font:500 12px "JetBrains Mono";color:var(--dkmute)}
-.win-top i{width:10px;height:10px;border-radius:50%;background:#2A2F3B}
+.win-top{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--crl);font:500 12px Inter;color:var(--crm)}
+.win-top i{width:11px;height:11px;border-radius:50%}
 .win-top i:nth-child(1){background:#FF5F57}.win-top i:nth-child(2){background:#FEBC2E}.win-top i:nth-child(3){background:#28C840}
-.win-top span{margin-left:10px;display:flex;align-items:center;gap:6px}
+.win-top .modes{margin:0 auto;display:flex;background:var(--cr2);border-radius:9px;padding:3px;gap:2px}
+.win-top .modes b{font:500 11.5px Inter;padding:4px 12px;border-radius:7px;color:var(--crm)}
+.win-top .modes b.on{background:#fff;color:var(--crt);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.win-top .proj{display:flex;align-items:center;gap:6px;font-size:11.5px}
 .win-top img{width:14px;height:14px}
-.win-body{display:grid;grid-template-columns:1fr 1fr;min-height:390px}
-.convo{padding:18px;border-right:1px solid var(--dkline);display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.45}
-.msg{border-radius:14px;padding:11px 13px}
-.msg small{display:block;font:500 10.5px "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;color:var(--dkmute)}
-.msg.me{background:#fff;color:var(--ink);margin-left:14px}
-.msg.me small{color:var(--mute)}
-.msg.cl{background:var(--dk2);border:1px solid var(--dkline)}
-.msg.cl small{color:var(--accentdk)}
-.caret{display:inline-block;width:7px;height:15px;background:var(--accent);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(2) infinite}
+.win-body{display:grid;grid-template-columns:1.05fr 1fr;height:440px}
+.convo{padding:16px 16px 12px;border-right:1px solid var(--crl);display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.5}
+.msg.me{align-self:flex-end;max-width:88%;background:var(--cr2);border-radius:14px 14px 4px 14px;padding:9px 12px;opacity:0;transform:translateY(6px);transition:all .35s var(--ease)}
+.msg.me.show{opacity:1;transform:none}
+.msg.cl{display:flex;gap:9px;align-items:flex-start}
+.msg.cl>img{flex:none;width:20px;height:20px;margin-top:1px;animation:spin 6s linear infinite}
+.msg.cl.idle>img{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg.cl .t{flex:1;min-width:0}
+.msg.cl .t>p{margin-bottom:7px}
+.caret{display:inline-block;width:2px;height:15px;background:var(--crt);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.tasks{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:4px}
-.tasks li{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:0;transform:translateY(6px);transition:all .4s var(--ease)}
+.tasks{list-style:none;display:flex;flex-direction:column;gap:5px}
+.tasks li{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--crm);background:#fff;border:1px solid var(--crl);border-radius:9px;padding:6px 9px;opacity:0;transform:translateY(6px);transition:all .4s var(--ease)}
 .tasks li.show{opacity:1;transform:none}
-.tasks li i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--dkline);border-top-color:var(--accentdk);animation:rot .8s linear infinite}
-.tasks li.done i{animation:none;border:0;background:var(--okdk);display:grid;place-items:center}
-.tasks li.done i:after{content:"✓";color:var(--dk);font:700 10px Inter;font-style:normal}
+.tasks li i{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--crl);border-top-color:var(--or);animation:rot .8s linear infinite}
+.tasks li.done{color:var(--crt)}
+.tasks li.done i{animation:none;border:0;background:#2E9E5B;display:grid;place-items:center}
+.tasks li.done i:after{content:"✓";color:#fff;font:700 8px Inter;font-style:normal}
 @keyframes rot{to{transform:rotate(360deg)}}
-.ship{margin-top:auto;display:flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono";color:var(--okdk);opacity:0;transition:opacity .4s}
+.ship{font-size:13.5px;color:var(--crt);opacity:0;transition:opacity .4s;margin-top:8px}
 .ship.show{opacity:1}
-.ship:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--okdk);box-shadow:0 0 0 0 rgba(61,214,140,.6);animation:ping 1.6s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,214,140,0)}100%{box-shadow:0 0 0 0 rgba(61,214,140,0)}}
+.ship b{color:#2E9E5B;font-weight:600}
+.composer{margin-top:auto;background:#fff;border:1px solid var(--crl);border-radius:14px;padding:10px 10px 8px 12px;box-shadow:0 2px 8px rgba(61,57,41,.06)}
+.composer .in{min-height:20px;font-size:13px;color:var(--crt)}
+.composer .in .ph{color:var(--crm)}
+.composer .row{display:flex;align-items:center;gap:6px;margin-top:8px}
+.composer .row .pl{width:22px;height:22px;border-radius:7px;border:1px solid var(--crl);display:grid;place-items:center;color:var(--crm);font-size:14px;line-height:1}
+.composer .row .md{margin-left:auto;font-size:11.5px;color:var(--crm)}
+.composer .row .go{width:26px;height:26px;border-radius:8px;background:var(--or);color:#fff;display:grid;place-items:center;font-size:14px;opacity:.45;transition:opacity .2s}
+.composer.ready .go{opacity:1}
 .preview{padding:16px;display:flex;flex-direction:column}
-.preview .url{font:500 11px "JetBrains Mono";color:var(--dkmute);background:var(--dk2);border:1px solid var(--dkline);border-radius:999px;padding:5px 10px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site{flex:1;background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px;color:var(--ink);position:relative;overflow:hidden}
+.preview .url{font:500 11px "JetBrains Mono";color:var(--crm);background:#fff;border:1px solid var(--crl);border-radius:999px;padding:5px 10px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{flex:1;background:#fff;border:1px solid var(--crl);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px;color:var(--ink);position:relative;overflow:hidden}
 .sk{border-radius:6px;background:linear-gradient(90deg,#EEF1F6 0%,#F7F8FB 50%,#EEF1F6 100%);background-size:200% 100%;animation:skel 1.2s linear infinite;transition:all .5s var(--ease)}
 @keyframes skel{to{background-position:-200% 0}}
 .site .s-nav{height:12px;width:40%}
@@ -141,7 +154,7 @@ a{color:inherit}
 .site.built .s-row .sk:nth-child(1){background:var(--c2,#EAEEFF)}.site.built .s-row .sk:nth-child(2){background:var(--c3,#0B0D12)}.site.built .s-row .sk:nth-child(3){background:var(--c4,#FF8A45)}
 .site .lbl{position:absolute;left:24px;top:52px;color:#fff;font:800 17px/1.05 "Inter Tight";letter-spacing:-.02em;max-width:62%;opacity:0;transition:opacity .5s .2s}
 .site.built .lbl{opacity:1}
-.site .s-btn{display:flex;align-items:center;justify-content:center}
+.site .s-btn{display:flex;align-items:center;justify-content:center;width:auto;align-self:flex-start;min-width:52%;padding:0 12px}
 .site .s-btn em{font:600 10.5px Inter;font-style:normal;color:#fff;opacity:0;transition:opacity .4s .3s;white-space:nowrap}
 .site.built .s-btn em{opacity:1}
 
@@ -414,7 +427,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 @media(max-width:560px){
   .asks{grid-template-columns:1fr}
   .win-body{grid-template-columns:1fr}
-  .convo{border-right:0;border-bottom:1px solid var(--dkline);min-height:250px}
+  .win-body{height:auto}.convo{border-right:0;border-bottom:1px solid var(--crl);height:390px}
   .preview{min-height:250px}
   .nav .btn{display:none}
   .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-right:-22px;padding-right:22px;scrollbar-width:none}
@@ -466,14 +479,15 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
       </div>
 
       <div class="win fade-up" style="animation-delay:.4s" aria-hidden="true">
-        <div class="win-top"><i></i><i></i><i></i><span><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">Claude · tu-proyecto</span></div>
+        <div class="win-top"><i></i><i></i><i></i><div class="modes"><b>Chat</b><b class="on">Code</b></div><span class="proj"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">tu-proyecto</span></div>
         <div class="win-body">
           <div class="convo">
-            <div class="msg me"><small>Vos</small><span id="typed"></span><span class="caret"></span></div>
-            <div class="msg cl" id="reply" style="opacity:0;transition:opacity .4s"><small>Claude</small>
-              <ul class="tasks" id="tasks"></ul>
+            <div class="msg me" id="ask"></div>
+            <div class="msg cl idle" id="reply" style="opacity:0;transition:opacity .4s"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">
+              <div class="t"><p>Dale, lo armo y lo pruebo antes de publicarlo.</p><ul class="tasks" id="tasks"></ul><p class="ship" id="ship">Listo. Lo probé y <b>está publicado</b>.</p></div>
             </div>
-            <div class="ship" id="ship">publicado y probado</div>
+            <div class="composer" id="composer"><div class="in"><span id="typed"></span><span class="caret"></span><span class="ph" id="ph">Respondé a Claude...</span></div>
+              <div class="row"><span class="pl">+</span><span class="md">Claude</span><span class="go">↑</span></div></div>
           </div>
           <div class="preview">
             <div class="url" id="url">tu-proyecto.vercel.app</div>
@@ -786,22 +800,26 @@ const DEMOS = [
 ];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
+  const ask = document.getElementById("ask"), ph = document.getElementById("ph"), comp = document.getElementById("composer");
   const typed = document.getElementById("typed"), reply = document.getElementById("reply"), tasks = document.getElementById("tasks"),
         ship = document.getElementById("ship"), site = document.getElementById("site"), url = document.getElementById("url"),
         lbl = document.getElementById("lbl"), wa = document.getElementById("wa");
   for (let d = 0; ; d = (d + 1) % DEMOS.length) {
     const D = DEMOS[d];
-    typed.textContent = ""; reply.style.opacity = 0; tasks.innerHTML = ""; ship.classList.remove("show"); site.classList.remove("built");
+    typed.textContent = ""; ask.classList.remove("show"); ph.style.display = ""; comp.classList.remove("ready"); reply.classList.add("idle"); reply.style.opacity = 0; tasks.innerHTML = ""; ship.classList.remove("show"); site.classList.remove("built");
     url.textContent = "nuevo-proyecto"; lbl.textContent = D.lbl; wa.textContent = D.wa;
     ["--c1","--c2","--c3","--c4"].forEach((v, i) => site.style.setProperty(v, D.c[i]));
     await wait(700);
+    ph.style.display = "none";
     for (const ch of D.ask) { typed.textContent += ch; await wait(RM ? 0 : 26 + Math.random() * 30); }
-    await wait(500); reply.style.opacity = 1;
+    comp.classList.add("ready"); await wait(450);
+    ask.textContent = D.ask; typed.textContent = ""; ph.style.display = ""; comp.classList.remove("ready"); ask.classList.add("show");
+    await wait(500); reply.classList.remove("idle"); reply.style.opacity = 1;
     for (const t of D.tasks) {
       const li = document.createElement("li"); li.innerHTML = `<i></i>${t}`; tasks.append(li);
       await wait(60); li.classList.add("show"); await wait(850); li.classList.add("done");
     }
-    url.textContent = D.url; site.classList.add("built"); await wait(300); ship.classList.add("show");
+    url.textContent = D.url; site.classList.add("built"); await wait(300); ship.classList.add("show"); reply.classList.add("idle");
     await wait(4200);
   }
 })();
