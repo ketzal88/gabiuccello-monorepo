@@ -1,7 +1,7 @@
 // Lógica del post-compra: clasificar el pago, registrar (idempotente), programar mails y entregar el acceso.
 import { cfg, log } from "./config.js";
 import { store } from "./store.js";
-import { sesionStripe, pagoMp, usuarioGithub, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
+import { sesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
 import { armarMail } from "./mails.js";
 
 const H = 3600e3;
@@ -77,6 +77,7 @@ export async function registrar(compra) {
     ...compra,
     regalo,
     github_usuario: null,
+    copia_repo: null,
     invitacion_estado: "pendiente",
     invitacion_en: null,
     mails: {},
@@ -143,18 +144,40 @@ export async function resolverCompra({ session_id, payment_id, external_referenc
 }
 
 // ---------- entrega ----------
+export const nombreCopia = login => `${cfg().github.prefijo}-${login.toLowerCase()}`;
+
+// Copia privada del comprador: la reusa si ya existe (y viene de la plantilla), si no la genera.
+async function asegurarCopia(nombre) {
+  const g = cfg().github;
+  if (!g.plantilla || nombre.toLowerCase() === g.plantilla.toLowerCase()) throw new Error("copia: nombre igual a la plantilla");
+  const deLaPlantilla = r => r.template_repository?.full_name?.toLowerCase() === `${g.owner}/${g.plantilla}`.toLowerCase();
+  const existente = await repoGithub(nombre);
+  if (existente) return deLaPlantilla(existente) ? { repo: existente, nueva: false } : { conflicto: true };
+  const repo = await generarCopia(nombre, "Code Framework");
+  return deLaPlantilla(repo) || !repo.template_repository ? { repo, nueva: true } : { conflicto: true };
+}
+
 export async function cargarGithub(rec, loginPedido) {
   const login = String(loginPedido || "").trim().replace(/^@/, "");
   if (!RE_GITHUB.test(login)) return { error: "usuario_invalido" };
-  if (rec.invitacion_estado !== "pendiente") {
-    if (rec.github_usuario?.toLowerCase() === login.toLowerCase()) return { rec }; // reintento: no se duplica
-    return { error: "ya_cargado" };
-  }
+  if (rec.github_usuario && rec.github_usuario.toLowerCase() !== login.toLowerCase()) return { error: "ya_cargado" };
   const u = await usuarioGithub(login);
   if (!u || u.type !== "User") return { error: "usuario_no_existe" };
-  const estado = await invitarGithub(u.login);
+
+  const nombre = nombreCopia(u.login);
+  let copia;
+  try {
+    copia = await asegurarCopia(nombre);
+  } catch (err) {
+    log("github_copia_error", rec.id, err.message);
+    return { error: "copia_fallo" };
+  }
+  if (copia.conflicto) { log("github_copia_conflicto", rec.id); return { error: "copia_conflicto" }; }
+  log("github_copia", rec.id, copia.nueva ? "nueva" : "reusada");
+
+  const estado = await invitarGithub(copia.repo.name, u.login); // reintento = reinvitar, GitHub no duplica
   log("github_invitacion", rec.id, estado);
-  rec = await store().patch(rec.id, { github_usuario: u.login, invitacion_estado: estado, invitacion_en: new Date().toISOString() });
+  rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: copia.repo.full_name, invitacion_estado: estado, invitacion_en: new Date().toISOString() });
 
   // ya no hace falta el recordatorio de 24 h
   const rg = rec.mails?.recordatorio_github;
@@ -184,8 +207,8 @@ export function vistaPublica(rec) {
     email: rec.email,
     github_usuario: rec.github_usuario,
     invitacion_estado: rec.invitacion_estado,
-    plantilla_url: rec.invitacion_estado === "pendiente" ? null : c.github.plantillaUrl,
-    invitaciones_url: rec.invitacion_estado === "enviada" ? c.github.invitacionesUrl : null,
+    repo_url: rec.copia_repo ? `https://github.com/${rec.copia_repo}` : null,
+    invitaciones_url: rec.copia_repo && rec.invitacion_estado === "enviada" ? `https://github.com/${rec.copia_repo}/invitations` : null,
     pro_url: c.proUrl[rec.medio] || null,
   };
 }

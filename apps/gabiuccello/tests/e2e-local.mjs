@@ -52,13 +52,13 @@ ok(g.status === 404, `usuario GitHub inexistente -> ${g.status} ${g.body.error}`
 g = await post("/api/github-usuario", { session_id: sid, github: "comprador-dev" });
 ok(g.status === 200 && g.body.invitacion_estado === "enviada", `usuario válido -> ${g.status} invitación ${g.body.invitacion_estado}`);
 g = await post("/api/github-usuario", { session_id: sid, github: "comprador-dev" });
-ok(mock.st.invitaciones.length === 1, `reintento -> ${g.status}, invitaciones a GitHub: ${mock.st.invitaciones.length} (permiso ${mock.st.invitaciones[0]?.permiso})`);
+ok(mock.st.generados.length === 1 && g.body.invitacion_estado === "ya_tenia_acceso", `reintento -> ${g.status} ${g.body.invitacion_estado}, reinvitaciones a GitHub: ${mock.st.invitaciones.length} (copias generadas: ${mock.st.generados.length}, repo invitado: ${mock.st.invitaciones[0]?.repo})`);
 console.log(" mails después de cargar GitHub:\n" + resumenMails(0));
 const fila = mock.st.filas.get(`stripe:${sid}`);
 const { email, ...sinPersonales } = fila;
 console.log(" fila en cf_compras (sin el mail):", JSON.stringify({ ...sinPersonales, github_usuario: fila.github_usuario ? "(cargado)" : null, mails: Object.keys(fila.mails) }));
 let dom = await render(`${sitio.url}/framework/gracias.html?session_id=${sid}`);
-if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-regalo") && !visible(dom, "sinpago") && /Acceso listo/.test(dom), "gracias.html en Chrome headless: pago confirmado, agenda visible, acceso listo");
+if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-regalo") && !visible(dom, "sinpago") && /Tu copia está lista/.test(dom), "gracias.html en Chrome headless: pago confirmado, agenda visible, copia lista");
 else console.log("     (Chrome headless no disponible: render sin probar)");
 
 console.log("\n== 2. Mercado Pago: Checkout Pro, compra fuera de las 48 h ==");

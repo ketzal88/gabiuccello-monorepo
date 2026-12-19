@@ -99,18 +99,19 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
         <span class="n">01</span>
         <h3 id="gh-t">Cargá tu usuario de GitHub</h3>
         <form class="form" id="gh-form" novalidate>
-          <p>Con ese usuario te damos acceso a la plantilla. ¿No tenés? <a href="https://github.com/signup" target="_blank" rel="noopener">Crealo gratis</a> y volvé acá.</p>
+          <p>Con ese usuario creamos tu copia privada de Code Framework. ¿No tenés? <a href="https://github.com/signup" target="_blank" rel="noopener">Crealo gratis</a> y volvé acá.</p>
           <input id="gh" name="github" placeholder="tu-usuario" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="39">
           <input id="em" name="email" type="email" placeholder="tu mail" autocomplete="email" hidden>
           <button class="btn lt" type="submit" id="gh-btn">Darme acceso</button>
         </form>
         <p class="msg" id="gh-msg" aria-live="polite"></p>
+        <button class="btn lt" type="button" id="reinvitar" hidden>Reenviar la invitación</button>
         <p id="mail-dest" hidden></p>
       </div>
       <div class="s s2">
         <span class="n">02</span>
         <h3>Aceptá la invitación</h3>
-        <p>GitHub te manda un mail con la invitación. Aceptala desde ahí<span id="inv-link"></span>. Después tocá <b>Use this template</b> y abrí <b>INSTALACION.md</b>.</p>
+        <p>GitHub te manda un mail con la invitación a tu copia. Aceptala desde ahí<span id="inv-link"></span>. Después abrí <b>INSTALACION.md</b> y seguí desde el paso 3.</p>
       </div>
       <div class="s s3" id="paso3-regalo" hidden>
         <span class="n">03</span>
@@ -195,17 +196,19 @@ function pintar(d) {
   if (d.email) { $("mail-dest").hidden = false; $("mail-dest").textContent = "Los pasos también te llegan a " + d.email + "."; }
   if (d.invitacion_estado && d.invitacion_estado !== "pendiente") {
     $("gh-form").hidden = true;
-    $("gh-t").textContent = "Acceso listo";
+    $("gh-t").textContent = "Tu copia está lista";
     $("gh-msg").textContent = d.invitacion_estado === "enviada"
-      ? "Invitamos a " + d.github_usuario + " a la plantilla. Revisá tu mail de GitHub."
-      : "Tu cuenta " + d.github_usuario + " ya tenía acceso a la plantilla.";
+      ? "Creamos tu copia y invitamos a " + d.github_usuario + ". Revisá tu mail de GitHub."
+      : "Tu cuenta " + d.github_usuario + " ya tiene acceso a tu copia.";
     $("ok-lead").textContent = "Seguí con el paso 2.";
+    $("gh").value = d.github_usuario;
+    $("reinvitar").hidden = d.invitacion_estado !== "enviada";
   }
   if (d.invitaciones_url) {
     const a = document.createElement("a"); a.className = "lk"; a.href = d.invitaciones_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "este link";
     $("inv-link").textContent = " o desde "; $("inv-link").appendChild(a);
-  } else if (d.plantilla_url) {
-    const a = document.createElement("a"); a.className = "lk"; a.href = d.plantilla_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "la plantilla";
+  } else if (d.repo_url) {
+    const a = document.createElement("a"); a.className = "lk"; a.href = d.repo_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "tu copia";
     $("inv-link").textContent = " o entrá directo a "; $("inv-link").appendChild(a);
   }
 }
@@ -214,9 +217,12 @@ const ERRORES = {
   usuario_invalido: "Ese usuario no es válido. Es el nombre que aparece en tu perfil de GitHub, sin espacios.",
   usuario_no_existe: "No encontramos ese usuario en GitHub. Revisalo o crealo en github.com/signup.",
   ya_cargado: "Ya cargaste otro usuario para esta compra. Si te equivocaste, respondé el mail de bienvenida.",
+  copia_fallo: "No pudimos crear tu copia ahora. Probá de nuevo en un minuto; si sigue, respondé el mail de bienvenida.",
+  copia_conflicto: "Hay un problema con el nombre de tu copia. Respondé el mail de bienvenida y lo resolvemos.",
   sin_pago: "No encontramos un pago confirmado para esta página."
 };
 
+$("reinvitar").addEventListener("click", () => $("gh-form").requestSubmit());
 $("gh-form").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = $("gh-btn"), msg = $("gh-msg");

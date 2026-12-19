@@ -5,7 +5,7 @@ const e = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d :
 export function cfg() {
   const sitio = e("SITE_URL", "https://gabiuccello.com").replace(/\/$/, "");
   const owner = e("GITHUB_OWNER", "");
-  const repo = e("GITHUB_REPO", "");
+  const plantilla = e("GITHUB_PLANTILLA", "");
   return {
     sitio,
     gracias: `${sitio}/framework/gracias.html`,
@@ -31,12 +31,10 @@ export function cfg() {
     },
     github: {
       token: e("GITHUB_TOKEN", ""),
-      owner,
-      repo,
-      permiso: e("GITHUB_PERMISO", "pull"), // GitHub solo lo respeta en repos de organización
+      owner,      // cuenta personal de Gabriel: dueña de la plantilla y de cada copia
+      plantilla,  // repo marcado como "template repository"; nunca se invita a nadie acá
+      prefijo: e("GITHUB_COPIA_PREFIJO", "code-framework"), // copia por comprador: <prefijo>-<usuario>
       api: e("GITHUB_API_BASE", "https://api.github.com"),
-      plantillaUrl: `https://github.com/${owner}/${repo}`,
-      invitacionesUrl: `https://github.com/${owner}/${repo}/invitations`,
     },
     resend: {
       key: e("RESEND_API_KEY", ""),

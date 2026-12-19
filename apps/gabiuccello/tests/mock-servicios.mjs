@@ -7,8 +7,11 @@ export async function iniciarMock() {
     pagos: new Map(),          // MP payments
     preferencias: [],
     usuarios: new Map(),       // login (minúsculas) -> {login, type}
-    colaboradores: new Set(),  // login minúsculas con acceso
+    colaboradores: new Set(),  // "repo|login" con acceso
     invitaciones: [],          // PUT recibidos
+    repos: new Map(),          // "owner/nombre" (minúsculas) -> repo
+    generados: [],             // POST generate recibidos
+    fallarGenerate: false,
     mails: [],                 // Resend: { id, to, subject, text, scheduled_at, cancelado }
     idem: new Map(),           // Idempotency-Key -> id
     filas: new Map(),          // PostgREST
@@ -44,12 +47,28 @@ export async function iniciarMock() {
       const usr = st.usuarios.get(decodeURIComponent(m[1]).toLowerCase());
       return usr ? json(res, 200, usr) : json(res, 404, { message: "Not Found" });
     }
+    if ((m = p.match(/^\/gh\/repos\/([^/]+)\/([^/]+)$/)) && req.method === "GET") {
+      const r = st.repos.get(`${m[1]}/${m[2]}`.toLowerCase());
+      return r ? json(res, 200, r) : json(res, 404, { message: "Not Found" });
+    }
+    if ((m = p.match(/^\/gh\/repos\/([^/]+)\/([^/]+)\/generate$/)) && req.method === "POST") {
+      if (req.headers.authorization !== "Bearer gh_test") return json(res, 401, {});
+      const b = JSON.parse(body);
+      st.generados.push({ plantilla: `${m[1]}/${m[2]}`, ...b });
+      if (st.fallarGenerate) return json(res, 500, { message: "Server Error" });
+      const full = `${b.owner}/${b.name}`;
+      if (st.repos.has(full.toLowerCase())) return json(res, 422, { message: "Name already exists on this account" });
+      const r = { name: b.name, full_name: full, private: b.private, template_repository: { full_name: `${m[1]}/${m[2]}` } };
+      st.repos.set(full.toLowerCase(), r);
+      return json(res, 201, r);
+    }
     if ((m = p.match(/^\/gh\/repos\/([^/]+)\/([^/]+)\/collaborators\/([^/]+)$/)) && req.method === "PUT") {
       if (req.headers.authorization !== "Bearer gh_test") return json(res, 401, {});
       const login = decodeURIComponent(m[3]).toLowerCase();
-      st.invitaciones.push({ repo: `${m[1]}/${m[2]}`, login, permiso: JSON.parse(body).permission });
-      if (st.colaboradores.has(login)) return json(res, 204);
-      st.colaboradores.add(login);
+      const repo = `${m[1]}/${m[2]}`;
+      st.invitaciones.push({ repo, login, conBody: body.length > 0 });
+      if (st.colaboradores.has(`${repo}|${login}`)) return json(res, 204);
+      st.colaboradores.add(`${repo}|${login}`);
       return json(res, 201, { id: st.invitaciones.length });
     }
     // Resend
@@ -112,8 +131,8 @@ export function envDePrueba(url, store = "memory") {
     MP_API_BASE: `${url}/mp`,
     GITHUB_TOKEN: "gh_test",
     GITHUB_OWNER: "dueno",
-    GITHUB_REPO: "code-framework",
-    GITHUB_PERMISO: "pull",
+    GITHUB_PLANTILLA: "code-framework",
+    GITHUB_COPIA_PREFIJO: "code-framework",
     GITHUB_API_BASE: `${url}/gh`,
     RESEND_API_KEY: "re_test",
     MAIL_FROM: "Gabi <hola@ejemplo.test>",

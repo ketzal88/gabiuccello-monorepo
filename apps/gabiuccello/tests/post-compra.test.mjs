@@ -20,9 +20,9 @@ before(async () => {
 after(async () => { await sitio.cerrar(); await mock.cerrar(); });
 beforeEach(() => {
   _resetMemoria();
-  for (const k of ["sesiones", "pagos", "usuarios", "idem", "filas"]) mock.st[k].clear();
-  mock.st.colaboradores.clear();
-  for (const k of ["preferencias", "invitaciones", "mails", "llamadas"]) mock.st[k].length = 0;
+  for (const k of ["sesiones", "pagos", "usuarios", "idem", "filas", "repos", "colaboradores"]) mock.st[k].clear();
+  for (const k of ["preferencias", "invitaciones", "mails", "llamadas", "generados"]) mock.st[k].length = 0;
+  mock.st.fallarGenerate = false;
   process.env.MP_WEBHOOK_SECRET = "";
 });
 
@@ -217,33 +217,98 @@ test("MP: con secreto configurado, firma inválida se rechaza y la válida pasa"
 });
 
 // ---------- GitHub ----------
-test("GitHub: usuario inexistente no invita; el válido invita una sola vez y cancela el recordatorio", async () => {
-  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+const nuncaALaPlantilla = () => assert.ok(mock.st.invitaciones.every(i => i.repo !== "dueno/code-framework"), "nadie se invita a la plantilla");
+
+test("GitHub: usuario inexistente no crea copia ni invita", async () => {
   mock.st.usuarios.set("una-org", { login: "una-org", type: "Organization" });
   const s = nuevaSesion();
   await webhookStripe(s);
-
   const no = await post("/api/github-usuario", { session_id: s.id, github: "no-existe-123" });
   assert.equal(no.status, 404);
   assert.equal(no.body.error, "usuario_no_existe");
   assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "una-org" })).body.error, "usuario_no_existe");
   assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "mal usuario!" })).status, 400);
+  assert.equal(mock.st.generados.length, 0);
   assert.equal(mock.st.invitaciones.length, 0);
+  assert.equal((await store().get(`stripe:${s.id}`)).invitacion_estado, "pendiente");
+});
+
+test("GitHub: copia nueva privada desde la plantilla, invita solo a la copia y cancela el recordatorio", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = nuevaSesion();
+  await webhookStripe(s);
 
   const ok = await post("/api/github-usuario", { session_id: s.id, github: "@comprador-dev" });
   assert.equal(ok.status, 200);
   assert.equal(ok.body.invitacion_estado, "enviada");
   assert.equal(ok.body.github_usuario, "Comprador-Dev");
-  assert.deepEqual(mock.st.invitaciones[0], { repo: "dueno/code-framework", login: "comprador-dev", permiso: "pull" });
-
-  const rep = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
-  assert.equal(rep.status, 200);
-  assert.equal(mock.st.invitaciones.length, 1);
-  assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "otro" })).status, 409);
+  assert.equal(ok.body.repo_url, "https://github.com/dueno/code-framework-comprador-dev");
+  assert.equal(ok.body.invitaciones_url, "https://github.com/dueno/code-framework-comprador-dev/invitations");
+  assert.equal(mock.st.generados.length, 1);
+  assert.deepEqual(mock.st.generados[0], { plantilla: "dueno/code-framework", owner: "dueno", name: "code-framework-comprador-dev", description: "Code Framework", private: true, include_all_branches: false });
+  assert.deepEqual(mock.st.invitaciones, [{ repo: "dueno/code-framework-comprador-dev", login: "comprador-dev", conBody: false }]);
+  nuncaALaPlantilla();
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.copia_repo, "dueno/code-framework-comprador-dev");
 
   const recordatorio = mock.st.mails.find(m => m.subject === "Falta tu usuario de GitHub");
   assert.equal(recordatorio.cancelado, true);
-  assert.equal(mock.st.mails.filter(m => /invitación a la plantilla/.test(m.subject)).length, 1);
+  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia de Code Framework está lista");
+  assert.equal(acceso.length, 1);
+  assert.match(acceso[0].text, /github\.com\/dueno\/code-framework-comprador-dev\/invitations/);
+
+  // otro usuario para la misma compra: no
+  assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "otro" })).status, 409);
+});
+
+test("GitHub: reintento y copia ya existente se reusan y se reinvita, sin generar otra", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  mock.st.repos.set("dueno/code-framework-comprador-dev", { name: "code-framework-comprador-dev", full_name: "dueno/code-framework-comprador-dev", private: true, template_repository: { full_name: "dueno/code-framework" } });
+  const s = nuevaSesion();
+  await webhookStripe(s);
+
+  const r1 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r1.status, 200);
+  assert.equal(mock.st.generados.length, 0, "no llama a generate si la copia existe");
+  const r2 = await post("/api/github-usuario", { session_id: s.id, github: "Comprador-Dev" });
+  assert.equal(r2.status, 200);
+  assert.equal(mock.st.generados.length, 0);
+  assert.equal(mock.st.invitaciones.length, 2, "cada reintento reinvita");
+  assert.equal(r2.body.invitacion_estado, "ya_tenia_acceso");
+  nuncaALaPlantilla();
+  assert.equal(mock.st.mails.filter(m => m.subject === "Tu copia de Code Framework está lista").length, 1, "el mail de acceso sale una vez");
+});
+
+test("GitHub: repo con ese nombre que no viene de la plantilla da conflicto y no invita", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  mock.st.repos.set("dueno/code-framework-comprador-dev", { name: "code-framework-comprador-dev", full_name: "dueno/code-framework-comprador-dev", private: false, template_repository: null });
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  const r = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r.status, 409);
+  assert.equal(r.body.error, "copia_conflicto");
+  assert.equal(mock.st.invitaciones.length, 0);
+});
+
+test("GitHub: si generate falla responde 502, queda pendiente y el reintento funciona", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  mock.st.fallarGenerate = true;
+  const r = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r.status, 502);
+  assert.equal(r.body.error, "copia_fallo");
+  assert.equal(mock.st.invitaciones.length, 0);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.invitacion_estado, "pendiente");
+  assert.equal(rec.github_usuario ?? null, null);
+  assert.equal(rec.mails.recordatorio_github.cancelado ?? false, false, "el recordatorio sigue programado");
+
+  mock.st.fallarGenerate = false;
+  const r2 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r2.status, 200);
+  assert.equal(r2.body.invitacion_estado, "enviada");
+  nuncaALaPlantilla();
 });
 
 test("GitHub: MP sin mail del pagador lo toma del formulario y manda los mails sin recordatorio", async () => {
@@ -257,6 +322,7 @@ test("GitHub: MP sin mail del pagador lo toma del formulario y manda los mails s
   const asuntos = mock.st.mails.map(m => m.subject);
   assert.deepEqual(asuntos, ["Tu acceso a Code Framework", "Tu primer pedido a Claude", "Una semana con Code Framework"]);
   assert.match(mock.st.mails[0].text, /Ya cargaste tu usuario de GitHub \(compradora\)/);
+  assert.match(mock.st.mails[0].text, /github\.com\/dueno\/code-framework-compradora/);
   assert.equal(mock.st.mails[0].to, "nueva@ejemplo.test");
 });
 

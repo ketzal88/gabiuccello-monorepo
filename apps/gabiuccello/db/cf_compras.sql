@@ -12,6 +12,7 @@ create table if not exists public.cf_compras (
   regalo            boolean not null,
   email             text,                        -- dato personal: solo en esta tabla, nunca en logs
   github_usuario    text,
+  copia_repo        text,                        -- "<owner>/code-framework-<usuario>": copia privada del comprador
   invitacion_estado text not null default 'pendiente' check (invitacion_estado in ('pendiente','enviada','ya_tenia_acceso')),
   invitacion_en     timestamptz,
   mails             jsonb not null default '{}'::jsonb,  -- { tipo: { id, programado, enviado_en, cancelado? } }
@@ -20,6 +21,7 @@ create table if not exists public.cf_compras (
 );
 
 -- Sin políticas: con RLS activo, anon y authenticated no leen ni escriben. La service role lo saltea.
+alter table public.cf_compras add column if not exists copia_repo text; -- por si la tabla se creó con la versión anterior
 alter table public.cf_compras enable row level security;
 
 create index if not exists cf_compras_creado_en on public.cf_compras (creado_en desc);

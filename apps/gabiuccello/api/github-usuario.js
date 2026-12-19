@@ -4,7 +4,7 @@ import { jsonBody, send, soloMetodo } from "./_lib/http.js";
 import { resolverCompra, cargarGithub, cargarEmail, asegurarMails, vistaPublica } from "./_lib/flujo.js";
 import { log } from "./_lib/config.js";
 
-const STATUS = { usuario_invalido: 400, usuario_no_existe: 404, ya_cargado: 409 };
+const STATUS = { usuario_invalido: 400, usuario_no_existe: 404, ya_cargado: 409, copia_conflicto: 409, copia_fallo: 502 };
 
 export default async function handler(req, res) {
   if (!soloMetodo(req, res, "POST")) return;

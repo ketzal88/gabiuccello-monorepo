@@ -83,13 +83,36 @@ export async function usuarioGithub(login) {
   return r.body;
 }
 
-// 201 = invitación creada, 204 = ya tenía acceso.
-export async function invitarGithub(login) {
+export async function repoGithub(nombre) {
   const g = cfg().github;
-  const r = await pedir(`${g.api}/repos/${g.owner}/${g.repo}/collaborators/${encodeURIComponent(login)}`, {
-    method: "PUT",
+  const r = await pedir(`${g.api}/repos/${g.owner}/${encodeURIComponent(nombre)}`, { headers: ghHeaders() });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`github repo ${r.status}`);
+  return r.body;
+}
+
+// Copia privada desde la plantilla, en la cuenta de Gabriel. 422 puede ser "ya existe" (carrera): se busca y se reusa.
+export async function generarCopia(nombre, descripcion) {
+  const g = cfg().github;
+  const r = await pedir(`${g.api}/repos/${g.owner}/${g.plantilla}/generate`, {
+    method: "POST",
     headers: { ...ghHeaders(), "Content-Type": "application/json" },
-    body: JSON.stringify({ permission: g.permiso }),
+    body: JSON.stringify({ owner: g.owner, name: nombre, description: descripcion, private: true, include_all_branches: false }),
+  });
+  if (r.status === 201) return r.body;
+  if (r.status === 422) {
+    const existente = await repoGithub(nombre);
+    if (existente) return existente;
+  }
+  throw new Error(`github generate ${r.status}`);
+}
+
+// Colaborador en SU copia (repo personal: GitHub da escritura). 201 = invitación creada o reenviada, 204 = ya tenía acceso.
+export async function invitarGithub(repo, login) {
+  const g = cfg().github;
+  const r = await pedir(`${g.api}/repos/${g.owner}/${encodeURIComponent(repo)}/collaborators/${encodeURIComponent(login)}`, {
+    method: "PUT",
+    headers: ghHeaders(),
   });
   if (r.status === 201) return "enviada";
   if (r.status === 204) return "ya_tenia_acceso";
