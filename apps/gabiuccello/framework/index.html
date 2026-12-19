@@ -28,13 +28,15 @@ html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.035em;line-height:1.02}
-h1{font-size:clamp(44px,7.2vw,84px);font-weight:800}
+h1{font-size:clamp(42px,6vw,72px);font-weight:800}
 h2{font-size:clamp(34px,5vw,56px);font-weight:800}
 h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
 .lead{font-size:18px;color:var(--mute);max-width:500px;margin-top:20px}
 a{color:inherit}
 .kicker{font:500 12px "JetBrains Mono";text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:16px;display:inline-flex;align-items:center;gap:8px}
 .kicker:before{content:"";width:6px;height:6px;border-radius:2px;background:currentColor}
+.hero h1 .hl{background:linear-gradient(transparent 60%,#C9D1FF 60%,#C9D1FF 92%,transparent 92%) no-repeat 0 0/0% 100%;padding:0 4px;margin:0 -4px;transition:background-size 1s var(--ease);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 .hl.on{background-size:100% 100%}
 .grad{background:linear-gradient(100deg,var(--accent) 0%,#7B8CFF 35%,var(--accent) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 6s linear infinite}
 @keyframes pan{to{background-position:-200% 0}}
 
@@ -431,9 +433,9 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="badge fade-up"><b>Nuevo</b>Para gente que nunca programó</div>
-        <h1 id="h1">Construí con IA <span class="grad">lo que siempre te imaginaste.</span></h1>
-        <p class="lead fade-up" style="animation-delay:.7s">Apps, webs y automatizaciones, aunque nunca hayas programado. Vos le pedís a Claude. El framework controla que funcione.</p>
+        <div class="badge fade-up"><b>Nuevo</b>Code Framework para Claude</div>
+        <h1 id="h1">Construí con IA lo que siempre te imaginaste <span class="hl">sin saber programar.</span></h1>
+        <p class="lead fade-up" style="animation-delay:.7s">Apps, webs y automatizaciones. Vos le pedís a Claude. El framework controla que funcione.</p>
         <p class="price fade-up" style="animation-delay:.85s"><span class="mark">USD 50 · pago único · sesión 1:1 de regalo</span></p>
         <div class="ctas fade-up" style="animation-delay:1s">
           <a class="btn shine" href="#oferta">Quiero Code Framework <span class="arr">→</span></a>
@@ -710,8 +712,8 @@ document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.ch
     if (n.nodeType === 3) { const s = document.createElement("span"); s.innerHTML = wrap(n); n.replaceWith(s); }
     else n.innerHTML = wrap(n);
   });
-  // el degradé tiene que ir en cada palabra para que se vea
-  h.querySelectorAll(".grad .w").forEach(w => w.classList.add("grad"));
+  // el resaltado se pinta cuando terminaron de entrar las palabras
+  setTimeout(() => h.querySelector(".hl").classList.add("on"), k * 70 + 500);
 })();
 
 // nav con vidrio al bajar + barra fija en celular
