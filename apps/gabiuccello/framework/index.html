@@ -94,6 +94,11 @@ section{padding:96px 0}
 .ask p{font-size:14px;color:var(--dkmute)}
 .ask p b{color:#F2F4F7;font-weight:600;display:block;font-size:15px;margin-bottom:2px}
 
+.testi{display:none;grid-template-columns:320px 1fr;gap:48px;align-items:center}
+.testi video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-lg);background:var(--dk)}
+.testi blockquote{font-family:"Inter Tight";font-weight:700;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.12}
+.testi cite{display:block;font-style:normal;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.testi{grid-template-columns:1fr}.testi video{max-width:320px}}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .flow{background:var(--dk);color:#E7EAF2;border-radius:var(--r-lg);padding:22px}
 .flow .top{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--dkmute);margin-bottom:14px}
@@ -215,6 +220,13 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
   </div>
 </section>
 
+<section id="testimonio" hidden>
+  <div class="wrap testi">
+    <video controls playsinline preload="metadata"></video>
+    <div><span class="kicker">Lo usó antes que vos</span><blockquote></blockquote><cite></cite></div>
+  </div>
+</section>
+
 <section id="como">
   <div class="wrap split">
     <div>
@@ -278,6 +290,8 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 const CONFIG = {
   checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",   // Stripe Beast Machine, USD 50 (2026-12-19)
   checkoutArs: "https://mpago.la/138WCtx",                         // Mercado Pago, $82.500 (verificado 2026-12-19)
+  // Testimonio (grabación del mié 23/12): completar y la sección aparece sola
+  testimonio: { video: "", poster: "", frase: "", quien: "" },
   items: [
     ["Code Framework completo", ""],
     ["Guía de arranque y 10 pedidos de ejemplo", ""],
@@ -288,6 +302,13 @@ const CONFIG = {
 document.getElementById("items").innerHTML = CONFIG.items.map(([n,v]) => `<li><span>${n}</span>${v ? `<s>${v}</s>` : ""}</li>`).join("");
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout);
 document.querySelectorAll("[data-checkout-ars]").forEach(a => a.href = CONFIG.checkoutArs);
+const T = CONFIG.testimonio;
+if (T.video) {
+  const sec = document.getElementById("testimonio"); sec.hidden = false;
+  sec.querySelector(".testi").style.display = "grid";
+  const v = sec.querySelector("video"); v.src = T.video; if (T.poster) v.poster = T.poster;
+  sec.querySelector("blockquote").textContent = T.frase; sec.querySelector("cite").textContent = T.quien;
+}
 // flujo: enciende los pasos de a uno
 const steps=[...document.querySelectorAll(".step")]; let i=0;
 setInterval(()=>{ i=(i+1)%(steps.length+1); steps.forEach((s,k)=>s.classList.toggle("on",k<Math.max(i,1))); },1100);
