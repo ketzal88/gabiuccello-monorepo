@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /propuestas/
+
+Sitemap: https://www.gabiuccello.com/sitemap.xml
