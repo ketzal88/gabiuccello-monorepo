@@ -43,7 +43,7 @@ const PRODUCT_BOOK = 'prod_UPH7uh1pVsjGBm';
 const PRODUCT_BUNDLE = 'prod_Ue5zE76x9M1GE1';
 const PRODUCT_UPGRADE = 'prod_Ue60nMFZPJrlQy';
 
-type PurchaseType = 'book' | 'bundle' | 'upgrade' | 'unknown';
+type PurchaseType = 'book' | 'bundle' | 'upgrade' | 'unknown' | 'other';
 
 // Fallback de precio cuando Stripe no manda amount_total > 0
 // (cupón 100% off, payload parcial, etc). Meta exige value > 0 en Purchase.
@@ -53,6 +53,7 @@ const FALLBACK_PRICE_USD: Record<PurchaseType, number> = {
   bundle: 19.99,
   upgrade: 10.0,
   unknown: 19.99,
+  other: 0,
 };
 
 const FETCH_TIMEOUT_MS = 5000;
@@ -89,7 +90,13 @@ async function detectPurchaseType(sessionId: string): Promise<PurchaseType> {
     if (product === PRODUCT_BOOK) return 'book';
     if (product === PRODUCT_BUNDLE) return 'bundle';
     if (product === PRODUCT_UPGRADE) return 'upgrade';
-    console.warn(`Producto Stripe desconocido: ${product}`);
+    // Producto identificado pero ajeno al libro (p. ej. Code Framework, que
+    // comparte la cuenta de Stripe y tiene su propio webhook): no se toca.
+    if (product) {
+      console.log(`Producto Stripe ajeno al libro (${product}), se ignora`);
+      return 'other';
+    }
+    console.warn('Stripe line_items sin producto');
     return 'unknown';
   } catch (err) {
     console.error('detectPurchaseType falló:', err);
@@ -226,6 +233,9 @@ export async function POST(req: NextRequest) {
   // Detectar producto comprado
   const purchaseType = await detectPurchaseType(sessionId);
   console.log(`Webhook: purchaseType=${purchaseType}, sessionId=${sessionId}, uid=${upgradeUid ?? 'n/a'}`);
+  if (purchaseType === 'other') {
+    return NextResponse.json({ received: true, ignored: 'foreign_product' });
+  }
 
   // ── 1. Firebase: resolver UID ANTES del CAPI (para usarlo como external_id) ─
   let loginLink = APP_URL;
