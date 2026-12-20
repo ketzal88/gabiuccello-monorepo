@@ -351,3 +351,4 @@ footer{padding:44px 0 40px;border-top:1px solid var(--line);margin-top:110px}
 }
 .hero>*,.about>*,.bento>*,.grid2>*,.grid3>*,.grid4>*,.grid5>*,.cases>*,.phones>*,.labs>*,.case.feat>*,.ph>*,.steps>*,.plans>*,.creds>*{min-width:0}
 @media (max-width:640px){.head h2 br{display:none}}
+@media (min-width:641px) and (max-width:980px){.bento>.prod:last-child{grid-column:span 2}}
