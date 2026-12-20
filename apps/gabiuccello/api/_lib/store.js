@@ -1,5 +1,6 @@
-// Registro de compras. Supabase (PostgREST por fetch, sin SDK) en producción; memoria para tests.
-// Idempotente por id de pago: id = "stripe:<session_id>" o "mp:<payment_id>". SQL en db/cf_compras.sql.
+// Registro de compras. Producción: Firestore del proyecto Firebase del libro de los 7 pasos (colección cf_compras,
+// Admin SDK; las reglas del cliente no la abren). Alternativa: Supabase (PostgREST por fetch, SQL en db/cf_compras.sql).
+// Memoria para tests. Idempotente por id de pago: id = "stripe:<session_id>" o "mp:<payment_id>".
 import { cfg } from "./config.js";
 
 const memoria = new Map();
@@ -53,6 +54,48 @@ function supabase() {
   };
 }
 
+let _db;
+async function firestoreDb() {
+  if (_db) return _db;
+  const { initializeApp, getApps, cert } = await import("firebase-admin/app");
+  const { getFirestore } = await import("firebase-admin/firestore");
+  const f = cfg().store.firebase;
+  if (!f.projectId || !f.clientEmail || !f.privateKey) throw new Error("store: faltan FIREBASE_PROJECT_ID / FIREBASE_ADMIN_CLIENT_EMAIL / FIREBASE_ADMIN_PRIVATE_KEY");
+  const app = getApps().find(a => a.name === "cf") || initializeApp({
+    credential: cert({ projectId: f.projectId, clientEmail: f.clientEmail, privateKey: f.privateKey.replace(/\\n/g, "\n") }),
+  }, "cf");
+  _db = getFirestore(app);
+  return _db;
+}
+
+function firestore() {
+  const doc = async id => (await firestoreDb()).collection(cfg().store.coleccion).doc(id);
+  return {
+    async get(id) {
+      const s = await (await doc(id)).get();
+      return s.exists ? s.data() : null;
+    },
+    async insertIfAbsent(rec) {
+      const ref = await doc(rec.id);
+      const ahora = new Date().toISOString();
+      try {
+        await ref.create({ creado_en: ahora, actualizado_en: ahora, ...rec });
+      } catch (e) {
+        if (e?.code === 6 || /already exists/i.test(String(e?.message))) return { creado: false, rec: (await ref.get()).data() };
+        throw e;
+      }
+      return { creado: true, rec: (await ref.get()).data() };
+    },
+    async patch(id, campos) {
+      const ref = await doc(id);
+      await ref.update({ ...campos, actualizado_en: new Date().toISOString() }); // un campo objeto (mails) se reemplaza entero, igual que en Supabase
+      return (await ref.get()).data();
+    },
+  };
+}
+
 export function store() {
-  return cfg().store.tipo === "memory" ? storeMemoria : supabase();
+  const tipo = cfg().store.tipo;
+  if (tipo === "memory") return storeMemoria;
+  return tipo === "firestore" ? firestore() : supabase();
 }

@@ -47,6 +47,12 @@ export function cfg() {
       url: e("SUPABASE_URL", "").replace(/\/$/, ""),
       key: e("SUPABASE_SERVICE_ROLE_KEY", ""),
       tabla: e("SUPABASE_TABLA", "cf_compras"),
+      coleccion: e("FIRESTORE_COLECCION", "cf_compras"),
+      firebase: {
+        projectId: e("FIREBASE_PROJECT_ID", ""),
+        clientEmail: e("FIREBASE_ADMIN_CLIENT_EMAIL", ""),
+        privateKey: e("FIREBASE_ADMIN_PRIVATE_KEY", ""), // con \n literales, como en el proyecto del libro
+      },
     },
   };
 }

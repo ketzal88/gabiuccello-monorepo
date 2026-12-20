@@ -1061,8 +1061,9 @@ const WORKS = [
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { show(0); o.disconnect(); } }, { threshold: .25 }).observe(stage);
 })();
 
-// testimonios (vista de diseño con datos de prueba: abrir con ?demo; sin el parámetro nunca se ve)
-const DEMO = new URLSearchParams(location.search).has("demo");
+// testimonios: oculta hasta tener grabaciones con OK de cada persona (2026-12-20). Se reactiva sola al cargar video en CONFIG.testimonios.
+// Vista de diseño con datos de prueba: ?demo, solo fuera del dominio público (local o preview).
+const DEMO = new URLSearchParams(location.search).has("demo") && !/(^|\.)gabiuccello\.com$/.test(location.hostname);
 const MOCK = [
   { quien: "Martina", rol: "Tienda de ropa en Tiendanube", frase: "Armé las promos de Navidad sola y Claude me frenó un descuento que me hacía perder plata.", resultado: "Promo cargada en una tarde", dur: "0:48", bg: "#2546F5" },
   { quien: "Diego", rol: "Estudio contable", frase: "Pensé que necesitaba un programador. Hoy tengo la app de turnos funcionando.", resultado: "App de turnos en 2 semanas", dur: "1:05", bg: "#151922" },
