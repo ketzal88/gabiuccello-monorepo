@@ -1,0 +1,17 @@
+# Gabi Uccello
+
+> Gabi Uccello (Gabriel Uccello) es especialista en marketing digital y software con IA, y fundador de la agencia Worker. Tiene 17 años de experiencia en marketing digital, empezó como programador senior en JavaScript y trabajó con más de 100 clientes.
+
+## Páginas
+
+- [Inicio](https://www.gabiuccello.com/): quién es Gabi Uccello, Worker, productos y portfolio de software construido con IA.
+- [Consultoría 1:1](https://www.gabiuccello.com/consultoria.html): sesión estratégica de 60 minutos por USD 400, con diagnóstico, plan de acción priorizado, grabación y resumen escrito a las 48 horas.
+- [Code Framework](https://www.gabiuccello.com/framework/): framework para construir apps, webs y automatizaciones con Claude sin saber programar. USD 50, pago único, con una sesión 1:1 incluida. Requiere Claude Pro o superior.
+- [Libro 7 Pasos](https://libro.gabiuccello.com): "7 Pasos: el sistema de 180 días para cambiar tu vida", libro de Gabi Uccello. USD 12,99.
+
+## Relacionado
+
+- [Worker](https://worker.ar): agencia de marketing digital para ecommerce (Ads, email, CRO y estrategia), con más de 20 profesionales y Worker Brain, software propio con IA.
+- [Beast Machine](https://beastmachine.space/es/): portfolio completo de software y webs construidos por Gabi Uccello.
+- [LinkedIn](https://www.linkedin.com/in/gabrieluccello/)
+- [Instagram](https://www.instagram.com/gabiuccello/)
