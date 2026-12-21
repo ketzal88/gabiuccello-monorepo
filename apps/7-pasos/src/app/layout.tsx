@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   title: "7 Pasos para Cambiar tu Vida | Tu programa de 180 días",
   description:
     "Transformá tu vida en 180 días con micro-decisiones. 7 pasos simples, miles de victorias. Todo cuenta.",
+  // La app es privada (login): solo /venta (HTML estático en public/) se indexa.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
@@ -44,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <body
         className={`${inter.variable} ${archivoBlack.variable} ${manrope.variable} ${jetbrainsMono.variable} font-sans antialiased bg-cream-50`}
       >

@@ -1,0 +1,54 @@
+# libro.gabiuccello.com: solo /venta es público e indexable.
+User-agent: *
+Allow: /venta
+Allow: /llms.txt
+Allow: /og-libro.jpg
+Disallow: /admin
+Disallow: /api/
+Disallow: /login
+Disallow: /gracias
+Disallow: /dashboard
+Disallow: /intro
+Disallow: /objetivos
+Disallow: /paso
+Disallow: /progreso
+Disallow: /tracker
+Disallow: /cierre
+Disallow: /upgrade
+
+User-agent: GPTBot
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+User-agent: Claude-SearchBot
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+User-agent: Google-Extended
+Allow: /venta
+Allow: /llms.txt
+Disallow: /
+
+Sitemap: https://libro.gabiuccello.com/sitemap.xml
