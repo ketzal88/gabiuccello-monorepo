@@ -830,7 +830,7 @@ const CONFIG = {
   regaloHoras: 48,
   items: [
     ["Code Framework completo", ""],
-    ["Guía de arranque y 10 pedidos de ejemplo", "USD 15"],
+    ["Guía de instalación y 10 pedidos de ejemplo", "USD 15"],
     ["Sesión 1:1 de 30 min, de regalo", "USD 100"],
     ["Actualizaciones por 6 meses", "USD 20"]
   ]
@@ -845,7 +845,7 @@ const CONFIG = {
     const left = end - Date.now();
     if (left <= 0) {
       document.querySelectorAll("[data-gift]").forEach(g => g.classList.add("over"));
-      document.querySelectorAll("[data-gift-txt]").forEach(p => p.innerHTML = "<b>El plazo de la sesión de regalo terminó</b><small>El framework sigue incluyendo la guía y las actualizaciones</small>");
+      document.querySelectorAll("[data-gift-txt]").forEach(p => p.innerHTML = "<b>El plazo de la sesión de regalo terminó</b><small>El framework sigue incluyendo la guía de instalación y las actualizaciones</small>");
       document.querySelectorAll("#items li").forEach(li => { if (/de regalo/.test(li.textContent)) li.remove(); });
       document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = "");
       document.querySelectorAll("[data-regalo]").forEach(l => l.remove());
