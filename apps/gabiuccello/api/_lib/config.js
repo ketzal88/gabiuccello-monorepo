@@ -14,6 +14,8 @@ export function cfg() {
     agendaUrl: e("AGENDA_URL", ""),
     // Upsell: sesión 1:1 de 1 hora suelta, USD 150 (Stripe). No hay link en pesos.
     sesionUrl: e("SESION_URL", "https://buy.stripe.com/28E6oG0IFfJad3M4fe7IY08"),
+    // Pack de Marketing suelto, USD 9 (Stripe, redirige a /framework/pack.html). Se ofrece a quien no lo sumó.
+    packUrl: e("PACK_URL", "https://buy.stripe.com/fZudR862ZeF64xg2767IY0a"),
     stripe: {
       secret: e("STRIPE_SECRET_KEY", ""),
       webhookSecret: e("STRIPE_WEBHOOK_SECRET", ""),
@@ -23,6 +25,10 @@ export function cfg() {
       paymentLinksCombo: lista(e("STRIPE_PAYMENT_LINK_COMBO", "plink_1UpBqjBpBHtGmaIkpOke17yi")),
       // plink_... de la sesión suelta (USD 150): no entra al post-compra del framework, solo habilita la agenda.
       paymentLinksSesion: lista(e("STRIPE_PAYMENT_LINK_SESION", "plink_1UpBqkBpBHtGmaIkcuZhuOvU")),
+      // Pack de skills de Marketing (USD 9): ítem opcional en los links del framework y del combo, y link suelto.
+      paymentLinksPack: lista(e("STRIPE_PAYMENT_LINK_PACK", "plink_1UpDosBpBHtGmaIkHAPtFg59")),
+      precioPack: lista(e("STRIPE_PRECIO_PACK", "price_1UpDnpBpBHtGmaIkzM65qkdk")),
+      montoPackCentavos: Number(e("STRIPE_MONTO_PACK_CENTAVOS", "900")),
       montoCentavos: Number(e("STRIPE_MONTO_CENTAVOS", "5000")),
       montoComboCentavos: Number(e("STRIPE_MONTO_COMBO_CENTAVOS", "10000")),
       montoSesionCentavos: Number(e("STRIPE_MONTO_SESION_CENTAVOS", "15000")),
@@ -41,6 +47,9 @@ export function cfg() {
       owner,      // cuenta personal de Gabriel: dueña de la plantilla y de cada copia
       plantilla,  // repo marcado como "template repository"; nunca se invita a nadie acá
       prefijo: e("GITHUB_COPIA_PREFIJO", "code-framework"), // copia por comprador: <prefijo>-<usuario>
+      // Pack de Marketing: otra plantilla privada; cada comprador recibe su copia <prefijoPack>-<usuario>.
+      plantillaPack: e("GITHUB_PLANTILLA_PACK", "code-framework-pack-marketing"),
+      prefijoPack: e("GITHUB_COPIA_PREFIJO_PACK", "pack-marketing"),
       api: e("GITHUB_API_BASE", "https://api.github.com"),
     },
     resend: {

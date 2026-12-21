@@ -22,6 +22,10 @@ create table if not exists public.cf_compras (
 -- Sin políticas: con RLS activo, anon y authenticated no leen ni escriben. La service role lo saltea.
 alter table public.cf_compras add column if not exists copia_repo text; -- por si la tabla se creó con la versión anterior
 alter table public.cf_compras add column if not exists sesion boolean not null default false; -- oferta 2026-12-21
+alter table public.cf_compras add column if not exists producto text not null default 'framework'; -- 'framework' o 'pack' (pack suelto), 2026-12-21
+alter table public.cf_compras add column if not exists packs jsonb not null default '[]'::jsonb;  -- packs sumados al framework: ["marketing"]
+alter table public.cf_compras add column if not exists pack_repo text;                            -- "<owner>/pack-marketing-<usuario>"
+alter table public.cf_compras add column if not exists pack_invitacion_estado text;
 alter table public.cf_compras enable row level security;
 
 create index if not exists cf_compras_creado_en on public.cf_compras (creado_en desc);

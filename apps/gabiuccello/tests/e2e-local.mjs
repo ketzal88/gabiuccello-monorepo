@@ -103,6 +103,23 @@ ok(g.status === 403, `pedir acceso sin pago -> ${g.status} ${g.body.error}`);
 dom = await render(`${sitio.url}/framework/gracias.html`);
 if (dom) ok(visible(dom, "sinpago") && !visible(dom, "ok") && !/calendar\.google/.test(dom), "gracias.html en Chrome headless sin pago: mensaje y contacto, sin agenda ni acceso");
 
+console.log("\n== 5. Pack de Marketing suelto (USD 9): pack.html ==");
+const sid3 = `cs_test_${crypto.randomBytes(12).toString("hex")}`;
+const sesPack = { id: sid3, object: "checkout.session", status: "complete", payment_status: "paid", amount_total: 900, currency: "usd",
+  payment_link: "plink_pack", created: Math.floor(Date.now() / 1000), customer_details: { email: "pack@ejemplo.test" } };
+mock.st.sesiones.set(sid3, sesPack);
+const pl3 = JSON.stringify({ id: "evt_e2e_pack", object: "event", type: "checkout.session.completed", data: { object: sesPack } });
+r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": stripe.webhooks.generateTestHeaderString({ payload: pl3, secret: process.env.STRIPE_WEBHOOK_SECRET }) }, body: pl3 });
+ok(r.status === 200 && mock.st.filas.get(`stripe:${sid3}`)?.producto === "pack", `webhook pack suelto -> ${r.status} producto=${mock.st.filas.get(`stripe:${sid3}`)?.producto}`);
+dom = await render(`${sitio.url}/framework/pack.html?session_id=${sid3}`);
+if (dom) ok(visible(dom, "ok") && visible(dom, "gh-form") && !visible(dom, "sinpago"), "pack.html en Chrome headless: pago confirmado y formulario de GitHub");
+g = await post("/api/github-usuario", { session_id: sid3, github: "comprador-dev" });
+ok(g.status === 200 && g.body.pack_repo_url === "https://github.com/dueno/pack-marketing-comprador-dev", `GitHub en pack suelto -> ${g.status} ${g.body.pack_repo_url}`);
+dom = await render(`${sitio.url}/framework/pack.html?session_id=${sid3}`);
+if (dom) ok(visible(dom, "ok") && !visible(dom, "gh-form") && /Tu copia está lista/.test(dom), "pack.html después de cargar GitHub: copia lista");
+dom = await render(`${sitio.url}/framework/gracias.html?payment_id=${pid}&external_reference=${ref}`);
+if (dom) ok(visible(dom, "pack-oferta") && !visible(dom, "pack-ok") && /pack\.test\/usd9/.test(dom), "gracias.html sin pack: ofrece el pack de USD 9");
+
 console.log(`\nLlamadas a servicios simulados: ${mock.st.llamadas.length} · invitaciones GitHub: ${mock.st.invitaciones.length} · mails: ${mock.st.mails.length} (${mock.st.mails.filter(m => m.cancelado).length} cancelado)`);
 console.log(fallas ? `\n${fallas} FALLA(S)` : "\nTodo OK");
 await sitio.cerrar(); await mock.cerrar();

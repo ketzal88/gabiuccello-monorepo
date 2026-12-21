@@ -1,7 +1,7 @@
 // Lógica del post-compra: clasificar el pago, registrar (idempotente), programar mails y entregar el acceso.
 import { cfg, log } from "./config.js";
 import { store } from "./store.js";
-import { sesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
+import { sesionStripe, preciosSesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
 import { armarMail } from "./mails.js";
 
 const H = 3600e3;
@@ -13,17 +13,22 @@ export const RE_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
 
 // ---------- clasificar pagos ----------
-// Qué compró: "solo" (framework), "combo" (framework + sesión 1 h) o null (otro producto de la cuenta).
+// Qué compró: "solo" (framework), "combo" (framework + sesión 1 h), "pack" (Pack de Marketing suelto)
+// o null (otro producto de la cuenta). Si al framework o al combo le sumó el pack, lo dicen los line_items.
 export function tipoStripe(s) {
   const c = cfg().stripe;
+  if (s.payment_link && c.paymentLinksPack.includes(s.payment_link)) return "pack";
   if (s.payment_link && c.paymentLinksCombo.includes(s.payment_link)) return "combo";
   if (s.payment_link && c.paymentLinks.includes(s.payment_link)) return "solo";
   if (c.paymentLinks.length) return null; // con links configurados, el monto no alcanza
   if (s.currency !== c.moneda) return null;
-  if (s.amount_total === c.montoComboCentavos) return "combo";
-  if (s.amount_total === c.montoCentavos) return "solo";
+  const p = c.montoPackCentavos;
+  if (s.amount_total === c.montoComboCentavos || s.amount_total === c.montoComboCentavos + p) return "combo";
+  if (s.amount_total === c.montoCentavos || s.amount_total === c.montoCentavos + p) return "solo";
   return null;
 }
+
+export const tienePack = rec => rec.producto === "pack" || (rec.packs || []).includes("marketing");
 
 export function clasificarStripe(s) {
   const tipo = tipoStripe(s);
@@ -40,6 +45,8 @@ export function clasificarStripe(s) {
       moneda: "USD",
       comprado_en: new Date(s.created * 1000).toISOString(),
       sesion: tipo === "combo",
+      producto: tipo === "pack" ? "pack" : "framework",
+      packs: tipo === "pack" ? ["marketing"] : [],
       email: s.customer_details?.email || null,
     },
   };
@@ -62,6 +69,8 @@ export function clasificarMp(p) {
       moneda: "ARS",
       comprado_en: p.date_created || p.date_approved || new Date().toISOString(),
       sesion: false, // en pesos solo se vende el framework
+      producto: "framework",
+      packs: [],
       email: p.payer?.email || null,
     },
   };
@@ -70,30 +79,42 @@ export function clasificarMp(p) {
 // ---------- registro + mails ----------
 export async function registrar(compra) {
   const ahora = new Date().toISOString();
+  // framework o combo por Stripe: el pack opcional solo aparece en los line_items de la sesión
+  if (compra.medio === "stripe" && compra.producto !== "pack") {
+    const precios = await preciosSesionStripe(compra.pago_id);
+    if (precios.some(p => cfg().stripe.precioPack.includes(p))) compra = { ...compra, packs: ["marketing"] };
+  }
   const { creado, rec } = await store().insertIfAbsent({
     ...compra,
     sesion: !!compra.sesion,
+    producto: compra.producto || "framework",
+    packs: compra.packs || [],
     github_usuario: null,
     copia_repo: null,
+    pack_repo: null,
+    pack_invitacion_estado: null,
     invitacion_estado: "pendiente",
     invitacion_en: null,
     mails: {},
     creado_en: ahora,
     actualizado_en: ahora,
   });
-  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `sesion=${!!rec.sesion}`);
+  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `sesion=${!!rec.sesion} pack=${tienePack(rec)}`);
   return asegurarMails(rec);
 }
 
 // Plan de mails desde el registro de la compra. Cada uno se manda una sola vez (registro + Idempotency-Key de Resend).
 // Con sesión: recordatorio de reservar (día 2) y, a los 14 días, la oferta de otra sesión.
-// Sin sesión: día 2 y día 7 ofrecen la sesión suelta (USD 150).
+// Sin sesión: día 2 y día 7 ofrecen la sesión suelta (USD 150). Sin pack: día 2 y día 7 ofrecen el pack (USD 9).
+// Pack suelto: bienvenida con el link para cargar GitHub y recordatorio a las 24 h.
 const PLAN = [
   { tipo: "bienvenida", horas: 0 },
   { tipo: "recordatorio_github", horas: 24, siFaltaGithub: true },
   { tipo: "dia2", horas: 48 },
   { tipo: "dia7", horas: 168 },
   { tipo: "otra_sesion", horas: 336, soloConSesion: true },
+  { tipo: "bienvenida_pack", horas: 0, producto: "pack" },
+  { tipo: "recordatorio_pack", horas: 24, siFaltaGithub: true, producto: "pack" },
 ];
 
 export async function asegurarMails(rec) {
@@ -103,6 +124,7 @@ export async function asegurarMails(rec) {
     if (rec.mails?.[m.tipo]) continue;
     if (m.siFaltaGithub && rec.github_usuario) continue;
     if (m.soloConSesion && !rec.sesion) continue;
+    if ((m.producto || "framework") !== (rec.producto || "framework")) continue;
     const cuando = base + m.horas * H;
     const programado = cuando > Date.now() + 60e3 ? new Date(cuando).toISOString() : null;
     rec = await mandar(rec, m.tipo, programado);
@@ -146,16 +168,33 @@ export async function resolverCompra({ session_id, payment_id, external_referenc
 
 // ---------- entrega ----------
 export const nombreCopia = login => `${cfg().github.prefijo}-${login.toLowerCase()}`;
+export const nombreCopiaPack = login => `${cfg().github.prefijoPack}-${login.toLowerCase()}`;
 
 // Copia privada del comprador: la reusa si ya existe (y viene de la plantilla), si no la genera.
-async function asegurarCopia(nombre) {
+async function asegurarCopia(nombre, plantilla, descripcion) {
   const g = cfg().github;
-  if (!g.plantilla || nombre.toLowerCase() === g.plantilla.toLowerCase()) throw new Error("copia: nombre igual a la plantilla");
-  const deLaPlantilla = r => r.template_repository?.full_name?.toLowerCase() === `${g.owner}/${g.plantilla}`.toLowerCase();
+  if (!plantilla || nombre.toLowerCase() === plantilla.toLowerCase()) throw new Error("copia: nombre igual a la plantilla");
+  const deLaPlantilla = r => r.template_repository?.full_name?.toLowerCase() === `${g.owner}/${plantilla}`.toLowerCase();
   const existente = await repoGithub(nombre);
   if (existente) return deLaPlantilla(existente) ? { repo: existente, nueva: false } : { conflicto: true };
-  const repo = await generarCopia(nombre, "Code Framework");
+  const repo = await generarCopia(nombre, descripcion, plantilla);
   return deLaPlantilla(repo) || !repo.template_repository ? { repo, nueva: true } : { conflicto: true };
+}
+
+// Crea o reusa la copia e invita. Devuelve { repo, estado } o { error }.
+async function entregar(rec, login, nombre, plantilla, descripcion, etiqueta) {
+  let copia;
+  try {
+    copia = await asegurarCopia(nombre, plantilla, descripcion);
+  } catch (err) {
+    log(`${etiqueta}_copia_error`, rec.id, err.message);
+    return { error: "copia_fallo" };
+  }
+  if (copia.conflicto) { log(`${etiqueta}_copia_conflicto`, rec.id); return { error: "copia_conflicto" }; }
+  log(`${etiqueta}_copia`, rec.id, copia.nueva ? "nueva" : "reusada");
+  const estado = await invitarGithub(copia.repo.name, login); // reintento = reinvitar, GitHub no duplica
+  log(`${etiqueta}_invitacion`, rec.id, estado);
+  return { repo: copia.repo, estado };
 }
 
 export async function cargarGithub(rec, loginPedido) {
@@ -165,29 +204,32 @@ export async function cargarGithub(rec, loginPedido) {
   const u = await usuarioGithub(login);
   if (!u || u.type !== "User") return { error: "usuario_no_existe" };
 
-  const nombre = nombreCopia(u.login);
-  let copia;
-  try {
-    copia = await asegurarCopia(nombre);
-  } catch (err) {
-    log("github_copia_error", rec.id, err.message);
-    return { error: "copia_fallo" };
+  const g = cfg().github;
+  const esPack = rec.producto === "pack";
+  if (!esPack) {
+    const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Code Framework", "github");
+    if (fw.error) return fw;
+    rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: fw.repo.full_name, invitacion_estado: fw.estado, invitacion_en: new Date().toISOString() });
   }
-  if (copia.conflicto) { log("github_copia_conflicto", rec.id); return { error: "copia_conflicto" }; }
-  log("github_copia", rec.id, copia.nueva ? "nueva" : "reusada");
-
-  const estado = await invitarGithub(copia.repo.name, u.login); // reintento = reinvitar, GitHub no duplica
-  log("github_invitacion", rec.id, estado);
-  rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: copia.repo.full_name, invitacion_estado: estado, invitacion_en: new Date().toISOString() });
+  if (tienePack(rec)) {
+    const pk = await entregar(rec, u.login, nombreCopiaPack(u.login), g.plantillaPack, "Pack de Marketing para Code Framework", "pack");
+    if (pk.error) return { ...pk, rec }; // el framework ya quedó entregado; el reintento solo rehace el pack
+    rec = await store().patch(rec.id, {
+      github_usuario: u.login, pack_repo: pk.repo.full_name, pack_invitacion_estado: pk.estado,
+      ...(esPack ? { invitacion_estado: pk.estado, invitacion_en: new Date().toISOString() } : {}),
+    });
+  }
 
   // ya no hace falta el recordatorio de 24 h
-  const rg = rec.mails?.recordatorio_github;
+  const rg = rec.mails?.[esPack ? "recordatorio_pack" : "recordatorio_github"];
   if (rg?.programado && Date.parse(rg.programado) > Date.now() && !rg.cancelado) {
     const ok = await cancelarMail(rg.id);
-    rec = await store().patch(rec.id, { mails: { ...rec.mails, recordatorio_github: { ...rg, cancelado: ok } } });
+    rec = await store().patch(rec.id, { mails: { ...rec.mails, [esPack ? "recordatorio_pack" : "recordatorio_github"]: { ...rg, cancelado: ok } } });
   }
   // si la bienvenida todavía no salió (MP sin mail), la bienvenida ya incluye el acceso
-  if (rec.email && rec.mails?.bienvenida && !rec.mails?.acceso) rec = await mandar(rec, "acceso");
+  if (esPack) {
+    if (rec.email && rec.mails?.bienvenida_pack && !rec.mails?.acceso_pack) rec = await mandar(rec, "acceso_pack");
+  } else if (rec.email && rec.mails?.bienvenida && !rec.mails?.acceso) rec = await mandar(rec, "acceso");
   return { rec };
 }
 
@@ -211,6 +253,11 @@ export function vistaPublica(rec) {
     repo_url: rec.copia_repo ? `https://github.com/${rec.copia_repo}` : null,
     invitaciones_url: rec.copia_repo && rec.invitacion_estado === "enviada" ? `https://github.com/${rec.copia_repo}/invitations` : null,
     sesion_url: rec.sesion ? null : c.sesionUrl || null,
+    producto: rec.producto || "framework",
+    pack: tienePack(rec),
+    pack_repo_url: rec.pack_repo ? `https://github.com/${rec.pack_repo}` : null,
+    pack_invitaciones_url: rec.pack_repo && rec.pack_invitacion_estado === "enviada" ? `https://github.com/${rec.pack_repo}/invitations` : null,
+    pack_url: tienePack(rec) ? null : c.packUrl || null,
   };
 }
 

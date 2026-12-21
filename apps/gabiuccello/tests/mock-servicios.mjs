@@ -28,6 +28,11 @@ export async function iniciarMock() {
     st.llamadas.push(`${req.method} ${p}`);
     let m;
     // Stripe
+    if ((m = p.match(/^\/stripe\/v1\/checkout\/sessions\/([^/]+)\/line_items$/)) && req.method === "GET") {
+      const s = st.sesiones.get(decodeURIComponent(m[1]));
+      if (!s) return json(res, 404, { error: { type: "invalid_request_error" } });
+      return json(res, 200, { object: "list", data: (s._precios || ["price_base"]).map(id => ({ price: { id } })) });
+    }
     if ((m = p.match(/^\/stripe\/v1\/checkout\/sessions\/(.+)$/)) && req.method === "GET") {
       const s = st.sesiones.get(decodeURIComponent(m[1]));
       return s ? json(res, 200, s) : json(res, 404, { error: { type: "invalid_request_error" } });
@@ -55,7 +60,7 @@ export async function iniciarMock() {
       if (req.headers.authorization !== "Bearer gh_test") return json(res, 401, {});
       const b = JSON.parse(body);
       st.generados.push({ plantilla: `${m[1]}/${m[2]}`, ...b });
-      if (st.fallarGenerate) return json(res, 500, { message: "Server Error" });
+      if (st.fallarGenerate === true || st.fallarGenerate === m[2]) return json(res, 500, { message: "Server Error" });
       const full = `${b.owner}/${b.name}`;
       if (st.repos.has(full.toLowerCase())) return json(res, 422, { message: "Name already exists on this account" });
       const r = { name: b.name, full_name: full, private: b.private, template_repository: { full_name: `${m[1]}/${m[2]}` } };
@@ -123,6 +128,11 @@ export function envDePrueba(url, store = "memory") {
     STRIPE_PAYMENT_LINK_ID: "plink_framework",
     STRIPE_PAYMENT_LINK_COMBO: "plink_combo",
     STRIPE_PAYMENT_LINK_SESION: "plink_sesion",
+    STRIPE_PAYMENT_LINK_PACK: "plink_pack",
+    STRIPE_PRECIO_PACK: "price_pack",
+    PACK_URL: "https://pack.test/usd9",
+    GITHUB_PLANTILLA_PACK: "pack-marketing-plantilla",
+    GITHUB_COPIA_PREFIJO_PACK: "pack-marketing",
     STRIPE_API_BASE: `${url}/stripe`,
     MP_ACCESS_TOKEN: "TEST-mock",
     MP_WEBHOOK_SECRET: "",

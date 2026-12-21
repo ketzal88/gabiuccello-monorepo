@@ -31,6 +31,16 @@ export async function sesionStripe(id) {
   return r.body;
 }
 
+// Precios comprados en la sesión (para saber si sumó el pack). La sesión del webhook no trae line_items.
+export async function preciosSesionStripe(id) {
+  const c = cfg().stripe;
+  const r = await pedir(`${c.api}/v1/checkout/sessions/${encodeURIComponent(id)}/line_items?limit=20`, {
+    headers: { Authorization: `Bearer ${c.secret}` },
+  });
+  if (!r.ok) throw new Error(`stripe line_items ${r.status}`);
+  return (r.body?.data || []).map(l => l.price?.id).filter(Boolean);
+}
+
 // ---------- Mercado Pago ----------
 export async function crearPreferenciaMp(pref, idem) {
   const c = cfg().mp;
@@ -92,9 +102,9 @@ export async function repoGithub(nombre) {
 }
 
 // Copia privada desde la plantilla, en la cuenta de Gabriel. 422 puede ser "ya existe" (carrera): se busca y se reusa.
-export async function generarCopia(nombre, descripcion) {
+export async function generarCopia(nombre, descripcion, plantilla = cfg().github.plantilla) {
   const g = cfg().github;
-  const r = await pedir(`${g.api}/repos/${g.owner}/${g.plantilla}/generate`, {
+  const r = await pedir(`${g.api}/repos/${g.owner}/${encodeURIComponent(plantilla)}/generate`, {
     method: "POST",
     headers: { ...ghHeaders(), "Content-Type": "application/json" },
     body: JSON.stringify({ owner: g.owner, name: nombre, description: descripcion, private: true, include_all_branches: false }),

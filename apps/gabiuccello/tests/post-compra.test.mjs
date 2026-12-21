@@ -27,14 +27,15 @@ beforeEach(() => {
 });
 
 // ---------- helpers ----------
-const MONTOS = { plink_framework: 5000, plink_combo: 10000, plink_sesion: 15000 };
-const nuevaSesion = ({ link = "plink_framework", pagado = true, email = "comprador@ejemplo.test", monto } = {}) => {
+const MONTOS = { plink_framework: 5000, plink_combo: 10000, plink_sesion: 15000, plink_pack: 900 };
+const nuevaSesion = ({ link = "plink_framework", pagado = true, email = "comprador@ejemplo.test", monto, precios } = {}) => {
   const id = `cs_test_${crypto.randomBytes(12).toString("hex")}`;
   const s = {
     id, object: "checkout.session", status: "complete", payment_status: pagado ? "paid" : "unpaid",
     amount_total: monto ?? MONTOS[link] ?? 40000, currency: "usd", payment_link: link,
     created: Math.floor(Date.now() / 1000), customer_details: { email },
   };
+  if (precios) Object.defineProperty(s, "_precios", { value: precios, enumerable: false });
   mock.st.sesiones.set(id, s);
   return s;
 };
@@ -369,4 +370,84 @@ test("Mails: sin rayas largas, con voseo y links completos", async () => {
     assert.doesNotMatch(m.text, /undefined|null/);
   }
   assert.match(mock.st.mails[0].text, /Cargá tu usuario de GitHub/);
+});
+
+// ---------- Pack de Marketing ----------
+const sinBasura = () => { for (const m of mock.st.mails) assert.doesNotMatch(m.text + m.subject, /—|undefined|null/); };
+
+test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async () => {
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.deepEqual(rec.packs, []);
+  assert.equal(rec.producto, "framework");
+  const p = await get(`/api/pago?session_id=${s.id}`);
+  assert.equal(p.body.pack, false);
+  assert.equal(p.body.pack_url, "https://pack.test/usd9");
+  const conOferta = mock.st.mails.filter(m => /pack\.test\/usd9/.test(m.text));
+  assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido a Claude", "Una semana con Code Framework"].sort());
+  sinBasura();
+});
+
+test("Pack: framework + pack crea dos copias, invita a las dos y el mail de acceso nombra el pack", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = nuevaSesion({ monto: 5900, precios: ["price_base", "price_pack"] });
+  await webhookStripe(s);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.deepEqual(rec.packs, ["marketing"]);
+  assert.match(mock.st.mails[0].text, /Pack de Marketing/);
+  assert.ok(mock.st.mails.every(m => !/pack\.test\/usd9/.test(m.text)), "no se le ofrece lo que ya compró");
+  const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.pack, true);
+  assert.equal(ok.body.pack_url, null);
+  assert.equal(ok.body.repo_url, "https://github.com/dueno/code-framework-comprador-dev");
+  assert.equal(ok.body.pack_repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
+  assert.equal(ok.body.pack_invitaciones_url, "https://github.com/dueno/pack-marketing-comprador-dev/invitations");
+  assert.deepEqual(mock.st.generados.map(g => `${g.plantilla}>${g.name}`), ["dueno/code-framework>code-framework-comprador-dev", "dueno/pack-marketing-plantilla>pack-marketing-comprador-dev"]);
+  assert.deepEqual(mock.st.invitaciones.map(i => i.repo).sort(), ["dueno/code-framework-comprador-dev", "dueno/pack-marketing-comprador-dev"]);
+  assert.ok(mock.st.invitaciones.every(i => !/plantilla$|\/code-framework$/.test(i.repo)), "nadie se invita a una plantilla");
+  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia de Code Framework está lista");
+  assert.equal(acceso.length, 1);
+  assert.match(acceso[0].text, /pack-marketing-comprador-dev/);
+  assert.equal(mock.st.mails.filter(m => m.subject === "Tu Pack de Marketing está listo").length, 0);
+  sinBasura();
+});
+
+test("Pack suelto: registra producto pack, solo la copia del pack y sus propios mails", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = nuevaSesion({ link: "plink_pack", precios: ["price_pack"] });
+  await webhookStripe(s);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.producto, "pack");
+  assert.equal(rec.sesion, false);
+  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida_pack", "recordatorio_pack"]);
+  assert.match(mock.st.mails[0].text, /framework\/pack\.html\?session_id=/);
+  const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.producto, "pack");
+  assert.equal(ok.body.pack_repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
+  assert.equal(ok.body.repo_url, null);
+  assert.deepEqual(mock.st.generados.map(g => g.name), ["pack-marketing-comprador-dev"]);
+  assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["dueno/pack-marketing-comprador-dev"]);
+  assert.equal(mock.st.mails.find(m => m.subject === "Falta tu usuario de GitHub para el pack").cancelado, true);
+  assert.equal(mock.st.mails.filter(m => m.subject === "Tu Pack de Marketing está listo").length, 1);
+  assert.equal(mock.st.mails.filter(m => /Code Framework está lista/.test(m.subject)).length, 0);
+  sinBasura();
+});
+
+test("Pack: si falla la copia del pack se puede reintentar sin duplicar el framework", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = nuevaSesion({ monto: 5900, precios: ["price_base", "price_pack"] });
+  await webhookStripe(s);
+  mock.st.fallarGenerate = "pack-marketing-plantilla";
+  const r1 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.notEqual(r1.status, 200);
+  assert.equal((await store().get(`stripe:${s.id}`)).copia_repo, "dueno/code-framework-comprador-dev", "el framework se entrega aunque falle el pack");
+  mock.st.fallarGenerate = false;
+  const r2 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r2.status, 200);
+  assert.equal(r2.body.pack_repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
+  assert.equal(r2.body.repo_url, "https://github.com/dueno/code-framework-comprador-dev");
+  assert.equal([...mock.st.repos.keys()].filter(k => k.startsWith("dueno/code-framework-")).length, 1);
 });
