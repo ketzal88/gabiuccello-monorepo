@@ -80,6 +80,9 @@ fbq('track', 'PageView');
 .cover .ct{font:800 clamp(56px,7vw,84px)/.9 "Inter Tight";letter-spacing:-.05em;white-space:nowrap}
 .cover .ct span{display:block;font-size:.3em;letter-spacing:-.02em;line-height:1.15;margin-top:12px;color:#DDE7E1;font-weight:700}
 .cover .cdots{display:flex;gap:6px}
+.cover .cfoot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cover .cby{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#DDE7E1}
+.letter .who a,.fline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cover .cdots i{width:18px;height:6px;border-radius:2px;background:var(--dkline)}
 .cover .cdots i:first-child{background:var(--accentdk)}
 /* problema */
@@ -232,7 +235,7 @@ fbq('track', 'PageView');
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap hero">
     <div>
-      <div class="kicker fade-up">El sistema de 180 días</div>
+      <div class="kicker fade-up">El sistema de 180 días · por Gabi Uccello</div>
       <h1>Dejá de <em>soñar</em> tu vida.<br>Empezá a <span class="hl">construirla.</span></h1>
       <p class="lead fade-up" style="animation-delay:.5s">35 minutos de lectura. <strong>7 pasos.</strong> Un sistema diseñado para latinos que están cansados de los libros de autoayuda gringos y los gurús de Instagram. El cambio no llega con motivación. Llega con un orden de ejecución diaria.</p>
       <div class="ctas fade-up" style="animation-delay:.65s">
@@ -248,7 +251,7 @@ fbq('track', 'PageView');
     <div class="cover fade-up" style="animation-delay:.3s" aria-hidden="true">
       <div class="ck">El sistema de 180 días</div>
       <div class="ct">7 Pasos<span>para cambiar tu vida</span></div>
-      <div class="cdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cfoot"><div class="cdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="cby">Gabi Uccello</span></div>
     </div>
   </div>
 </header>
@@ -416,7 +419,7 @@ fbq('track', 'PageView');
       <p>Este libro es ese sistema, ordenado para que <strong>no pierdas los años que perdí yo armándolo.</strong></p>
       <p>No te prometo que sea fácil. Te prometo que es claro. Y que si lo aplicás, funciona.</p>
       <p class="sign">Nos vemos del otro lado.</p>
-      <p class="who">El autor de 7 Pasos</p>
+      <p class="who"><a href="https://www.gabiuccello.com" target="_blank" rel="noopener">Gabi Uccello</a> · autor de 7 Pasos</p>
     </div>
   </div>
 </section>
@@ -593,7 +596,7 @@ fbq('track', 'PageView');
   <div class="wrap">
     <div class="foot">
       <a class="logo" href="#">7<b>·</b>PASOS</a>
-      <span class="fline">EL SISTEMA DE 180 DÍAS · HECHO EN ARGENTINA</span>
+      <span class="fline">EL SISTEMA DE 180 DÍAS · POR <a href="https://www.gabiuccello.com" target="_blank" rel="noopener">GABI UCCELLO</a> · HECHO EN ARGENTINA</span>
       <nav>
         <a href="#">Términos</a>
         <a href="#">Privacidad</a>
