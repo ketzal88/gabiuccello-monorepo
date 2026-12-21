@@ -703,6 +703,9 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
             <div class="scene" data-k="pedidos"><picture><source media="(max-width:560px)" srcset="shots/pedidos-m.jpg"><img class="shot" src="shots/pedidos.jpg" alt="Captura de hace-tu-pedido.site" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="lati"><picture><source media="(max-width:560px)" srcset="shots/lati-m.jpg"><img class="shot" src="shots/lati.jpg" alt="Captura de latitravel.com" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="aires"><picture><source media="(max-width:560px)" srcset="shots/aires-m.jpg"><img class="shot" src="shots/aires.jpg" alt="Captura de airespublicidad.com.ar" loading="lazy" width="1280" height="800"></picture></div>
+            <div class="scene" data-k="jarvis"><picture><source media="(max-width:560px)" srcset="shots/jarvis-m.jpg"><img class="shot" src="shots/jarvis.jpg" alt="Escenas del video donde Gabi muestra JARVIS" loading="lazy" width="1280" height="800"></picture></div>
+            <div class="scene" data-k="canales"><picture><source media="(max-width:560px)" srcset="shots/canales-m.jpg"><img class="shot" src="shots/canales.jpg" alt="Captura del canal de YouTube SIN SEÑAL" loading="lazy" width="1280" height="800"></picture></div>
+            <div class="scene" data-k="edicion"><picture><source media="(max-width:560px)" srcset="shots/edicion-m.jpg"><img class="shot" src="shots/edicion.jpg" alt="Escenas de reels editados por Claude" loading="lazy" width="1280" height="800"></picture></div>
 
           </div>
         </div>
@@ -862,13 +865,14 @@ const CONFIG = {
 })();
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LH = n => `https://unpkg.com/@lobehub/icons-static-svg@1/icons/${n}.svg`;
-const NAME = { chatgpt: "ChatGPT", googleads: "Google Ads", github: "GitHub", meta: "Meta Ads", whatsapp: "WhatsApp" };
+const NAME = { chatgpt: "ChatGPT", googleads: "Google Ads", github: "GitHub", meta: "Meta Ads", whatsapp: "WhatsApp", youtube: "YouTube" };
 const SI = n => `https://cdn.simpleicons.org/${n}`;
 const ICON = {
   claude: LH("claude-color"), chatgpt: LH("openai"), grok: LH("grok"), gemini: LH("gemini-color"), perplexity: LH("perplexity-color"),
   github: SI("github"), vercel: SI("vercel"), supabase: SI("supabase"), cloudflare: SI("cloudflare"), shopify: SI("shopify"),
   mercadopago: SI("mercadopago"), stripe: SI("stripe"), whatsapp: SI("whatsapp"), meta: SI("meta"), googleads: SI("googleads"),
-  notion: LH("notion"), obsidian: SI("obsidian"), n8n: LH("n8n-color")
+  notion: LH("notion"), obsidian: SI("obsidian"), n8n: LH("n8n-color"),
+  youtube: SI("youtube"), instagram: SI("instagram")
 };
 
 document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : /de regalo/.test(n) ? `<li class="gift-row"><span>+ Regalo: ${n.replace(", de regalo","")}</span><s>${v}</s></li>` : `<li><span>+ ${n}</span>${v ? `<s>${v}</s>` : `<em>Incluido</em>`}</li>`).join("");
@@ -1020,7 +1024,16 @@ const WORKS = [
     res: "Web de experiencias en cuatro países, con el precio y la reserva en cada ficha.", stack: ["claude","vercel","googleads","github"] },
   { k: "aires", tab: "Aires", url: "airespublicidad.com.ar", tipo: "Web y presupuestos",
     ask: "Una web de carteles con formulario, y un generador de presupuestos en PDF que salga por mail.",
-    res: "Web de cartelería en CABA y GBA, con presupuestos en PDF.", stack: ["cloudflare","meta","googleads","github"] }
+    res: "Web de cartelería en CABA y GBA, con presupuestos en PDF.", stack: ["cloudflare","meta","googleads","github"] },
+  { k: "jarvis", tab: "JARVIS", url: "WhatsApp · JARVIS", tipo: "Asistente de la agencia",
+    ask: "Un asistente que sepa de todos mis clientes, al que le hable por audio, y que antes de tocar algo me cuente qué va a hacer y espere mi sí.",
+    res: "Le hablo por WhatsApp y cada mañana me manda lo que pasó ayer y lo que viene.", stack: ["claude","whatsapp","obsidian","github"] },
+  { k: "canales", tab: "Canales de YouTube", url: "youtube.com/@sinsenaloffline", tipo: "Canales que se publican solos",
+    ask: "Armá canales de Shorts que se hagan solos: guion, edición, revisión y subida, todos los días.",
+    res: "Shorts nuevos cada día en varios canales, sin que yo toque nada.", stack: ["claude","youtube","github"] },
+  { k: "edicion", tab: "Edición de video", url: "youtube.com/@gabiuccello", tipo: "Edición de video automática",
+    ask: "Editá mis videos a cámara: cortá los errores, subtítulos palabra por palabra y gráficos que acompañen lo que digo.",
+    res: "Reels editados y programados en Instagram, YouTube y LinkedIn.", stack: ["claude","instagram","youtube"] }
 ];
 (() => {
   const tabs = document.getElementById("tabs"), info = document.getElementById("info"), burl = document.getElementById("burl");
