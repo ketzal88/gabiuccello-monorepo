@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code Framework para Claude · Construí con IA sin programar</title>
-<meta name="description" content="Construí apps, webs y automatizaciones con Claude aunque nunca hayas programado. Code Framework de Gabi Uccello: USD 50, pago único, con sesión 1:1 incluida.">
+<meta name="description" content="Construí apps, webs y automatizaciones con Claude aunque nunca hayas programado. Code Framework de Gabi Uccello: USD 50, pago único. Sumá una sesión 1:1 de 1 hora por USD 50 más.">
 <meta property="og:title" content="Code Framework · Construí con IA lo que siempre te imaginaste">
 <meta property="og:description" content="Apps, webs y automatizaciones con Claude, aunque nunca hayas programado. USD 50, pago único.">
 <meta property="og:type" content="website">
@@ -101,11 +101,6 @@ a{color:inherit}
 .gift p{flex:1;min-width:180px;font-size:14.5px;line-height:1.35}
 .gift p b{display:block;font-size:15.5px}
 .gift p small{color:var(--mute);font-size:13px}
-.cd{display:flex;gap:5px;font:700 18px "JetBrains Mono"}
-.cd span{display:flex;flex-direction:column;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:6px 7px 4px;min-width:44px}
-.cd small{font:500 9px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--dkmute);margin-top:1px}
-.gift.over{opacity:.6;box-shadow:none}.gift.over .cd{display:none}
-.cd-line{font:500 13px Inter;color:var(--signal);text-align:center;margin-top:10px}
 .fade-up{opacity:0;transform:translateY(12px);animation:wordin .9s var(--ease) forwards}
 
 /* ventana de Claude del hero: misma pinta que la app de escritorio */
@@ -448,8 +443,14 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 .pr{text-align:center;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 .pr .big{font:800 64px/1 "Inter Tight";letter-spacing:-.045em;margin:0}
 .pr p{color:var(--mute);font-size:14px;margin-top:6px}
-.lim{margin:22px 0 10px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font:700 12.5px Inter;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 24px -12px rgba(11,13,18,.6)}
-.lim b{font-family:"JetBrains Mono";color:#FF8A45;letter-spacing:0;margin-left:6px}
+.opts{display:flex;flex-direction:column;gap:10px;margin:22px 0 4px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.opt input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.opt span{flex:1;min-width:0}
+.opt b{display:block;font:700 15.5px "Inter Tight";letter-spacing:-.01em}
+.opt small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.opt em{font:800 18px "Inter Tight";font-style:normal;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,70,245,.1)}
 .combo{position:relative;border:2px solid var(--accent);border-radius:18px;padding:18px 10px 10px;margin-top:22px;background:var(--soft);box-shadow:0 0 0 6px rgba(37,70,245,.08),0 20px 40px -20px rgba(37,70,245,.6)}
 .combo .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:#fff;font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
 .items{list-style:none;border-radius:12px;overflow:hidden}
@@ -579,7 +580,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 [data-checkout-ars]{white-space:nowrap}
 @media(max-width:560px){#oferta .btn{font-size:15px;padding-left:16px;padding-right:16px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.gabiuccello.com/framework/#page", "url": "https://www.gabiuccello.com/framework/", "name": "Code Framework para Claude · Construí con IA sin programar", "inLanguage": "es-AR", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Fundador de Worker", "description": "Especialista en marketing digital y software con IA. 17 años en marketing digital, programador senior en JavaScript y fundador de la agencia Worker.", "worksFor": {"@id": "https://worker.ar/#org"}, "knowsAbout": ["Marketing digital", "Marketing para ecommerce", "Meta Ads", "Google Ads", "TikTok Ads", "Email marketing", "CRO", "Automatización con IA", "Desarrollo de software con IA", "Claude", "JavaScript"], "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "dateModified": "2026-12-20"}, {"@type": "Product", "@id": "https://www.gabiuccello.com/framework/#producto", "name": "Code Framework", "description": "Framework para construir con Claude apps, webs, automatizaciones y software sin saber programar. Incluye el proyecto en GitHub y una sesión 1:1 para arrancar tu idea.", "url": "https://www.gabiuccello.com/framework/", "image": "https://www.gabiuccello.com/assets/og.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"}, "offers": [{"@type": "Offer", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "price": "82500", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Code Framework", "item": "https://www.gabiuccello.com/framework/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/framework/#faq", "mainEntity": [{"@type": "Question", "name": "¿Tengo que saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se hace desde la app de Claude, sin terminal."}}, {"@type": "Question", "name": "¿Qué necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Claude con plan Pro o superior, una cuenta gratis de GitHub y una compu con Mac o Windows."}}, {"@type": "Question", "name": "¿Qué pasa después de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Reservás tu sesión, nos dejás tu usuario de GitHub y te compartimos tu proyecto."}}, {"@type": "Question", "name": "¿Funciona con ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Codex, la herramienta de ChatGPT para construir. Las reglas y los pedidos son los mismos que en Claude; algunos controles se activan a mano. Lo que construís también puede usar ChatGPT, Grok o Gemini adentro."}}, {"@type": "Question", "name": "¿Tiene mensualidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un pago único."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.gabiuccello.com/framework/#page", "url": "https://www.gabiuccello.com/framework/", "name": "Code Framework para Claude · Construí con IA sin programar", "inLanguage": "es-AR", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Fundador de Worker", "description": "Especialista en marketing digital y software con IA. 17 años en marketing digital, programador senior en JavaScript y fundador de la agencia Worker.", "worksFor": {"@id": "https://worker.ar/#org"}, "knowsAbout": ["Marketing digital", "Marketing para ecommerce", "Meta Ads", "Google Ads", "TikTok Ads", "Email marketing", "CRO", "Automatización con IA", "Desarrollo de software con IA", "Claude", "JavaScript"], "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "dateModified": "2026-12-21"}, {"@type": "Product", "@id": "https://www.gabiuccello.com/framework/#producto", "name": "Code Framework", "description": "Framework para construir con Claude apps, webs, automatizaciones y software sin saber programar. Incluye el proyecto en GitHub, la guía de instalación paso a paso y 10 pedidos de ejemplo. Se instala solo, sin ayuda de nadie.", "url": "https://www.gabiuccello.com/framework/", "image": "https://www.gabiuccello.com/assets/og.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"}, "offers": [{"@type": "Offer", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "price": "82500", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "name": "Code Framework + sesión 1:1 de 1 hora", "price": "100", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Code Framework", "item": "https://www.gabiuccello.com/framework/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/framework/#faq", "mainEntity": [{"@type": "Question", "name": "¿Tengo que saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se hace desde la app de Claude, sin terminal."}}, {"@type": "Question", "name": "¿Qué necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Claude con plan Pro o superior, una cuenta gratis de GitHub y una compu con Mac o Windows."}}, {"@type": "Question", "name": "¿Qué pasa después de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Cargás tu usuario de GitHub y te llega tu copia privada del proyecto al instante. Si sumaste la sesión, reservás el horario en la misma página."}}, {"@type": "Question", "name": "¿Necesito ayuda para instalarlo?", "acceptedAnswer": {"@type": "Answer", "text": "No. La guía te lleva paso a paso y Claude hace el resto. La sesión es opcional: sirve para armar el plan de tu proyecto y avanzar más rápido."}}, {"@type": "Question", "name": "¿Funciona con ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Codex, la herramienta de ChatGPT para construir. Las reglas y los pedidos son los mismos que en Claude; algunos controles se activan a mano. Lo que construís también puede usar ChatGPT, Grok o Gemini adentro."}}, {"@type": "Question", "name": "¿Tiene mensualidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un pago único."}}]}]}</script>
 </head>
 <body>
 
@@ -604,8 +605,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
           <div class="solo"><span>Solo por</span><b>USD 50</b><em>pago único</em></div>
           <div class="gift" data-gift>
             <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
-            <p data-gift-txt><b>Sesión 1:1 de regalo (valor USD 100)</b><small>si comprás antes de que termine el contador</small></p>
-            <div class="cd" data-cd><span><i data-h>00</i><small>horas</small></span><span><i data-m>00</i><small>min</small></span><span><i data-s>00</i><small>seg</small></span></div>
+            <p><b>Sumá una sesión 1:1 de 1 hora por USD 50</b><small>Suelta vale USD 150. Solo a ese precio si la sumás al comprar.</small></p>
           </div>
         </div>
         <div class="ctas fade-up" style="animation-delay:1s">
@@ -678,8 +678,8 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
     </div>
     <div class="pill spot rv rv-d2">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <h3>Arrancamos juntos</h3>
-      <ul><li data-regalo><span>Sesión 1:1 de 30 min de regalo si comprás en las próximas <b data-cd-inline style="color:var(--signal);font-family:'JetBrains Mono';font-weight:600">48:00:00</b></span></li><li>Guía paso a paso</li><li>Actualizaciones 6 meses</li></ul>
+      <h3>Lo instalás solo</h3>
+      <ul><li>Guía paso a paso, sin terminal</li><li>No esperás a nadie: tu copia llega al pagar</li><li>Actualizaciones 6 meses</li></ul>
     </div>
   </div>
 </div>
@@ -781,16 +781,19 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
     <div class="rv">
       <span class="kicker">Todo en un pago</span>
       <h2>Lo que te llevás.</h2>
-      <p class="lead">Y en la sesión de 30 minutos arrancamos tu idea juntos.</p>
+      <p class="lead">Lo instalás solo con la guía. Si querés avanzar más rápido, sumá una sesión 1:1 conmigo para armar el plan de tu proyecto.</p>
     </div>
     <div class="card rv rv-d1">
       <div class="works"><small>Funciona con</small><span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">Claude</span> <span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/codex-color.svg" alt="">Codex</span><p>Con Claude, todos los controles corren solos. Con Codex, las reglas y los pedidos son los mismos, y algunos controles se activan a mano. La suscripción a Claude (plan Pro o superior) o a ChatGPT no está incluida.</p></div>
-      <div class="pr"><div class="big" id="precio">USD 50</div><p>Pago único, sin mensualidades · o $82.500 por Mercado Pago</p></div>
-      <div class="lim" data-regalo>Sesión 1:1 de regalo por tiempo limitado<b data-cd-inline>48:00:00</b></div>
+      <div class="pr"><div class="big" id="precio">USD 100</div><p>Pago único, sin mensualidades</p></div>
+      <div class="opts" role="radiogroup" aria-label="Elegí tu opción">
+        <label class="opt"><input type="radio" name="plan" value="combo" checked><span><b>Framework + sesión 1:1 de 1 hora</b><small>La sesión suelta vale <s>USD 150</s>. Sumándola ahora, USD 50.</small></span><em>USD 100</em></label>
+        <label class="opt"><input type="radio" name="plan" value="solo"><span><b>Solo el framework</b><small>Lo instalás solo con la guía.</small></span><em>USD 50</em></label>
+      </div>
       <div class="combo"><span class="tag">✓ Esto es lo que te llevás</span><ul class="items" id="items"></ul></div>
-      <a class="btn shine" href="#" data-checkout><span>Pagar con tarjeta · USD 50</span> <span class="arr">→</span></a>
-      <a class="btn line" href="#" data-checkout-ars>Pagar con Mercado Pago · $82.500 ARS</a>
-      <ul class="after"><li>Después de pagar reservás tu sesión al toque</li><li>Te compartimos tu proyecto en GitHub</li><li>Stripe en dólares · Mercado Pago en pesos</li></ul>
+      <a class="btn shine" href="#" data-checkout><span>Pagar con tarjeta · <span data-monto>USD 100</span></span> <span class="arr">→</span></a>
+      <a class="btn line" href="#" data-checkout-ars>Mercado Pago · $82.500 (sin sesión)</a>
+      <ul class="after"><li>Cargás tu usuario de GitHub y tu copia llega al instante</li><li>Lo instalás solo con la guía, sin esperar a nadie</li><li data-solo-combo>Con la sesión, reservás tu horario apenas pagás</li></ul>
     </div>
   </div>
 </section>
@@ -800,7 +803,9 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
     <h2 style="margin-bottom:18px">Preguntas.</h2>
     <details><summary>¿Tengo que saber programar?</summary><p>No. Todo se hace desde la app de Claude, sin terminal.</p></details>
     <details><summary>¿Qué necesito?</summary><p>Claude con plan Pro o superior, una cuenta gratis de GitHub y una compu con Mac o Windows.</p></details>
-    <details><summary>¿Qué pasa después de pagar?</summary><p>Reservás tu sesión, nos dejás tu usuario de GitHub y te compartimos tu proyecto.</p></details>
+    <details><summary>¿Qué pasa después de pagar?</summary><p>Cargás tu usuario de GitHub y te llega tu copia privada del proyecto al instante. Si sumaste la sesión, reservás el horario en la misma página.</p></details>
+    <details><summary>¿Necesito ayuda para instalarlo?</summary><p>No. La guía te lleva paso a paso y Claude hace el resto. La sesión es opcional: sirve para armar el plan de tu proyecto y avanzar más rápido.</p></details>
+    <details><summary>¿Puedo sumar la sesión después?</summary><p>Sí, pero suelta vale USD 150. A USD 50 solo se suma al comprar el framework.</p></details>
     <details><summary>¿Funciona con ChatGPT?</summary><p>Sí, con Codex, la herramienta de ChatGPT para construir. Las reglas y los pedidos son los mismos que en Claude; algunos controles se activan a mano. Lo que construís también puede usar ChatGPT, Grok o Gemini adentro.</p></details>
     <details><summary>¿Tiene mensualidad?</summary><p>No. Es un pago único.</p></details>
   </div>
@@ -816,53 +821,27 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 </section>
 
 <footer>Code Framework · Gabi Uccello</footer>
-<div class="sticky" id="sticky"><a class="btn shine" href="#oferta">Quiero Code Framework · USD 50</a></div>
+<div class="sticky" id="sticky"><a class="btn shine" href="#oferta">Quiero Code Framework</a></div>
 
 <script>
 const CONFIG = {
-  checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",   // Stripe Beast Machine, USD 50 (2026-12-19)
-  checkoutArs: "/api/mp-preferencia",                              // Mercado Pago Checkout Pro creado por API (entrega automática)
-  checkoutArsRespaldo: "https://mpago.la/138WCtx",                 // $82.500 (verificado 2026-12-19). Solo si la API falla: entrega manual
+  checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",       // Stripe Beast Machine: solo framework, USD 50 (2026-12-19)
+  checkoutCombo: "https://buy.stripe.com/4gM9AS4YV9kM9RA2767IY07",  // Stripe: framework USD 50 + sesión 1 h promo USD 50 = USD 100 (2026-12-21)
+  checkoutArs: "/api/mp-preferencia",                                  // Mercado Pago Checkout Pro creado por API (solo framework)
+  checkoutArsRespaldo: "https://mpago.la/138WCtx",                     // $82.500 (verificado 2026-12-19). Solo si la API falla: entrega manual
   // Testimonios (grabaciones del lun 21/12 y mié 23/12, quizás un tercero). Cada uno con video cargado aparece solo.
   testimonios: [
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" }
   ],
-  // Regalo por tiempo: cada visitante tiene estas horas desde su primera visita. Al terminar, la página saca la sesión de la oferta.
-  regaloHoras: 48,
   items: [
     ["Code Framework completo", ""],
     ["Guía de instalación y 10 pedidos de ejemplo", "USD 15"],
-    ["Sesión 1:1 de 30 min, de regalo", "USD 100"],
     ["Actualizaciones por 6 meses", "USD 20"]
-  ]
+  ],
+  sesion: ["Sesión 1:1 de 1 hora", "USD 150", "USD 50"]
 };
-// contador del regalo: arranca en la primera visita de cada persona y vence de verdad
-(() => {
-  const KEY = "cf_regalo_desde", now = Date.now();
-  let t0 = +localStorage.getItem(KEY); if (!t0) { t0 = now; localStorage.setItem(KEY, t0); }
-  const end = t0 + CONFIG.regaloHoras * 3600e3;
-  const pad = n => String(n).padStart(2, "0");
-  const tick = () => {
-    const left = end - Date.now();
-    if (left <= 0) {
-      document.querySelectorAll("[data-gift]").forEach(g => g.classList.add("over"));
-      document.querySelectorAll("[data-gift-txt]").forEach(p => p.innerHTML = "<b>El plazo de la sesión de regalo terminó</b><small>El framework sigue incluyendo la guía de instalación y las actualizaciones</small>");
-      document.querySelectorAll("#items li").forEach(li => { if (/de regalo/.test(li.textContent)) li.remove(); });
-      document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = "");
-      document.querySelectorAll("[data-regalo]").forEach(l => l.remove());
-      return clearInterval(iv);
-    }
-    const h = Math.floor(left / 3600e3), m = Math.floor(left / 60e3) % 60, sec = Math.floor(left / 1e3) % 60;
-    document.querySelectorAll("[data-h]").forEach(e => e.textContent = pad(h));
-    document.querySelectorAll("[data-m]").forEach(e => e.textContent = pad(m));
-    document.querySelectorAll("[data-s]").forEach(e => e.textContent = pad(sec));
-    document.querySelectorAll("[data-cd-inline]").forEach(e => e.textContent = `${pad(h)}:${pad(m)}:${pad(sec)}`);
-    document.querySelectorAll("[data-cd-line]").forEach(l => l.textContent = `La sesión de regalo vence en ${pad(h)}:${pad(m)}:${pad(sec)}`);
-  };
-  const iv = setInterval(tick, 1000); tick();
-})();
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LH = n => `https://unpkg.com/@lobehub/icons-static-svg@1/icons/${n}.svg`;
 const NAME = { chatgpt: "ChatGPT", googleads: "Google Ads", github: "GitHub", meta: "Meta Ads", whatsapp: "WhatsApp", youtube: "YouTube" };
@@ -875,10 +854,19 @@ const ICON = {
   youtube: SI("youtube"), instagram: SI("instagram")
 };
 
-document.getElementById("items").innerHTML = CONFIG.items.filter(([n]) => !(/de regalo/.test(n) && Date.now() > (+localStorage.getItem("cf_regalo_desde") || Date.now()) + CONFIG.regaloHoras * 3600e3)).map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : /de regalo/.test(n) ? `<li class="gift-row"><span>+ Regalo: ${n.replace(", de regalo","")}</span><s>${v}</s></li>` : `<li><span>+ ${n}</span>${v ? `<s>${v}</s>` : `<em>Incluido</em>`}</li>`).join("");
-// Primera visita viaja al cobro: el servidor decide si le toca la sesión de regalo (Stripe: client_reference_id, MP: external_reference).
-const VISITA = localStorage.getItem("cf_regalo_desde") || "";
-document.querySelectorAll("[data-checkout]").forEach(a => a.href = CONFIG.checkout + (/^\d{13}$/.test(VISITA) ? `?client_reference_id=v${VISITA}` : ""));
+// Opción elegida: combo (framework + sesión) o solo framework. El precio, la lista y el botón siguen a la opción.
+const pintarOferta = () => {
+  const combo = (document.querySelector('input[name="plan"]:checked') || {}).value !== "solo";
+  const [sn, sv, sp] = CONFIG.sesion;
+  document.getElementById("items").innerHTML = CONFIG.items.map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : `<li><span>+ ${n}</span>${v ? `<s>${v}</s>` : `<em>Incluido</em>`}</li>`).join("")
+    + (combo ? `<li class="gift-row"><span>+ ${sn}</span><s>${sv}</s>&nbsp;<em>${sp}</em></li>` : "");
+  document.getElementById("precio").textContent = combo ? "USD 100" : "USD 50";
+  document.querySelectorAll("[data-monto]").forEach(e => e.textContent = combo ? "USD 100" : "USD 50");
+  document.querySelectorAll("[data-checkout]").forEach(a => a.href = combo ? CONFIG.checkoutCombo : CONFIG.checkout);
+  document.querySelectorAll("[data-solo-combo]").forEach(e => e.hidden = !combo);
+};
+document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener("change", pintarOferta));
+pintarOferta();
 document.querySelectorAll("[data-checkout-ars]").forEach(a => {
   a.href = CONFIG.checkoutArsRespaldo;
   a.addEventListener("click", async e => {
@@ -886,7 +874,7 @@ document.querySelectorAll("[data-checkout-ars]").forEach(a => {
     if (a.dataset.cargando) return;
     a.dataset.cargando = "1"; a.style.opacity = ".6";
     try {
-      const r = await fetch(CONFIG.checkoutArs, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visita: VISITA }) });
+      const r = await fetch(CONFIG.checkoutArs, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) });
       const d = await r.json();
       if (!r.ok || !d.url) throw new Error("sin url");
       location.href = d.url;
