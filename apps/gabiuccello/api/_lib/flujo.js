@@ -11,25 +11,23 @@ export const RE_REF_MP = /^cf\.[a-f0-9]{24}(\.v\d{13})?$/;
 export const RE_GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 export const RE_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
-// "v1734567890123" -> 1734567890123 (primera visita a la landing, ms)
-export function parseVisita(v) {
-  const m = /(?:^|\.)v(\d{13})$/.exec(String(v || ""));
-  return m ? Number(m[1]) : null;
-}
-
-export function decidirRegalo(primeraVisita, compradoEn) {
-  const c = cfg();
-  if (!primeraVisita || primeraVisita > compradoEn + 10 * 60e3) return c.regaloSiFaltaVisita; // falta o dato imposible
-  return compradoEn <= primeraVisita + c.regaloHoras * H;
-}
 
 // ---------- clasificar pagos ----------
-export function clasificarStripe(s) {
+// Qué compró: "solo" (framework), "combo" (framework + sesión 1 h) o null (otro producto de la cuenta).
+export function tipoStripe(s) {
   const c = cfg().stripe;
-  const esProducto = c.paymentLink
-    ? s.payment_link === c.paymentLink
-    : s.amount_total === c.montoCentavos && s.currency === c.moneda;
-  if (!esProducto) return { estado: "otro_producto" };
+  if (s.payment_link && c.paymentLinksCombo.includes(s.payment_link)) return "combo";
+  if (s.payment_link && c.paymentLinks.includes(s.payment_link)) return "solo";
+  if (c.paymentLinks.length) return null; // con links configurados, el monto no alcanza
+  if (s.currency !== c.moneda) return null;
+  if (s.amount_total === c.montoComboCentavos) return "combo";
+  if (s.amount_total === c.montoCentavos) return "solo";
+  return null;
+}
+
+export function clasificarStripe(s) {
+  const tipo = tipoStripe(s);
+  if (!tipo) return { estado: "otro_producto" };
   if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
   return {
     estado: "pagado",
@@ -40,8 +38,8 @@ export function clasificarStripe(s) {
       referencia: s.client_reference_id || null,
       monto: s.amount_total / 100,
       moneda: "USD",
-      comprado_en: new Date(s.created * 1000).toISOString(), // inicio del checkout: dentro de la ventana del regalo
-      primera_visita: parseVisita(s.client_reference_id),
+      comprado_en: new Date(s.created * 1000).toISOString(),
+      sesion: tipo === "combo",
       email: s.customer_details?.email || null,
     },
   };
@@ -63,7 +61,7 @@ export function clasificarMp(p) {
       monto: Number(p.transaction_amount),
       moneda: "ARS",
       comprado_en: p.date_created || p.date_approved || new Date().toISOString(),
-      primera_visita: parseVisita(p.external_reference),
+      sesion: false, // en pesos solo se vende el framework
       email: p.payer?.email || null,
     },
   };
@@ -72,10 +70,9 @@ export function clasificarMp(p) {
 // ---------- registro + mails ----------
 export async function registrar(compra) {
   const ahora = new Date().toISOString();
-  const regalo = decidirRegalo(compra.primera_visita, Date.parse(compra.comprado_en));
   const { creado, rec } = await store().insertIfAbsent({
     ...compra,
-    regalo,
+    sesion: !!compra.sesion,
     github_usuario: null,
     copia_repo: null,
     invitacion_estado: "pendiente",
@@ -84,16 +81,19 @@ export async function registrar(compra) {
     creado_en: ahora,
     actualizado_en: ahora,
   });
-  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `regalo=${rec.regalo}`);
+  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `sesion=${!!rec.sesion}`);
   return asegurarMails(rec);
 }
 
 // Plan de mails desde el registro de la compra. Cada uno se manda una sola vez (registro + Idempotency-Key de Resend).
+// Con sesión: recordatorio de reservar (día 2) y, a los 14 días, la oferta de otra sesión.
+// Sin sesión: día 2 y día 7 ofrecen la sesión suelta (USD 150).
 const PLAN = [
   { tipo: "bienvenida", horas: 0 },
   { tipo: "recordatorio_github", horas: 24, siFaltaGithub: true },
   { tipo: "dia2", horas: 48 },
   { tipo: "dia7", horas: 168 },
+  { tipo: "otra_sesion", horas: 336, soloConSesion: true },
 ];
 
 export async function asegurarMails(rec) {
@@ -102,6 +102,7 @@ export async function asegurarMails(rec) {
   for (const m of PLAN) {
     if (rec.mails?.[m.tipo]) continue;
     if (m.siFaltaGithub && rec.github_usuario) continue;
+    if (m.soloConSesion && !rec.sesion) continue;
     const cuando = base + m.horas * H;
     const programado = cuando > Date.now() + 60e3 ? new Date(cuando).toISOString() : null;
     rec = await mandar(rec, m.tipo, programado);
@@ -202,13 +203,27 @@ export function vistaPublica(rec) {
   return {
     pagado: true,
     medio: rec.medio,
-    regalo: !!rec.regalo,
-    agenda: rec.regalo ? c.agendaUrl || null : null,
+    sesion: !!rec.sesion,
+    agenda: rec.sesion ? c.agendaUrl || null : null,
     email: rec.email,
     github_usuario: rec.github_usuario,
     invitacion_estado: rec.invitacion_estado,
     repo_url: rec.copia_repo ? `https://github.com/${rec.copia_repo}` : null,
     invitaciones_url: rec.copia_repo && rec.invitacion_estado === "enviada" ? `https://github.com/${rec.copia_repo}/invitations` : null,
-    pro_url: c.proUrl[rec.medio] || null,
+    sesion_url: rec.sesion ? null : c.sesionUrl || null,
   };
+}
+
+// Sesión suelta (USD 150): sesion.html confirma el pago contra Stripe y recién ahí muestra la agenda.
+export async function resolverSesionSuelta(session_id) {
+  if (!RE_SESION.test(String(session_id || ""))) return { estado: "no_encontrado" };
+  const s = await sesionStripe(session_id);
+  if (!s) return { estado: "no_encontrado" };
+  const c = cfg().stripe;
+  const esSesion = s.payment_link
+    ? c.paymentLinksSesion.includes(s.payment_link)
+    : s.amount_total === c.montoSesionCentavos && s.currency === c.moneda;
+  if (!esSesion) return { estado: "no_encontrado" };
+  if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
+  return { estado: "pagado", agenda: cfg().agendaUrl || null };
 }

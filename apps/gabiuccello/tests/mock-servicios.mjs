@@ -116,14 +116,13 @@ export async function iniciarMock() {
 export function envDePrueba(url, store = "memory") {
   Object.assign(process.env, {
     SITE_URL: "https://gabiuccello.com",
-    REGALO_HORAS: "48",
-    REGALO_SI_FALTA_VISITA: "1",
     AGENDA_URL: "https://agenda.test/sesion",
-    PRO_URL_STRIPE: "https://pro.test/usd",
-    PRO_URL_MP: "https://pro.test/ars",
+    SESION_URL: "https://sesion.test/usd150",
     STRIPE_SECRET_KEY: "sk_test_mock",
     STRIPE_WEBHOOK_SECRET: "whsec_test_mock",
     STRIPE_PAYMENT_LINK_ID: "plink_framework",
+    STRIPE_PAYMENT_LINK_COMBO: "plink_combo",
+    STRIPE_PAYMENT_LINK_SESION: "plink_sesion",
     STRIPE_API_BASE: `${url}/stripe`,
     MP_ACCESS_TOKEN: "TEST-mock",
     MP_WEBHOOK_SECRET: "",

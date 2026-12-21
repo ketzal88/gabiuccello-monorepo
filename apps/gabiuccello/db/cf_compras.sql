@@ -8,8 +8,7 @@ create table if not exists public.cf_compras (
   monto             numeric(12,2) not null,
   moneda            text not null,
   comprado_en       timestamptz not null,
-  primera_visita    bigint,                      -- ms, primera visita a la landing (cf_regalo_desde)
-  regalo            boolean not null,
+  sesion            boolean not null default false, -- compró el combo con la sesión 1:1 de 1 hora
   email             text,                        -- dato personal: solo en esta tabla, nunca en logs
   github_usuario    text,
   copia_repo        text,                        -- "<owner>/code-framework-<usuario>": copia privada del comprador
@@ -22,6 +21,7 @@ create table if not exists public.cf_compras (
 
 -- Sin políticas: con RLS activo, anon y authenticated no leen ni escriben. La service role lo saltea.
 alter table public.cf_compras add column if not exists copia_repo text; -- por si la tabla se creó con la versión anterior
+alter table public.cf_compras add column if not exists sesion boolean not null default false; -- oferta 2026-12-21
 alter table public.cf_compras enable row level security;
 
 create index if not exists cf_compras_creado_en on public.cf_compras (creado_en desc);

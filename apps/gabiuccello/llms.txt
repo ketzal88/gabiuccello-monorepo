@@ -6,7 +6,7 @@
 
 - [Inicio](https://www.gabiuccello.com/): quién es Gabi Uccello, Worker, productos y portfolio de software construido con IA.
 - [Consultoría 1:1](https://www.gabiuccello.com/consultoria.html): sesión estratégica de 60 minutos por USD 400, con diagnóstico, plan de acción priorizado, grabación y resumen escrito a las 48 horas.
-- [Code Framework](https://www.gabiuccello.com/framework/): framework para construir apps, webs y automatizaciones con Claude sin saber programar. USD 50, pago único, con una sesión 1:1 incluida. Requiere Claude Pro o superior.
+- [Code Framework](https://www.gabiuccello.com/framework/): framework para construir apps, webs y automatizaciones con Claude sin saber programar. USD 50, pago único, instalación autónoma con guía paso a paso. Opcional: sesión 1:1 de 1 hora por USD 50 más al comprarlo junto (USD 100 en total) o USD 150 suelta. Requiere Claude Pro o superior.
 - [7 Pasos para cambiar tu vida](https://libro.gabiuccello.com/venta): libro de Gabi Uccello con un sistema de 7 pasos para aplicar en 180 días. Libro (PDF + ePub + lectura en la webapp) USD 12,99; libro + app de tracking de hábitos USD 19,99. Pago único, acceso de por vida.
 
 ## Relacionado

@@ -27,12 +27,12 @@ beforeEach(() => {
 });
 
 // ---------- helpers ----------
-const nuevaSesion = ({ visitaHace = 1 * H, link = "plink_framework", pagado = true, email = "comprador@ejemplo.test" } = {}) => {
+const MONTOS = { plink_framework: 5000, plink_combo: 10000, plink_sesion: 15000 };
+const nuevaSesion = ({ link = "plink_framework", pagado = true, email = "comprador@ejemplo.test", monto } = {}) => {
   const id = `cs_test_${crypto.randomBytes(12).toString("hex")}`;
   const s = {
     id, object: "checkout.session", status: "complete", payment_status: pagado ? "paid" : "unpaid",
-    amount_total: link === "plink_framework" ? 5000 : 40000, currency: "usd", payment_link: link,
-    client_reference_id: visitaHace === null ? null : `v${Date.now() - visitaHace}`,
+    amount_total: monto ?? MONTOS[link] ?? 40000, currency: "usd", payment_link: link,
     created: Math.floor(Date.now() / 1000), customer_details: { email },
   };
   mock.st.sesiones.set(id, s);
@@ -49,11 +49,11 @@ const post = async (p, data, headers = {}) => {
   const r = await fetch(sitio.url + p, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(data) });
   return { status: r.status, body: await r.json() };
 };
-const pagoMp = (estado, { visitaHace = 1 * H, monto = 82500, ref } = {}) => {
+const pagoMp = (estado, { monto = 82500, ref } = {}) => {
   const id = String(1000000000 + Math.floor(Math.random() * 1e8));
   const p = {
     id: Number(id), status: estado, currency_id: "ARS", transaction_amount: monto,
-    external_reference: ref || `cf.${crypto.randomBytes(12).toString("hex")}${visitaHace === null ? "" : `.v${Date.now() - visitaHace}`}`,
+    external_reference: ref || `cf.${crypto.randomBytes(12).toString("hex")}`,
     date_created: new Date().toISOString(), date_approved: estado === "approved" ? new Date().toISOString() : null,
     payer: { email: "comprador@ejemplo.test" },
   };
@@ -62,22 +62,45 @@ const pagoMp = (estado, { visitaHace = 1 * H, monto = 82500, ref } = {}) => {
 };
 
 // ---------- Stripe ----------
-test("Stripe: pago ok registra la compra, regalo dentro de 48 h y programa los 4 mails", async () => {
-  const s = nuevaSesion({ visitaHace: 2 * H });
+test("Stripe: framework solo registra sin sesión, ofrece la sesión y programa los 4 mails", async () => {
+  const s = nuevaSesion();
   const r = await webhookStripe(s);
   assert.equal(r.status, 200);
   const rec = await store().get(`stripe:${s.id}`);
   assert.equal(rec.medio, "stripe");
   assert.equal(rec.monto, 50);
-  assert.equal(rec.regalo, true);
+  assert.equal(rec.sesion, false);
   assert.equal(rec.invitacion_estado, "pendiente");
   assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "dia7", "recordatorio_github"]);
   const [bienvenida, ...programados] = mock.st.mails;
   assert.equal(bienvenida.scheduled_at, null);
-  assert.match(bienvenida.text, /agenda\.test\/sesion/);
+  assert.doesNotMatch(bienvenida.text, /agenda\.test/);
   assert.match(bienvenida.text, new RegExp(`session_id=${s.id}`));
   assert.equal(programados.length, 3);
   for (const m of programados) assert.ok(Date.parse(m.scheduled_at) > Date.now() + 23 * H);
+  assert.ok(mock.st.mails.some(m => /sesion\.test\/usd150/.test(m.text)), "algún mail ofrece la sesión de USD 150");
+  const p = await get(`/api/pago?session_id=${s.id}`);
+  assert.equal(p.body.sesion, false);
+  assert.equal(p.body.agenda, null);
+  assert.equal(p.body.sesion_url, "https://sesion.test/usd150");
+});
+
+test("Stripe: combo USD 100 registra con sesión, agenda en página y mails, y programa otra_sesion", async () => {
+  const s = nuevaSesion({ link: "plink_combo" });
+  await webhookStripe(s);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.monto, 100);
+  assert.equal(rec.sesion, true);
+  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "dia7", "otra_sesion", "recordatorio_github"]);
+  assert.equal(mock.st.mails.length, 5);
+  assert.match(mock.st.mails[0].text, /agenda\.test\/sesion/);
+  for (const m of mock.st.mails) assert.doesNotMatch(m.text + m.subject, /—|undefined|null/);
+  const otra = mock.st.mails.find(m => /sesion\.test\/usd150/.test(m.text) && /Seguimos/.test(m.subject));
+  assert.ok(otra, "mail de otra sesión");
+  assert.ok(Date.parse(otra.scheduled_at) > Date.now() + 13 * 24 * H);
+  const p = await get(`/api/pago?session_id=${s.id}`);
+  assert.equal(p.body.sesion, true);
+  assert.equal(p.body.agenda, "https://agenda.test/sesion");
 });
 
 test("Stripe: firma inválida se rechaza y no registra nada", async () => {
@@ -101,8 +124,8 @@ test("Stripe: webhook repetido no duplica compra ni mails", async () => {
   assert.equal(mock.st.mails.length, 4);
 });
 
-test("Stripe: compra de otro link (Sesión Pro) no da acceso", async () => {
-  const s = nuevaSesion({ link: "plink_pro" });
+test("Stripe: compra de otro link no da acceso al framework", async () => {
+  const s = nuevaSesion({ link: "plink_otro" });
   const r = await webhookStripe(s);
   assert.equal(r.body.ignorado, "otro_producto");
   assert.equal((await get(`/api/pago?session_id=${s.id}`)).body.pagado, false);
@@ -113,7 +136,7 @@ test("Stripe: gracias.html confirma con Stripe aunque el webhook no haya llegado
   const s = nuevaSesion();
   const r = await get(`/api/pago?session_id=${s.id}`);
   assert.equal(r.body.pagado, true);
-  assert.equal(r.body.agenda, "https://agenda.test/sesion");
+  assert.equal(r.body.agenda, null);
   assert.equal(r.body.email, "comprador@ejemplo.test");
   await webhookStripe(s); // llega después: no duplica
   assert.equal(mock.st.mails.length, 4);
@@ -125,36 +148,30 @@ test("Stripe: sesión sin pagar no da acceso", async () => {
   assert.equal((await get(`/api/pago?session_id=${s.id}`)).body.pagado, false);
 });
 
-// ---------- regalo ----------
-test("Regalo: fuera de 48 h no hay agenda en la página ni en los mails", async () => {
-  const s = nuevaSesion({ visitaHace: 50 * H });
-  await webhookStripe(s);
-  const rec = await store().get(`stripe:${s.id}`);
-  assert.equal(rec.regalo, false);
-  const p = await get(`/api/pago?session_id=${s.id}`);
-  assert.equal(p.body.regalo, false);
-  assert.equal(p.body.agenda, null);
-  for (const m of mock.st.mails) assert.doesNotMatch(m.text, /agenda\.test/);
+// ---------- sesión suelta ----------
+test("Sesión suelta: pago del link de USD 150 devuelve la agenda y no da acceso al framework", async () => {
+  const s = nuevaSesion({ link: "plink_sesion" });
+  const r = await get(`/api/pago?tipo=sesion&session_id=${s.id}`);
+  assert.equal(r.body.pagado, true);
+  assert.equal(r.body.agenda, "https://agenda.test/sesion");
+  assert.equal((await webhookStripe(s)).body.ignorado, "otro_producto");
+  assert.equal((await get(`/api/pago?session_id=${s.id}`)).body.pagado, false);
+  assert.equal(mock.st.mails.length, 0);
 });
 
-test("Regalo: justo antes del límite sí, sin primera visita sigue la env var", async () => {
-  const dentro = nuevaSesion({ visitaHace: 47.9 * H });
-  await webhookStripe(dentro);
-  assert.equal((await store().get(`stripe:${dentro.id}`)).regalo, true);
-  const sinVisita = nuevaSesion({ visitaHace: null });
-  await webhookStripe(sinVisita);
-  assert.equal((await store().get(`stripe:${sinVisita.id}`)).regalo, true);
-  process.env.REGALO_SI_FALTA_VISITA = "0";
-  const sinVisita2 = nuevaSesion({ visitaHace: null });
-  await webhookStripe(sinVisita2);
-  assert.equal((await store().get(`stripe:${sinVisita2.id}`)).regalo, false);
-  process.env.REGALO_SI_FALTA_VISITA = "1";
+test("Sesión suelta: otro link, sin pagar o inventada no devuelven agenda", async () => {
+  const fw = nuevaSesion();
+  const r1 = await get(`/api/pago?tipo=sesion&session_id=${fw.id}`);
+  assert.equal(r1.body.pagado, false);
+  assert.equal(r1.body.agenda, undefined);
+  const imp = nuevaSesion({ link: "plink_sesion", pagado: false });
+  assert.equal((await get(`/api/pago?tipo=sesion&session_id=${imp.id}`)).body.pagado, false);
+  assert.equal((await get("/api/pago?tipo=sesion&session_id=cs_test_inventado1234567890")).body.pagado, false);
 });
 
 // ---------- Mercado Pago ----------
-test("MP: la preferencia sale del servidor con monto, back_urls, auto_return y la primera visita", async () => {
-  const visita = Date.now() - H;
-  const r = await post("/api/mp-preferencia", { visita, monto: 1 });
+test("MP: la preferencia sale del servidor con monto, back_urls y auto_return, sin aceptar datos del cliente", async () => {
+  const r = await post("/api/mp-preferencia", { visita: Date.now(), monto: 1 });
   assert.equal(r.status, 200);
   assert.match(r.body.url, /mercadopago\.com\.ar/);
   const pref = mock.st.preferencias[0];
@@ -163,7 +180,7 @@ test("MP: la preferencia sale del servidor con monto, back_urls, auto_return y l
   assert.equal(pref.auto_return, "approved");
   assert.equal(pref.back_urls.success, "https://gabiuccello.com/framework/gracias.html");
   assert.equal(pref.notification_url, "https://gabiuccello.com/api/mp-webhook");
-  assert.match(pref.external_reference, new RegExp(`^cf\\.[a-f0-9]{24}\\.v${visita}$`));
+  assert.match(pref.external_reference, /^cf\.[a-f0-9]{24}$/);
 });
 
 test("MP: pago aprobado registra, programa mails y el webhook repetido no duplica", async () => {
@@ -175,7 +192,7 @@ test("MP: pago aprobado registra, programa mails y el webhook repetido no duplic
   const rec = await store().get(`mp:${p.id}`);
   assert.equal(rec.medio, "mercadopago");
   assert.equal(rec.monto, 82500);
-  assert.equal(rec.regalo, true);
+  assert.equal(rec.sesion, false);
   assert.equal(mock.st.mails.length, 4);
   assert.match(mock.st.mails[0].text, /payment_id=\d+&external_reference=cf\./);
   const g = await get(`/api/pago?payment_id=${p.id}&external_reference=${p.external_reference}`);

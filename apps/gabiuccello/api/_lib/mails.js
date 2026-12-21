@@ -1,4 +1,5 @@
 // Textos de los mails al comprador. Voseo rioplatense, cortos, sin rayas largas.
+// La instalación es autónoma: ningún mail pide responder ni ofrece ayuda humana para instalar.
 import { cfg } from "./config.js";
 
 export function linkGracias(rec) {
@@ -9,34 +10,33 @@ export function linkGracias(rec) {
 }
 
 const firma = "Gabi\nCode Framework";
-
-function agendaLinea(rec) {
-  const { agendaUrl } = cfg();
-  return rec.regalo && agendaUrl ? agendaUrl : "";
-}
+const trabado = "¿Te trabaste? Copiale a Claude el error y el paso en el que estás: lo resuelve con vos. También tenés \"Cuando algo no sale\" al final de PEDIDOS.md.";
 
 export function plantillas(rec) {
   const c = cfg();
   const link = linkGracias(rec);
-  const agenda = agendaLinea(rec);
-  const pro = c.proUrl[rec.medio] || "";
+  const agenda = rec.sesion && c.agendaUrl ? c.agendaUrl : "";
+  const sesionUrl = c.sesionUrl || "";
   const repo = rec.copia_repo ? `https://github.com/${rec.copia_repo}` : "";
   const invitaciones = repo ? `${repo}/invitations` : "";
+  const ofertaSesion = sesionUrl
+    ? `Si querés armar el plan de tu proyecto conmigo, sumá una sesión 1:1 de 1 hora (USD 150). Vemos tu idea, la ordenamos y la dejamos arrancada: ${sesionUrl}`
+    : "";
   return {
     bienvenida: {
       subject: "Tu acceso a Code Framework",
       text: [
         "Hola,",
-        "Tu pago quedó confirmado. Para entrar a Code Framework seguí estos pasos:",
+        "Tu pago quedó confirmado. Code Framework se instala solo, con la guía, sin esperar a nadie:",
         repo
           ? `1. Ya cargaste tu usuario de GitHub (${rec.github_usuario}) y creamos tu copia privada: ${repo}`
-          : `1. Cargá tu usuario de GitHub acá: ${link}\nSi no tenés cuenta, creala gratis en https://github.com/signup y volvé a este link. Con tu usuario creamos tu copia privada de Code Framework.`,
+          : `1. Cargá tu usuario de GitHub acá: ${link}\nSi no tenés cuenta, creala gratis en https://github.com/signup y volvé a este link. Con tu usuario creamos tu copia privada de Code Framework al instante.`,
         repo
           ? `2. Aceptá la invitación a tu copia: ${invitaciones} (con tu sesión de GitHub iniciada).`
           : "2. GitHub te manda un mail con la invitación a tu copia. Aceptala desde ese mail.",
         "3. En tu copia abrí INSTALACION.md y seguí desde el paso 3 (el repositorio ya está creado). Cuando termines, probá el pedido 1 de PEDIDOS.md.",
-        agenda ? `Tu sesión 1:1 de 30 min está incluida. Reservala acá: ${agenda}\nTraé la idea que querés armar.` : "",
-        "Si algo no anda, respondé este mail.",
+        agenda ? `Sumaste la sesión 1:1 de 1 hora. Elegí tu horario acá: ${agenda}\nNo hace falta esperarla para instalar: traé tu idea y la convertimos en un plan.` : "",
+        trabado,
         firma,
       ],
     },
@@ -46,8 +46,7 @@ export function plantillas(rec) {
         "Hola,",
         "Todavía no cargaste tu usuario de GitHub, así que no pudimos crear tu copia de Code Framework.",
         `Cargalo acá, es un minuto: ${link}`,
-        "¿No tenés cuenta? Creala gratis en https://github.com/signup y volvé al link.",
-        "Si te trabaste, respondé este mail y lo resolvemos.",
+        "¿No tenés cuenta? Creala gratis en https://github.com/signup y volvé al link. La copia se crea sola apenas lo cargás.",
         firma,
       ],
     },
@@ -58,8 +57,8 @@ export function plantillas(rec) {
         "Si todavía no arrancaste, hoy hacé solo esto:",
         "1. Abrí la app de Claude, entrá a Code y elegí tu copia de Code Framework.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
         `Si todavía no tenés acceso, cargá tu usuario de GitHub acá: ${link}`,
-        agenda ? `¿Ya reservaste tu sesión de 30 min? ${agenda}` : "",
-        "Si te trabaste en la instalación, contestá este mail con el paso en el que quedaste.",
+        agenda ? `¿Ya elegiste el horario de tu sesión de 1 hora? Si no, reservalo acá: ${agenda}` : ofertaSesion,
+        trabado,
         firma,
       ],
     },
@@ -69,8 +68,17 @@ export function plantillas(rec) {
         "Hola,",
         "Pasó una semana. Tres cosas que ayudan en esta etapa:",
         "1. Pedí de a una cosa: primero que funcione lo básico, después los detalles.\n2. Pedí ver el resultado antes de seguir.\n3. Si algo no sale, leé \"Cuando algo no sale\" al final de PEDIDOS.md.",
-        pro ? `Si querés armar un plan completo para lo que querés lograr, lo hacemos juntos en la Sesión Pro (dos sesiones de 60 min): ${pro}` : "",
-        "¿Qué armaste hasta ahora? Respondé este mail y contame.",
+        agenda ? "" : ofertaSesion,
+        firma,
+      ],
+    },
+    otra_sesion: {
+      subject: "¿Seguimos con tu proyecto?",
+      text: [
+        "Hola,",
+        "Pasaron dos semanas desde tu compra. Si ya tuviste tu sesión, es buen momento para revisar lo que armaste y decidir lo que sigue.",
+        sesionUrl ? `Podés reservar otra sesión 1:1 de 1 hora (USD 150): ${sesionUrl}\nPagás y elegís el horario en la misma página.` : "",
+        agenda ? `Si todavía no usaste la sesión que sumaste, reservala acá: ${agenda}` : "",
         firma,
       ],
     },

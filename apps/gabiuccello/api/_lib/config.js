@@ -1,6 +1,7 @@
 // Configuración del post-compra de Code Framework. Todo sale de env vars (ver .env.example).
 // Se lee en cada llamada para que los tests puedan cambiar el entorno.
 const e = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
+const lista = v => String(v || "").split(",").map(x => x.trim()).filter(Boolean);
 
 export function cfg() {
   const sitio = e("SITE_URL", "https://gabiuccello.com").replace(/\/$/, "");
@@ -9,16 +10,22 @@ export function cfg() {
   return {
     sitio,
     gracias: `${sitio}/framework/gracias.html`,
-    regaloHoras: Number(e("REGALO_HORAS", "48")),
-    // Si el comprador llega sin primera visita registrada (otro navegador, link directo): ¿le toca el regalo?
-    regaloSiFaltaVisita: e("REGALO_SI_FALTA_VISITA", "1") === "1",
+    // Agenda de la sesión 1:1 de 1 hora: solo se muestra a quien la pagó (combo o sesión suelta).
     agendaUrl: e("AGENDA_URL", ""),
-    proUrl: { stripe: e("PRO_URL_STRIPE", ""), mercadopago: e("PRO_URL_MP", "") },
+    // Upsell: sesión 1:1 de 1 hora suelta, USD 150 (Stripe). No hay link en pesos.
+    sesionUrl: e("SESION_URL", "https://buy.stripe.com/28E6oG0IFfJad3M4fe7IY08"),
     stripe: {
       secret: e("STRIPE_SECRET_KEY", ""),
       webhookSecret: e("STRIPE_WEBHOOK_SECRET", ""),
-      paymentLink: e("STRIPE_PAYMENT_LINK_ID", ""), // plink_...: separa Code Framework de la Sesión Pro (misma cuenta)
+      // plink_... de Code Framework solo (lista separada por coma). Vacío = se reconoce por monto.
+      paymentLinks: lista(e("STRIPE_PAYMENT_LINK_ID", "")),
+      // plink_... del combo framework + sesión 1 h (USD 100). Default: link live creado el 2026-12-21.
+      paymentLinksCombo: lista(e("STRIPE_PAYMENT_LINK_COMBO", "plink_1UpBqjBpBHtGmaIkpOke17yi")),
+      // plink_... de la sesión suelta (USD 150): no entra al post-compra del framework, solo habilita la agenda.
+      paymentLinksSesion: lista(e("STRIPE_PAYMENT_LINK_SESION", "plink_1UpBqkBpBHtGmaIkcuZhuOvU")),
       montoCentavos: Number(e("STRIPE_MONTO_CENTAVOS", "5000")),
+      montoComboCentavos: Number(e("STRIPE_MONTO_COMBO_CENTAVOS", "10000")),
+      montoSesionCentavos: Number(e("STRIPE_MONTO_SESION_CENTAVOS", "15000")),
       moneda: "usd",
       api: e("STRIPE_API_BASE", "https://api.stripe.com"),
     },

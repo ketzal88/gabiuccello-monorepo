@@ -7,10 +7,9 @@ import { cfg, log } from "./_lib/config.js";
 export default async function handler(req, res) {
   if (!soloMetodo(req, res, "POST")) return;
   const c = cfg();
-  const body = (await jsonBody(req)) || {};
-  const visita = /^\d{13}$/.test(String(body.visita || "")) ? String(body.visita) : "";
+  await jsonBody(req); // el cliente no manda datos: monto y referencia salen del servidor
   const token = crypto.randomBytes(12).toString("hex");
-  const ref = `cf.${token}${visita ? `.v${visita}` : ""}`;
+  const ref = `cf.${token}`;
   try {
     const pref = await crearPreferenciaMp({
       items: [{ id: "code-framework", title: c.mp.titulo, quantity: 1, unit_price: c.mp.monto, currency_id: "ARS" }],

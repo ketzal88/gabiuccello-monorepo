@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu sesión 1:1 · Code Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--surface:#F4F6FB;--line:#E3E7EF;--ink:#0B0D12;--mute:#4A5263;--accent:#2546F5;--soft:#EAEEFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(40px,6.5vw,62px);font-weight:800}
+h2{font-size:clamp(30px,4.8vw,44px);font-weight:800}
+.lead{font-size:18px;color:var(--mute);max-width:560px;margin-top:16px}
+a{color:inherit}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--accent);color:#fff;font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.nav{padding:18px 0}
+.logo{font-family:"Inter Tight";font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:2px;margin-left:3px}
+.ok{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0F7A47;background:#E7F6EE;border-radius:999px;padding:6px 12px;margin:30px 0 18px}
+.estado{padding:60px 0 90px}
+.box{background:var(--soft);border-radius:20px;padding:24px;margin:32px 0 90px}
+.box ul{list-style:none;margin:6px 0 20px}
+.box li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.box li:last-child{border-bottom:0}
+.box li b{color:var(--ink);font-family:"JetBrains Mono";font-size:13px;flex:none;padding-top:2px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav"><a class="logo" href="https://gabiuccello.com">Gabi Uccello<i></i></a></nav>
+
+  <!-- No muestra la agenda hasta que el servidor confirma el pago de la sesión -->
+  <div class="estado" id="cargando">
+    <h2>Confirmando tu pago...</h2>
+    <p class="lead">Tarda unos segundos.</p>
+  </div>
+
+  <div class="estado" id="sinpago" hidden>
+    <h2 id="sinpago-t">No encontramos un pago confirmado.</h2>
+    <p class="lead" id="sinpago-p">Si acabás de pagar, esperá un minuto y recargá esta página. Si pagaste y sigue sin aparecer, escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.</p>
+  </div>
+
+  <div id="ok" hidden>
+    <span class="ok">✓ Pago confirmado</span>
+    <h1>Reservá tu sesión de 1 hora.</h1>
+    <p class="lead">Elegí el día y la hora en la agenda. Te llega la invitación con el link de la videollamada.</p>
+    <div class="box">
+      <ul>
+        <li><b>01</b>Traé el proyecto abierto en la computadora y, si podés, el repo en GitHub.</li>
+        <li><b>02</b>Anotá antes qué querés destrabar: un error, una función nueva, cómo publicar.</li>
+        <li><b>03</b>Salís de la sesión con los próximos pasos escritos en tu PEDIDOS.md.</li>
+      </ul>
+      <a class="btn" id="agenda" href="#" target="_blank" rel="noopener">Elegir día y hora</a>
+      <p class="lead" id="sin-agenda" hidden>La agenda no cargó. Escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a> con el mail de tu pago y te paso el horario.</p>
+    </div>
+  </div>
+</div>
+
+<footer>Code Framework · Gabi Uccello</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const sid = new URLSearchParams(location.search).get("session_id") || "";
+
+function sinPago(motivo) {
+  $("cargando").hidden = true; $("sinpago").hidden = false;
+  if (motivo === "pendiente") {
+    $("sinpago-t").textContent = "Tu pago está en proceso.";
+    $("sinpago-p").textContent = "Cuando se acredite, volvé a abrir este link desde el mail de Stripe. No hace falta que vuelvas a pagar.";
+  } else if (motivo === "error") {
+    $("sinpago-t").textContent = "No pudimos confirmar tu pago ahora.";
+    $("sinpago-p").textContent = "Recargá la página en un minuto.";
+  }
+}
+
+(async () => {
+  if (!sid) return sinPago();
+  try {
+    const r = await fetch("/api/pago?" + new URLSearchParams({ tipo: "sesion", session_id: sid }));
+    const d = await r.json();
+    if (!d.pagado) return sinPago(d.motivo);
+    $("cargando").hidden = true; $("ok").hidden = false;
+    if (d.agenda) $("agenda").href = d.agenda;
+    else { $("agenda").hidden = true; $("sin-agenda").hidden = false; }
+  } catch { sinPago("error"); }
+})();
+</script>
+</body>
+</html>

@@ -30,11 +30,10 @@ const visible = (dom, id) => new RegExp(`id="${id}"(?![^>]*hidden)`).test(dom);
 
 mock.st.usuarios.set("comprador-dev", { login: "comprador-dev", type: "User" });
 
-console.log("\n== 1. Stripe: compra dentro de las 48 h ==");
-const visita = Date.now() - 3 * H;
+console.log("\n== 1. Stripe: combo framework + sesión (USD 100) ==");
 const sid = `cs_test_${crypto.randomBytes(12).toString("hex")}`;
-const sesion = { id: sid, object: "checkout.session", status: "complete", payment_status: "paid", amount_total: 5000, currency: "usd",
-  payment_link: "plink_framework", client_reference_id: `v${visita}`, created: Math.floor(Date.now() / 1000), customer_details: { email: "comprador@ejemplo.test" } };
+const sesion = { id: sid, object: "checkout.session", status: "complete", payment_status: "paid", amount_total: 10000, currency: "usd",
+  payment_link: "plink_combo", created: Math.floor(Date.now() / 1000), customer_details: { email: "comprador@ejemplo.test" } };
 mock.st.sesiones.set(sid, sesion);
 const payload = JSON.stringify({ id: "evt_e2e_1", object: "event", type: "checkout.session.completed", data: { object: sesion } });
 const firma = stripe.webhooks.generateTestHeaderString({ payload, secret: process.env.STRIPE_WEBHOOK_SECRET });
@@ -43,10 +42,10 @@ ok(r.status === 200, `webhook firmado con stripe.webhooks.generateTestHeaderStri
 r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma.replace(/v1=./, "v1=0") }, body: payload });
 ok(r.status === 400, `misma carga con firma alterada -> ${r.status}`);
 r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma }, body: payload });
-ok(r.status === 200 && mock.st.mails.length === 4, `webhook repetido -> ${r.status}, mails siguen en ${mock.st.mails.length}`);
+ok(r.status === 200 && mock.st.mails.length === 5, `webhook repetido -> ${r.status}, mails siguen en ${mock.st.mails.length}`);
 console.log(" mails:\n" + resumenMails(0));
 let p = await get(`/api/pago?session_id=${sid}`);
-ok(p.body.pagado && p.body.regalo && p.body.agenda, `gracias -> pagado=${p.body.pagado} regalo=${p.body.regalo} agenda=${!!p.body.agenda}`);
+ok(p.body.pagado && p.body.sesion && p.body.agenda, `gracias -> pagado=${p.body.pagado} sesion=${p.body.sesion} agenda=${!!p.body.agenda}`);
 let g = await post("/api/github-usuario", { session_id: sid, github: "usuario-que-no-existe" });
 ok(g.status === 404, `usuario GitHub inexistente -> ${g.status} ${g.body.error}`);
 g = await post("/api/github-usuario", { session_id: sid, github: "comprador-dev" });
@@ -58,14 +57,14 @@ const fila = mock.st.filas.get(`stripe:${sid}`);
 const { email, ...sinPersonales } = fila;
 console.log(" fila en cf_compras (sin el mail):", JSON.stringify({ ...sinPersonales, github_usuario: fila.github_usuario ? "(cargado)" : null, mails: Object.keys(fila.mails) }));
 let dom = await render(`${sitio.url}/framework/gracias.html?session_id=${sid}`);
-if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-regalo") && !visible(dom, "sinpago") && /Tu copia está lista/.test(dom), "gracias.html en Chrome headless: pago confirmado, agenda visible, copia lista");
+if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-sesion") && !visible(dom, "pro") && !visible(dom, "sinpago") && /Tu copia está lista/.test(dom), "gracias.html en Chrome headless: pago confirmado, agenda visible, sin oferta de sesión, copia lista");
 else console.log("     (Chrome headless no disponible: render sin probar)");
 
-console.log("\n== 2. Mercado Pago: Checkout Pro, compra fuera de las 48 h ==");
+console.log("\n== 2. Mercado Pago: Checkout Pro, framework solo ==");
 const desde = mock.st.mails.length;
-const pref = await post("/api/mp-preferencia", { visita: Date.now() - 60 * H });
+const pref = await post("/api/mp-preferencia", {});
 const ref = mock.st.preferencias.at(-1).external_reference;
-ok(pref.status === 200 && /^cf\.[a-f0-9]{24}\.v\d{13}$/.test(ref), `preferencia creada -> ${pref.status}, monto ${mock.st.preferencias.at(-1).items[0].unit_price} ARS, auto_return ${mock.st.preferencias.at(-1).auto_return}`);
+ok(pref.status === 200 && /^cf\.[a-f0-9]{24}$/.test(ref), `preferencia creada -> ${pref.status}, monto ${mock.st.preferencias.at(-1).items[0].unit_price} ARS, auto_return ${mock.st.preferencias.at(-1).auto_return}`);
 const pid = "1330000001";
 mock.st.pagos.set(pid, { id: Number(pid), status: "pending", currency_id: "ARS", transaction_amount: 82500, external_reference: ref, date_created: new Date().toISOString(), payer: { email: "compradora@ejemplo.test" } });
 r = await post("/api/mp-webhook", { type: "payment", data: { id: pid } });
@@ -77,11 +76,24 @@ r = await post("/api/mp-webhook", { type: "payment", data: { id: pid } });
 r = await post("/api/mp-webhook", { type: "payment", data: { id: pid } });
 ok(r.status === 200 && mock.st.mails.length - desde === 4, `aviso aprobado (x2) -> ${r.status}, mails nuevos: ${mock.st.mails.length - desde}`);
 p = await get(`/api/pago?collection_id=${pid}&external_reference=${ref}&collection_status=approved`);
-ok(p.body.pagado && !p.body.regalo && p.body.agenda === null, `gracias -> pagado=${p.body.pagado} regalo=${p.body.regalo} agenda=${p.body.agenda}`);
+ok(p.body.pagado && !p.body.sesion && p.body.agenda === null && !!p.body.sesion_url, `gracias -> pagado=${p.body.pagado} sesion=${p.body.sesion} agenda=${p.body.agenda} sesion_url=${!!p.body.sesion_url}`);
 dom = await render(`${sitio.url}/framework/gracias.html?payment_id=${pid}&external_reference=${ref}`);
-if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-pedidos") && !visible(dom, "paso3-regalo"), "gracias.html en Chrome headless: sin agenda, muestra PEDIDOS.md");
+if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-pedidos") && !visible(dom, "paso3-sesion") && visible(dom, "pro") && /sesion\.test\/usd150/.test(dom), "gracias.html en Chrome headless: sin agenda, muestra PEDIDOS.md y ofrece la sesión de USD 150");
 
-console.log("\n== 3. gracias.html sin pago ==");
+console.log("\n== 3. Sesión suelta (USD 150): sesion.html ==");
+const sid2 = `cs_test_${crypto.randomBytes(12).toString("hex")}`;
+mock.st.sesiones.set(sid2, { id: sid2, object: "checkout.session", status: "complete", payment_status: "paid", amount_total: 15000, currency: "usd",
+  payment_link: "plink_sesion", created: Math.floor(Date.now() / 1000), customer_details: { email: "otra@ejemplo.test" } });
+p = await get(`/api/pago?tipo=sesion&session_id=${sid2}`);
+ok(p.body.pagado && p.body.agenda, `sesión suelta -> pagado=${p.body.pagado} agenda=${!!p.body.agenda}`);
+p = await get(`/api/pago?tipo=sesion&session_id=${sid}`);
+ok(!p.body.pagado, `pago del combo no sirve como sesión suelta -> ${JSON.stringify(p.body)}`);
+dom = await render(`${sitio.url}/framework/sesion.html?session_id=${sid2}`);
+if (dom) ok(visible(dom, "ok") && !visible(dom, "sinpago") && /agenda\.test\/sesion/.test(dom), "sesion.html en Chrome headless: pago confirmado y agenda");
+dom = await render(`${sitio.url}/framework/sesion.html?session_id=cs_test_inventado1234567890`);
+if (dom) ok(visible(dom, "sinpago") && !visible(dom, "ok") && !/agenda\.test/.test(dom), "sesion.html sin pago: sin agenda");
+
+console.log("\n== 4. gracias.html sin pago ==");
 p = await get("/api/pago");
 ok(!p.body.pagado, `sin parámetros -> ${JSON.stringify(p.body)}`);
 p = await get(`/api/pago?payment_id=${pid}&external_reference=cf.${"0".repeat(24)}`);

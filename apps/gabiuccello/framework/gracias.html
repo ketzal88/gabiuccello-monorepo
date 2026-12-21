@@ -85,13 +85,13 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 
   <div class="estado" id="sinpago" hidden>
     <h2 id="sinpago-t">No encontramos un pago confirmado.</h2>
-    <p class="lead" id="sinpago-p">Si acabás de pagar, esperá un minuto y recargá esta página. Si pagaste y sigue sin aparecer, escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a> o respondé el mail de confirmación del pago.</p>
+    <p class="lead" id="sinpago-p">Si acabás de pagar, esperá un minuto y recargá esta página. Si pagaste y sigue sin aparecer, escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.</p>
     <p class="lead"><a class="btn" href="/framework/">Ver Code Framework</a></p>
   </div>
 
   <div id="ok" hidden>
     <span class="ok">● Pago confirmado</span>
-    <h1>Gracias. Ahora arrancamos tu proyecto.</h1>
+    <h1>Gracias. Tu proyecto arranca hoy.</h1>
     <p class="lead" id="ok-lead">Hoy solo tenés que hacer el primer paso.</p>
 
     <div class="steps">
@@ -113,10 +113,10 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
         <h3>Aceptá la invitación</h3>
         <p>GitHub te manda un mail con la invitación a tu copia. Aceptala desde ahí<span id="inv-link"></span>. Después abrí <b>INSTALACION.md</b> y seguí desde el paso 3.</p>
       </div>
-      <div class="s s3" id="paso3-regalo" hidden>
+      <div class="s s3" id="paso3-sesion" hidden>
         <span class="n">03</span>
-        <h3>Reservá tu sesión de 30 min</h3>
-        <p>Está incluida en tu compra. Traé la idea que querés armar.</p>
+        <h3>Reservá tu sesión de 1 hora</h3>
+        <p>La sumaste a tu compra. Elegí el horario y traé la idea que querés armar. La instalación no la necesita: la podés hacer antes.</p>
         <a class="btn" href="#" id="agenda" target="_blank" rel="noopener">Reservar mi sesión</a>
       </div>
       <div class="s s3" id="paso3-pedidos" hidden>
@@ -125,33 +125,29 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
         <p>En <b>PEDIDOS.md</b> hay 10 pedidos listos para copiar. Empezá por el 1.</p>
       </div>
     </div>
-    <p class="alt">¿Algo no anda? Respondé el mail de bienvenida o escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.</p>
+    <p class="alt">¿Algo no sale en la instalación? Copiale a Claude el error y el paso en el que estás: lo resuelve con vos. También tenés "Cuando algo no sale" al final de PEDIDOS.md.</p>
   </div>
 </div>
 
 <section class="pro" id="pro" hidden>
   <div class="wrap grid">
     <div>
-      <span class="kicker">Para más adelante</span>
-      <h2>Si querés llegar más lejos, lo hacemos juntos.</h2>
-      <p class="lead">Sesión Pro: un acompañamiento, no una clase.</p>
+      <span class="kicker">Opcional, cuando quieras</span>
+      <h2>¿Querés armar el plan de tu proyecto conmigo?</h2>
+      <p class="lead">El framework lo instalás solo. La sesión es para ir más rápido con lo que querés lograr.</p>
       <div class="ses">
-        <div><b>Sesión de plan · 60 min</b><span>Todo lo que querés lograr, en un plan.</span></div>
-        <div><b>Seguimiento y cierre · 60 min</b><span>Al mes o mes y medio, cuando quieras.</span></div>
+        <div><b>Sesión 1:1 · 60 min</b><span>Vemos tu idea, la ordenamos en un plan y la dejamos arrancada.</span></div>
       </div>
     </div>
     <div class="card">
       <ul>
-        <li>Las dos sesiones 1:1</li>
-        <li>Mi vault de Obsidian armado</li>
-        <li>1 pack de skills a elección</li>
-        <li>Actualizaciones por 12 meses</li>
-        <li>7 pasos para cambiar tu vida</li>
+        <li>Videollamada 1:1 de 1 hora</li>
+        <li>Plan de tu proyecto, paso a paso</li>
+        <li>Los pedidos para arrancar, escritos con vos</li>
       </ul>
-      <div class="big">USD 400</div>
-      <a class="btn" href="#" data-pro>Quiero la Sesión Pro</a>
-      <a class="btn line" href="#" data-pro-ars>Pagar en pesos · $660.000</a>
-      <p class="fine" id="pro-fine">No hace falta decidir hoy.</p>
+      <div class="big">USD 150</div>
+      <a class="btn" href="#" data-sesion>Quiero la sesión</a>
+      <p class="fine">Pagás y elegís el horario en la misma página.</p>
     </div>
   </div>
 </section>
@@ -161,11 +157,9 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 <script>
 // La agenda y el acceso salen solo del servidor (/api/pago), nunca de esta página.
 const CONFIG = {
-  pro: "https://buy.stripe.com/fZueVc3URfJaaVEh207IY05",   // Stripe Beast Machine, Sesión Pro USD 400
-  proArs: "https://mpago.la/2oNBn3f"                       // Mercado Pago, Sesión Pro $660.000
+  sesion: "https://buy.stripe.com/28E6oG0IFfJad3M4fe7IY08"   // Stripe Beast Machine, sesión 1:1 de 1 hora suelta, USD 150 (2026-12-21)
 };
-document.querySelectorAll("[data-pro]").forEach(a => a.href = CONFIG.pro);
-document.querySelectorAll("[data-pro-ars]").forEach(a => a.href = CONFIG.proArs);
+document.querySelectorAll("[data-sesion]").forEach(a => a.href = CONFIG.sesion);
 
 const $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
@@ -188,10 +182,11 @@ function sinPago(motivo) {
 }
 
 function pintar(d) {
-  $("cargando").hidden = true; $("ok").hidden = false; $("pro").hidden = false;
-  $(d.regalo && d.agenda ? "paso3-regalo" : "paso3-pedidos").hidden = false;
-  if (d.regalo && d.agenda) { $("agenda").href = d.agenda; $("pro-fine").textContent = "No hace falta decidir hoy: lo hablamos en tu sesión."; }
-  if (d.pro_url) document.querySelectorAll(d.medio === "mercadopago" ? "[data-pro-ars]" : "[data-pro]").forEach(a => a.href = d.pro_url);
+  const conSesion = !!(d.sesion && d.agenda);
+  $("cargando").hidden = true; $("ok").hidden = false; $("pro").hidden = conSesion;
+  $(conSesion ? "paso3-sesion" : "paso3-pedidos").hidden = false;
+  if (conSesion) $("agenda").href = d.agenda;
+  if (d.sesion_url) document.querySelectorAll("[data-sesion]").forEach(a => a.href = d.sesion_url);
   $("em").hidden = !!d.email;
   if (d.email) { $("mail-dest").hidden = false; $("mail-dest").textContent = "Los pasos también te llegan a " + d.email + "."; }
   if (d.invitacion_estado && d.invitacion_estado !== "pendiente") {
@@ -216,9 +211,9 @@ function pintar(d) {
 const ERRORES = {
   usuario_invalido: "Ese usuario no es válido. Es el nombre que aparece en tu perfil de GitHub, sin espacios.",
   usuario_no_existe: "No encontramos ese usuario en GitHub. Revisalo o crealo en github.com/signup.",
-  ya_cargado: "Ya cargaste otro usuario para esta compra. Si te equivocaste, respondé el mail de bienvenida.",
-  copia_fallo: "No pudimos crear tu copia ahora. Probá de nuevo en un minuto; si sigue, respondé el mail de bienvenida.",
-  copia_conflicto: "Hay un problema con el nombre de tu copia. Respondé el mail de bienvenida y lo resolvemos.",
+  ya_cargado: "Ya cargaste otro usuario para esta compra. Si te equivocaste, escribime por DM a @gabiuccello.",
+  copia_fallo: "No pudimos crear tu copia ahora. Probá de nuevo en un minuto: se reintenta sola.",
+  copia_conflicto: "Hay un problema con el nombre de tu copia. Escribime por DM a @gabiuccello y lo resuelvo.",
   sin_pago: "No encontramos un pago confirmado para esta página."
 };
 
