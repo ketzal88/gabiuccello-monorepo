@@ -703,8 +703,10 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 
             <div class="scene" data-k="pedidos"><picture><source media="(max-width:560px)" srcset="shots/pedidos-m.jpg"><img class="shot" src="shots/pedidos.jpg" alt="Captura de hace-tu-pedido.site" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="lati"><picture><source media="(max-width:560px)" srcset="shots/lati-m.jpg"><img class="shot" src="shots/lati.jpg" alt="Captura de latitravel.com" loading="lazy" width="1280" height="800"></picture></div>
+            <div class="scene" data-k="vuki"><picture><source media="(max-width:560px)" srcset="shots/vuki-m.jpg"><img class="shot" src="shots/vuki.jpg" alt="Captura del panel Vuki de Lati Travel, con los números ocultos" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="aires"><picture><source media="(max-width:560px)" srcset="shots/aires-m.jpg"><img class="shot" src="shots/aires.jpg" alt="Captura de airespublicidad.com.ar" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="jarvis"><picture><source media="(max-width:560px)" srcset="shots/jarvis-m.jpg"><img class="shot" src="shots/jarvis.jpg" alt="Escenas del video donde Gabi muestra JARVIS" loading="lazy" width="1280" height="800"></picture></div>
+            <div class="scene" data-k="brain"><picture><source media="(max-width:560px)" srcset="shots/brain-m.jpg"><img class="shot" src="shots/brain.jpg" alt="Captura del Worker Brain, con los números ocultos" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="canales"><picture><source media="(max-width:560px)" srcset="shots/canales-m.jpg"><img class="shot" src="shots/canales.jpg" alt="Captura del canal de YouTube SIN SEÑAL" loading="lazy" width="1280" height="800"></picture></div>
             <div class="scene" data-k="edicion"><picture><source media="(max-width:560px)" srcset="shots/edicion-m.jpg"><img class="shot" src="shots/edicion.jpg" alt="Escenas de reels editados por Claude" loading="lazy" width="1280" height="800"></picture></div>
 
@@ -1011,12 +1013,18 @@ const WORKS = [
   { k: "lati", tab: "Lati Travel", url: "latitravel.com", tipo: "Web de turismo",
     ask: "Rediseñá la web para que Google y las IA la encuentren, y que cada página termine en una reserva.",
     res: "Web de experiencias en cuatro países, con el precio y la reserva en cada ficha.", stack: ["claude","vercel","googleads","github"] },
+  { k: "vuki", tab: "Vuki", url: "Panel de Lati Travel", tipo: "Panel de operación de una agencia de viajes",
+    ask: "Un panel para manejar reservas, pagos y los chats de WhatsApp, que me diga qué anuncio trae cada conversación.",
+    res: "Reservas, cobros y WhatsApp en un solo lugar, con el embudo de cada anuncio.", stack: ["supabase","whatsapp","meta","vercel"] },
   { k: "aires", tab: "Aires", url: "airespublicidad.com.ar", tipo: "Web y presupuestos",
     ask: "Una web de carteles con formulario, y un generador de presupuestos en PDF que salga por mail.",
     res: "Web de cartelería en CABA y GBA, con presupuestos en PDF.", stack: ["cloudflare","meta","googleads","github"] },
   { k: "jarvis", tab: "JARVIS", url: "WhatsApp · JARVIS", tipo: "Asistente de la agencia",
     ask: "Un asistente que sepa de todos mis clientes, al que le hable por audio, y que antes de tocar algo me cuente qué va a hacer y espere mi sí.",
     res: "Le hablo por WhatsApp y cada mañana me manda lo que pasó ayer y lo que viene.", stack: ["claude","whatsapp","obsidian","github"] },
+  { k: "brain", tab: "Worker Brain", url: "brain.worker.ar", tipo: "Panel de la agencia",
+    ask: "Un panel que junte Meta, Google, la tienda y el mail de cada cliente, y que me avise cuando algo se sale de lo normal.",
+    res: "Todos los clientes en un panel, con alertas y análisis con IA.", stack: ["claude","meta","googleads","shopify"] },
   { k: "canales", tab: "Canales de YouTube", url: "youtube.com/@sinsenaloffline", tipo: "Canales que se publican solos",
     ask: "Armá canales de Shorts que se hagan solos: guion, edición, revisión y subida, todos los días.",
     res: "Shorts nuevos cada día en varios canales, sin que yo toque nada.", stack: ["claude","youtube","github"] },
