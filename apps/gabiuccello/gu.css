@@ -363,3 +363,23 @@ footer{padding:44px 0 40px;border-top:1px solid var(--line);margin-top:110px}
 .faq summary:after{content:"+";font:400 24px/1 "JetBrains Mono",monospace;color:var(--accent);transition:transform .3s var(--ease);flex:none}
 .faq details[open] summary:after{transform:rotate(45deg)}
 .faq details p{margin:0 0 20px;color:var(--mute);max-width:68ch;line-height:1.6}
+
+/* redes (home, debajo del carrusel) */
+.redes{padding:70px 0 20px}
+.logos+.redes{padding-top:60px}
+.redes h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin-bottom:28px}
+.grid-redes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.red{text-decoration:none;color:var(--ink)}
+.rtop{display:flex;align-items:center;gap:12px}
+.rtop b{display:block;font:700 18px/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em}
+.rtop small{font-size:14px;color:var(--mute)}
+.red .ic{margin:0;box-shadow:none}
+.ic.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)}
+.ic.yt{background:#E60000}
+.ic.li{background:#0A66C2}
+.red p{margin:14px 0 18px}
+.red .tlink{margin-top:auto}
+.red .arr{display:inline-block;transition:transform .2s}
+.red:hover .arr{transform:translateX(3px)}
+@media (max-width:820px){.grid-redes{grid-template-columns:1fr}}
+@media (max-width:640px){.logos+.redes{padding-top:40px}.redes{padding-bottom:0}.red{padding:18px 20px}.red p{display:none}.red .tlink{margin-top:14px}}
