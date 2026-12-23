@@ -8,7 +8,9 @@ Uso: python scripts/blog-gabiuccello/build.py   (desde la raíz de 7-pasos)
 Falla si un artículo rompe las reglas: title 50-60, description 140-160, em dashes,
 falta FAQ o "En corto".
 """
+import datetime
 import html
+import os
 import json
 import pathlib
 import re
@@ -369,6 +371,12 @@ def main():
     if errores:
         print("\n".join(errores))
         sys.exit(1)
+    # Programados: se validan todos, pero solo se publica lo que tiene fecha <= hoy (Buenos Aires).
+    hoy = os.environ.get("BLOG_HOY") or (datetime.datetime.utcnow() - datetime.timedelta(hours=3)).date().isoformat()
+    futuros = [f"{L}/{a['slug']} ({a['fecha']})" for L in IDIOMAS for a in por_idioma[L] if a["fecha"] > hoy]
+    por_idioma = {L: [a for a in arts if a["fecha"] <= hoy] for L, arts in por_idioma.items()}
+    por_slug = {k: a for k, a in por_slug.items() if a["fecha"] <= hoy}
+    indices = {L: pagina_indice(L, por_idioma[L])[0] for L in IDIOMAS}
     entradas = [(f"{BASE}{u}", m, {}) for u, m in PAGINAS_FIJAS]
     for L, T in IDIOMAS.items():
         raiz = SITIO / T["prefijo"].strip("/")
@@ -393,6 +401,7 @@ def main():
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(fila(*e) for e in entradas) + "</urlset>\n")
     (SITIO / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    print(f"programados (no se publican hasta su fecha): {len(futuros)}")
     for L in IDIOMAS:
         for a in por_idioma[L]:
             print(f"ok  {L}  {a['slug']}  title {len(a['title'])}  desc {len(a['description'])}  palabras {len(a['cuerpo'].split()) + len(a['intro'].split())}")
