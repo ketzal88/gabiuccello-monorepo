@@ -2,7 +2,7 @@
 {
   "slug": "como-conseguir-clientes",
   "par": "how-to-get-customers",
-  "fecha": "2027-02-25",
+  "fecha": "2027-02-10",
   "orden": 1,
   "minutos": 8,
   "tema": "Negocio",

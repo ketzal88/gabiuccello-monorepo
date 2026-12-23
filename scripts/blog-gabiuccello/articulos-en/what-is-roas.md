@@ -2,7 +2,7 @@
 {
   "slug": "what-is-roas",
   "par": "que-es-el-roas",
-  "fecha": "2027-01-07",
+  "fecha": "2026-12-23",
   "orden": 1,
   "minutos": 7,
   "tema": "Marketing",

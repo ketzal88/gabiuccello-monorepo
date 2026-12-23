@@ -2,7 +2,7 @@
 {
   "slug": "google-business-profile",
   "par": "google-mi-negocio",
-  "fecha": "2027-01-28",
+  "fecha": "2027-01-13",
   "orden": 1,
   "minutos": 7,
   "tema": "Marketing",

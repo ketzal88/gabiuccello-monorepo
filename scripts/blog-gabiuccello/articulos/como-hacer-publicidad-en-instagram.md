@@ -2,7 +2,7 @@
 {
   "slug": "como-hacer-publicidad-en-instagram",
   "par": "instagram-ads-cost",
-  "fecha": "2027-02-04",
+  "fecha": "2027-01-20",
   "orden": 1,
   "minutos": 7,
   "tema": "Marketing",

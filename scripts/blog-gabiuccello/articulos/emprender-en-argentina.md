@@ -2,7 +2,7 @@
 {
   "slug": "emprender-en-argentina",
   "par": "starting-a-business-in-argentina",
-  "fecha": "2027-03-09",
+  "fecha": "2027-02-22",
   "orden": 1,
   "minutos": 7,
   "tema": "Emprender",

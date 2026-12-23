@@ -2,7 +2,7 @@
 {
   "slug": "como-vender-por-instagram",
   "par": "how-to-sell-on-instagram",
-  "fecha": "2027-02-23",
+  "fecha": "2027-02-08",
   "orden": 1,
   "minutos": 7,
   "tema": "Ecommerce",

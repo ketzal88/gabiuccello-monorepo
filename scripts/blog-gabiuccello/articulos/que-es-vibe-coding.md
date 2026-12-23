@@ -2,7 +2,7 @@
 {
   "slug": "que-es-vibe-coding",
   "par": "what-is-vibe-coding",
-  "fecha": "2027-01-05",
+  "fecha": "2026-12-21",
   "orden": 1,
   "minutos": 6,
   "tema": "Construir con IA",

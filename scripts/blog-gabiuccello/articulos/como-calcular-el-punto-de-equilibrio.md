@@ -2,7 +2,7 @@
 {
   "slug": "como-calcular-el-punto-de-equilibrio",
   "par": "how-to-calculate-break-even-point",
-  "fecha": "2027-02-11",
+  "fecha": "2027-01-27",
   "orden": 1,
   "minutos": 7,
   "tema": "Emprender",

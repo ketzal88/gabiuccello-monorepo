@@ -1,7 +1,7 @@
 ---
 {
   "slug": "how-to-sell-on-amazon",
-  "fecha": "2027-01-21",
+  "fecha": "2027-01-06",
   "orden": 1,
   "minutos": 8,
   "tema": "Ecommerce",

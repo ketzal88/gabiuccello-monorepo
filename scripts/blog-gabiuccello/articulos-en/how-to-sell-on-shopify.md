@@ -1,7 +1,7 @@
 ---
 {
   "slug": "how-to-sell-on-shopify",
-  "fecha": "2027-02-04",
+  "fecha": "2027-01-20",
   "orden": 2,
   "minutos": 7,
   "tema": "Ecommerce",

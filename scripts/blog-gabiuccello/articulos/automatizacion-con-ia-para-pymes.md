@@ -2,7 +2,7 @@
 {
   "slug": "automatizacion-con-ia-para-pymes",
   "par": "ai-automation-for-small-business",
-  "fecha": "2027-02-02",
+  "fecha": "2027-01-18",
   "orden": 1,
   "minutos": 7,
   "tema": "IA en empresas",

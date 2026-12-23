@@ -2,7 +2,7 @@
 {
   "slug": "whatsapp-business",
   "par": "como-vender-por-whatsapp",
-  "fecha": "2027-03-04",
+  "fecha": "2027-02-17",
   "orden": 1,
   "minutos": 8,
   "tema": "Ecommerce",

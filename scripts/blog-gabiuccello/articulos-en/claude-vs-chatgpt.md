@@ -2,7 +2,7 @@
 {
   "slug": "claude-vs-chatgpt",
   "par": "claude-vs-chatgpt",
-  "fecha": "2027-02-09",
+  "fecha": "2027-01-25",
   "orden": 1,
   "minutos": 7,
   "tema": "AI",

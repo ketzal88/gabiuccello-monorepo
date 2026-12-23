@@ -2,7 +2,7 @@
 {
   "slug": "what-is-claude-code",
   "par": "que-es-claude-code",
-  "fecha": "2027-01-12",
+  "fecha": "2026-12-28",
   "orden": 1,
   "minutos": 6,
   "tema": "Building with AI",

@@ -2,7 +2,7 @@
 {
   "slug": "ai-agents-for-business",
   "par": "agentes-de-ia-para-empresas",
-  "fecha": "2027-01-19",
+  "fecha": "2027-01-04",
   "orden": 1,
   "minutos": 7,
   "tema": "AI in business",

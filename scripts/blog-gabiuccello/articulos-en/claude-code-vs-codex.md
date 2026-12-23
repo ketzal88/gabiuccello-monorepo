@@ -2,7 +2,7 @@
 {
   "slug": "claude-code-vs-codex",
   "par": "claude-code-vs-codex",
-  "fecha": "2027-01-26",
+  "fecha": "2027-01-11",
   "orden": 1,
   "minutos": 7,
   "tema": "Building with AI",

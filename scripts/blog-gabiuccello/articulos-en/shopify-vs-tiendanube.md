@@ -2,7 +2,7 @@
 {
   "slug": "shopify-vs-tiendanube",
   "par": "tiendanube-vs-shopify",
-  "fecha": "2027-02-16",
+  "fecha": "2027-02-01",
   "orden": 1,
   "minutos": 7,
   "tema": "Ecommerce",

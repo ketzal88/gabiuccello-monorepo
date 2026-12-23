@@ -2,7 +2,7 @@
 {
   "slug": "como-elegir-agencia-de-marketing-digital",
   "par": "how-to-choose-a-digital-marketing-agency",
-  "fecha": "2027-03-02",
+  "fecha": "2027-02-15",
   "orden": 1,
   "minutos": 7,
   "tema": "Marketing",

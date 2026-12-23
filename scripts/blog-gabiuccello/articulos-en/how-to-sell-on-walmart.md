@@ -1,7 +1,7 @@
 ---
 {
   "slug": "how-to-sell-on-walmart",
-  "fecha": "2027-01-28",
+  "fecha": "2027-01-13",
   "orden": 2,
   "minutos": 7,
   "tema": "Ecommerce",

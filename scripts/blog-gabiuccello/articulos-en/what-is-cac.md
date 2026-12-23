@@ -2,7 +2,7 @@
 {
   "slug": "what-is-cac",
   "par": "que-es-el-cac",
-  "fecha": "2027-01-14",
+  "fecha": "2026-12-30",
   "orden": 1,
   "minutos": 7,
   "tema": "Marketing",

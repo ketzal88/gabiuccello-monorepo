@@ -2,7 +2,7 @@
 {
   "slug": "how-much-does-a-social-media-manager-cost",
   "par": "cuanto-cobra-un-community-manager",
-  "fecha": "2027-02-18",
+  "fecha": "2027-02-03",
   "orden": 1,
   "minutos": 7,
   "tema": "Marketing",
