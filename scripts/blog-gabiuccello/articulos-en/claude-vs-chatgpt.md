@@ -10,25 +10,25 @@
   "title": "Claude vs ChatGPT: Which One I Use to Build and Operate",
   "h1": "Claude vs ChatGPT: which one I use to build software and run an agency",
   "description": "Claude vs ChatGPT from the side of someone who builds and operates: official plans and prices, verifiable differences, what I use each for and which to pick.",
-  "intro": "In the Claude vs ChatGPT question, I use Claude to build software and run my business, and ChatGPT to generate images. Both have a free plan and a USD 20 a month plan, so the difference isn't the entry price but what you need the tool to do. Here are the plans from each official pricing page, the differences you can check yourself and how I split the work between the two.",
+  "intro": "On Claude vs ChatGPT, I didn't end up choosing one. I use Claude to build software and run my business, and ChatGPT to make images. Each of them has a free plan and one that costs USD 20 a month, so the entry price won't decide it for you. What you need the tool to do will. I'll show you the plans from the official pricing pages, the differences you can check yourself and how I split the work between the two.",
   "corto": [
-    "Both have a free plan and a USD 20 a month plan (Claude Pro and ChatGPT Plus), as of December 2026.",
-    "ChatGPT generates images; Claude doesn't, though it builds charts and diagrams with code.",
-    "I build and operate with Claude and Claude Code; I make images with ChatGPT.",
-    "Pick based on the task you repeat most, not on a ranking."
+    "As of December 2026 both have a free plan and a USD 20 a month plan (Claude Pro and ChatGPT Plus).",
+    "ChatGPT generates images and Claude doesn't, although Claude can build charts and diagrams with code.",
+    "I build software and run the agency with Claude and Claude Code, and I make images with ChatGPT.",
+    "Choose by the task you repeat most and forget about the rankings."
   ],
   "faq": [
-    ["Which is better, Claude or ChatGPT?", "It depends on the task. To build software, connect to a business's platforms and run my agency, I use Claude. To generate images I use ChatGPT, because Claude doesn't generate them. For writing, the best test is trying both on your real work."],
-    ["Can Claude generate images?", "No. Its help center says Claude doesn't generate photos or illustrations the way image-generation tools do. It can analyze images you upload and build charts and diagrams with code."],
-    ["How much do they cost?", "As of December 2026, both have a free plan. Claude Pro and ChatGPT Plus cost USD 20 a month. ChatGPT also has Go at USD 6. The higher plans start at USD 100 on both. Prices change, so check the official pages before paying."],
-    ["Should I pay for both?", "If your work mixes building things and producing visuals, it can make sense. I use both, each for its own job. If you have to pick one, pick the one that handles the task you repeat most."]
+    ["Which is better, Claude or ChatGPT?", "It depends on what you're going to do with it. I use Claude to build software, connect to a business's platforms and run my agency, and ChatGPT to generate images, because Claude doesn't make them. If you mostly write, try both on your real work and see which one you prefer."],
+    ["Can Claude generate images?", "No. Its help center says Claude doesn't generate photos or illustrations the way image-generation tools do. What it can do is analyze images you upload and build charts and diagrams with code."],
+    ["How much do they cost?", "As of December 2026, both have a free plan, and Claude Pro and ChatGPT Plus cost USD 20 a month. ChatGPT also has Go at USD 6. The higher plans start at USD 100 on both. Prices change, so check the official pages before paying."],
+    ["Should I pay for both?", "It can make sense if you build things and also need visuals. I use both, each for its own job. If you're only going to pay for one, choose the one that handles the task you repeat most."]
   ],
-  "cta": {"titulo": "Building something with Claude?", "texto": "In a 60-minute 1:1 session we go over what you want to build and you leave with how I would set it up with Claude.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-vs-chatgpt"}
+  "cta": {"titulo": "Building something with Claude?", "texto": "Tell me what you want to build. We go over it in a 60-minute 1:1 session and you leave with how I would set it up with Claude.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-vs-chatgpt"}
 }
 ---
 ## Claude vs ChatGPT: plans and prices as of December 2026
 
-These are the individual plans listed on the official pricing pages for [Claude](https://claude.com/pricing) and [ChatGPT](https://chatgpt.com/pricing), checked in December 2026. Prices in US dollars, before tax.
+I took these from the official pricing pages for [Claude](https://claude.com/pricing) and [ChatGPT](https://chatgpt.com/pricing) in December 2026. They're the individual plans, in US dollars and before tax.
 
 | Tier | Claude | ChatGPT |
 |---|---|---|
@@ -38,13 +38,11 @@ These are the individual plans listed on the official pricing pages for [Claude]
 | Heavy use | Max, USD 100 a month (5 times Pro usage) | Pro, from USD 100 a month |
 | Top tier | Ultra, USD 200 a month | Pro has three usage tiers |
 
-For teams, Claude Team starts at USD 25 per seat a month (USD 20 billed annually). ChatGPT's page doesn't list a price for Business.
-
-Both pages say plans can change. Check the current page before you pay.
+If it's for a team, Claude Team starts at USD 25 per seat a month (USD 20 billed annually). ChatGPT's page doesn't list a price for Business. Both companies say their plans can change, so look at the current page before you pay.
 
 ## The differences you can verify
 
-I don't choose based on rankings or benchmarks. They change with every new model and measure tasks that aren't mine. This is what you can check on each company's own pages:
+I don't look at rankings or benchmarks to choose, because they change with every new model and they measure tasks that aren't mine. These are things you can check yourself on each company's pages:
 
 | What | Claude | ChatGPT |
 |---|---|---|
@@ -52,29 +50,28 @@ I don't choose based on rankings or benchmarks. They change with every new model
 | Coding agent | Claude Code, included from Pro | Codex, included on every plan, Free and Go too, per [OpenAI's help center](https://help.openai.com/en/articles/11369540-codex-in-chatgpt) |
 | Cheapest paid plan | Pro, USD 20 | Go, USD 6 |
 
-For me, what decides it isn't on the pricing table: it's where the tool works. In a chat, the AI knows what you paste into it. With an agent like Claude Code or Codex, it works on folders and files, runs commands and tests what it did before showing you. For building and operating, that difference matters more than any other.
+What decided it for me was where each tool works. In a chat, the AI only knows what you paste into it. An agent like Claude Code or Codex works on your folders and files, runs commands and tests what it did before showing you. If you want to build something or run a business with it, that matters more than any other difference in the table.
 
 ## What I use each one for
 
 ### Claude: building and operating
 
-Almost all my work runs through Claude Code. With Claude I built Worker Brain, the system at Worker (the Argentine marketing agency I founded) that brings 45 client accounts into one place; Hacé tu pedido, an engine that delivers orders as ready-to-send WhatsApp messages; and a 251-page website for a travel company. None of these is a conversation. They're folders with code, rules and tests that Claude reads and changes.
+Almost all my work runs through Claude Code. With it I built Worker Brain, the system that has 45 client accounts in one place at Worker, the marketing agency I founded in Argentina. I also built Hacé tu pedido, an engine that delivers orders as WhatsApp messages ready to send, and a 251-page website for a travel company. All of them are folders with code, rules and tests that Claude reads and changes.
 
-I run the agency with the same setup. Claude reads each client's history, checks the real accounts and logs what it did. I explain it in [Claude Code for marketing](/en/blog/claude-code-for-marketing/).
+I run the agency from the same place. Claude reads each client's history, checks the real accounts and logs what it did, and I explain how that works in [Claude Code for marketing](/en/blog/claude-code-for-marketing/).
 
-For data analysis, I don't paste numbers into a chat. Claude Code reads the source (a platform's API or an exported file) and does the math with code. That way every number can be traced back to where it came from.
+When I need to analyze data, I don't paste numbers into a chat either. Claude Code reads the source, which can be a platform's API or an exported file, and does the math with code, so I can trace every number back to where it came from.
 
 ### ChatGPT: images
 
-I generate images with ChatGPT, and I call it through Codex so it fits into the same workflow. One rule: I ask for the image with no text and no numbers, because it distorts them, and logos too. The text goes on top with code. For product photos in my experiment store I used Gemini.
+I make images with ChatGPT, and I call it through Codex so that it fits into the same workflow. I always ask for the image with no text, numbers or logos, because it distorts them, and I add the text on top with code. For the product photos of my experiment store I used Gemini.
 
 ## Claude vs ChatGPT by profile
 
-- **You write, summarize or research in the chat and don't build anything.** Either USD 20 plan is enough. Try both for a week on your real work and keep the one that understands you best.
-- **You need images often.** ChatGPT, because Claude doesn't make them.
-- **You want to build apps, websites or automations without coding.** Claude Pro with Claude Code. It's where I work. The step-by-step process is in [how to build an app with AI](/en/blog/build-an-app-with-ai/).
-- **You run a business across many platforms.** Claude Code connected to your tools to operate, plus ChatGPT if you also produce visuals.
-- **Budget comes first.** Start with the free plans. If you need more ChatGPT usage, Go costs USD 6 a month and may show ads.
-- **You use AI all day.** Look at usage limits before price: Max and Ultra on Claude, Pro on ChatGPT.
+If you use the chat to write, summarize or research and you don't build anything, either of the USD 20 plans is enough. Try both for a week on your real work and stay with the one that understands you best. If you need images often, go with ChatGPT, since Claude doesn't make them.
 
-The useful question isn't which one is better, but which task you repeat every day. Pick the tool for that task and add the other only when something comes up that the first one can't do.
+If you want to build apps, websites or automations without coding, I'd go with Claude Pro and Claude Code, which is where I work. The process is in [how to build an app with AI](/en/blog/build-an-app-with-ai/). It's also what I'd use to run a business that lives on many platforms, with Claude Code connected to your tools, and I'd add ChatGPT if you also produce visuals.
+
+If money is tight, start with the free plans. ChatGPT's Go costs USD 6 a month if you need more usage there, though it may show ads. And if you use AI all day, look at the usage limits before the price: Max and Ultra on Claude, Pro on ChatGPT.
+
+Think about the task you repeat every day and pick the tool that does it well. You can add the other one the day something comes up that the first can't do.

@@ -10,59 +10,48 @@
   "title": "What Is CAC? How to Calculate It and How to Bring It Down",
   "h1": "What is CAC (customer acquisition cost) and how to lower it",
   "description": "What CAC is, the formula with every cost it should include, how it relates to LTV, how much you can pay per new customer and what actually brings it down.",
-  "intro": "CAC, or customer acquisition cost, is what it costs you to win one new customer: everything you spent on marketing and sales in a period divided by the new customers from that same period. It tells you whether your growth is profitable, but only when you compare it with what that customer leaves you: the margin on the first order and on the orders that come after. Here is the formula, which costs belong in it, how it relates to LTV and what works to bring it down.",
+  "intro": "CAC, or customer acquisition cost, is what it costs you to win one new customer: everything you spent on marketing and sales in a period divided by the new customers from that same period. The number means little until you compare it with what that customer leaves you, on the first order and on the ones that come after, because that's what tells you if your growth is profitable. Let's go through the formula, the costs people forget to include, how it relates to LTV and what I'd do to bring it down.",
   "corto": [
     "CAC = total acquisition costs ÷ new customers in the same period.",
-    "It includes everything: ads, marketing salaries, agency fees, tools, discounts and commissions, not just ad spend.",
-    "Keep paid CAC (customers from ads only) apart from blended CAC (all channels): they measure different things.",
-    "Compare CAC with contribution margin, not revenue: on the first order and over the customer's lifetime.",
-    "To lower it, look at site conversion, channels and repeat purchases first; ad tweaks come after."
+    "Ad spend is only one part of it. Marketing salaries, agency fees, tools, discounts and commissions go in too.",
+    "Paid CAC only looks at the customers who came from ads and blended CAC looks at all of them, so keep the two apart.",
+    "Compare CAC with your contribution margin, never with revenue, both on the first order and over the customer's lifetime.",
+    "If it's too high, look at site conversion, channels and repeat purchases before you touch the ads."
   ],
   "faq": [
-    ["What's the difference between CAC and CPA?", "CPA is the cost of one action on an ad platform, which can be a purchase, a lead or a sign-up, and can repeat with the same customer. CAC is the cost of winning a new customer, counting every marketing and sales cost, not just ads."],
-    ["What is a good CAC?", "One your margin can pay for. If CAC is lower than the contribution margin on the first order, every new customer makes money right away. If it's higher, you depend on repeat purchases, and you need to know how many days it takes to earn the spend back."],
-    ["What is the LTV to CAC ratio?", "It's the value a customer leaves you over time divided by what it cost to acquire them. A widely quoted benchmark is 3 to 1. Calculate it with margin, not revenue, and over a limited time window, or the ratio looks better than it is."],
-    ["How often should I calculate CAC?", "Every month, by channel and for the business as a whole. A CAC that rises several months in a row warns you before your cash does: more competition in the ad auctions, an offer that stopped working or a site that converts worse."]
+    ["What's the difference between CAC and CPA?", "CPA is the cost of one action on an ad platform, which can be a purchase, a lead or a sign-up, and the same customer can generate several. CAC is the cost of winning a new customer, and it counts all your marketing and sales costs, with ads as only one of them."],
+    ["What is a good CAC?", "One your margin can pay for. If CAC is lower than the contribution margin on the first order, every new customer makes you money right away. If it's higher, you depend on them buying again, so you need to know how many days it takes to earn that money back."],
+    ["What is the LTV to CAC ratio?", "It's the value a customer leaves you over time divided by what it cost to acquire them. The benchmark you'll see quoted most is 3 to 1. Calculate it with margin instead of revenue, and over a limited time window, or it will look better than it is."],
+    ["How often should I calculate CAC?", "Every month, by channel and for the business as a whole. If it rises several months in a row, you'll see it there before you see it in your cash. It may be more competition in the ad auctions, an offer that stopped working or a site that converts worse than before."]
   ],
-  "cta": {"titulo": "Not sure how much you can pay per customer?", "texto": "In a 60-minute 1:1 session we calculate your CAC by channel against your margin and you leave with the two or three levers that move it most in your business.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-cac"}
+  "cta": {"titulo": "Not sure how much you can pay per customer?", "texto": "Bring your numbers to a 60-minute 1:1 session. We calculate your CAC by channel against your margin, and you leave with the two or three levers that move it most in your business.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-cac"}
 }
 ---
 ## What is CAC?
 
-CAC is the total cost of winning one new customer. It's one of the first numbers investors ask for and one of the most useful for a small business owner, because it answers a simple question: is each new customer worth what I'm paying to get them?
+CAC is the total cost of winning one new customer. Investors ask for it early on, but I find it just as useful for the owner of a small business, because it tells you whether each new customer is worth what you're paying to get them.
 
 ## How to calculate customer acquisition cost (CAC)
 
-The formula is a single division:
+You only need one division:
 
 **CAC = total acquisition costs ÷ new customers in the period**
 
 Shopify walks through an example in its [customer acquisition cost guide](https://www.shopify.com/blog/customer-acquisition-cost): if you spent $4,000 on marketing and sales in a period and won 200 new customers, your CAC is $20.
 
-Two rules make the number useful:
-
-- **Same period on top and bottom.** Costs and customers have to come from the same month, quarter or campaign.
-- **New customers only.** Someone who had already bought from you doesn't count: you didn't acquire them now.
+The division is easy, but it's also easy to feed it the wrong numbers. Costs and customers have to come from the same month, quarter or campaign. And the customers have to be new: if someone had already bought from you, leave them out, because you didn't acquire them now.
 
 ## Which costs belong in CAC?
 
-The most common mistake is calculating it with ad spend alone. The a16z piece on [startup metrics](https://a16z.com/16-startup-metrics/) says CAC should be the *full* cost of acquiring users, and flags leaving out things like referral fees, credits or discounts as a frequent problem.
+The most common mistake is to take the ad spend, divide it by customers and stop there. The a16z piece on [startup metrics](https://a16z.com/16-startup-metrics/) says CAC should be the *full* cost of acquiring users, and points out that companies often leave out things like referral fees, credits or discounts.
 
-Shopify's list works as a checklist:
+Shopify's list works well as a checklist. Next to ad spend it puts the salaries of the marketing and sales team (freelancers included), what you pay agencies and consultants, content production and tools such as the CRM, email marketing and analytics. Sales commissions go in as well, and so do the discounts and promotions you used to win those customers.
 
-- Ad spend.
-- Salaries for the marketing and sales team, freelancers included.
-- Agency and consultant fees.
-- Tools: CRM, email marketing, analytics.
-- Content production.
-- Sales commissions.
-- Discounts and promotions used to win customers.
-
-If you only count ad spend, what you get is closer to a CPA than a CAC, and it will make your business look more profitable than it is.
+If you only count ad spend, what you get is closer to a CPA than a CAC, and your business will look more profitable than it is.
 
 ## What's the difference between CAC and CPA?
 
-They get mixed up because both say "cost per something". They measure different things:
+People mix them up because both are a "cost per something", but they don't measure the same thing:
 
 | | CPA | CAC |
 |---|---|---|
@@ -71,7 +60,7 @@ They get mixed up because both say "cost per something". They measure different 
 | Repeats with the same customer | Yes | No |
 | Where you see it | In Meta Ads or Google Ads | You calculate it with your own numbers |
 
-Here's how they split: if a returning customer comes back through an ad, the platform counts another purchase and it goes into CPA. For CAC it doesn't count, because it isn't a new customer. B2B works the same way with cost per lead: a lead isn't a customer until they sign, so CAC will always be higher than cost per lead.
+Say a customer who already bought from you comes back through an ad. The platform counts another purchase and includes it in your CPA, but for CAC it doesn't count, because you already had that customer. Something similar happens in B2B with cost per lead: a lead isn't a customer until they sign, so your CAC will always be higher than your cost per lead.
 
 ## What's the difference between paid CAC and blended CAC?
 
@@ -82,37 +71,37 @@ a16z separates two ways to calculate it:
 | Blended CAC | Acquisition costs ÷ new customers from all channels | Checking the health of the whole business |
 | Paid CAC | Paid acquisition costs ÷ new customers who came from ads | Knowing whether advertising is profitable |
 
-Blended CAC looks better because it includes customers who arrived on their own, through referrals or organic search. According to a16z, paid CAC matters more when judging whether a business is viable. It also warns about something you see in any ad account: costs tend to go up as you try to reach a larger audience.
+Blended CAC looks better because it also includes the customers who came on their own, through referrals or organic search. That's why, according to a16z, paid CAC matters more when you're judging whether a business is viable. They also warn about something you can see in any ad account: costs tend to go up as you try to reach a larger audience.
 
 ## How does CAC relate to LTV?
 
-LTV (lifetime value) is what a customer leaves you over the whole time they buy from you. The LTV:CAC ratio compares what a customer is worth with what it cost to win them. Shopify quotes a benchmark from First Page Sage of 3 to 1: the customer should leave at least three times what it cost to acquire them.
+LTV (lifetime value) is what a customer leaves you over the whole time they buy from you, and the LTV:CAC ratio compares that with what it cost to win them. Shopify quotes a benchmark from First Page Sage of 3 to 1, meaning the customer should leave at least three times what you paid to acquire them.
 
-So that ratio doesn't fool you, at Worker we calculate it with two precautions:
-
-1. **With margin, not revenue.** A customer who bought $1,000 from you didn't leave you $1,000. a16z also points to contribution margin LTV against CAC.
-2. **Over a limited window.** If LTV looks at an endless future, any CAC looks affordable. Set how many days the spend has to come back in, for example 60 or 90, and decide with that number.
+The ratio is easy to inflate without noticing. The first way is using revenue: a customer who bought $1,000 from you didn't leave you $1,000, so at Worker we calculate it with margin (a16z also points to contribution margin LTV against CAC). The second is time, because if LTV looks at an endless future, any CAC seems affordable. We set how many days the spend has to come back in, for example 60 or 90, and decide with that number.
 
 ## How much CAC can I afford without losing money?
 
-There are two ceilings, and it helps to have both written down:
+There are two ceilings, and I'd write down both. The first one tells you how much you can pay and still make money from day one:
 
-- **First-order break-even CAC = contribution margin on the first order.** Pay less than that and every new customer makes money from day one.
-- **LTV ceiling CAC = contribution margin over the customer's whole lifetime.** It's the absolute maximum, at zero profit.
+**First-order break-even CAC = contribution margin on the first order**
 
-Neither one is a target: they're the line where you stop making money. Your target lives well below them.
+The second counts everything the customer will buy from you, so it's the absolute maximum and it leaves you with zero profit:
 
-If you sell online, first-order CAC meets ROAS. The maximum CPA for a campaign is your contribution margin per sale, and your break-even ROAS comes from it. I go through it step by step in [what is ROAS and how to calculate it](/en/blog/what-is-roas/).
+**LTV ceiling CAC = contribution margin over the customer's whole lifetime**
+
+Don't use either one as a target, because that's the point where you stop making money. Your target should sit well below.
+
+If you sell online, this is where first-order CAC meets ROAS: the maximum CPA for a campaign is your contribution margin per sale, and your break-even ROAS comes from that same margin. I go through it step by step in [what is ROAS and how to calculate it](/en/blog/what-is-roas/).
 
 ## How can a small business lower its CAC?
 
-I'm Gabi Uccello, founder of Worker, an Argentine digital marketing agency, and when an account has a high CAC I almost never start with the ads. This is the order I check in:
+When an account comes in with a high CAC, I almost never start with the ads, which may sound odd coming from someone who founded a digital marketing agency (Worker, in Argentina). This is the order I check things in:
 
-1. **Site conversion.** If fewer out of every 100 visitors buy, each customer costs more even when ad spend doesn't change. Speed, payment options, shipping cost visible before checkout and a product page that answers the obvious questions.
-2. **Channels.** Measure CAC by channel, not only in total. Shopify describes brands that lowered CAC by moving budget to their best-performing channels and cutting the weakest.
-3. **What you don't pay per click for.** SEO, email and referrals bring customers without a cost per impression. Shopify lists email among the main levers because it reaches your list directly without paying per message.
-4. **Margin and order value.** Bundles, kits or free shipping above a threshold raise what each purchase leaves you. They don't lower CAC, but they make the same CAC affordable.
-5. **Repeat purchases.** If customers come back, you can pay more to win them. An email flow after the first order pushes the second one without paying per message.
-6. **Ads, after all that.** New creative, targeting and campaign structure. They matter, but they don't fix a site that doesn't convert or a margin that doesn't cover the cost.
+1. **Site conversion.** If fewer out of every 100 visitors buy, each customer costs you more even though you're spending the same on ads. I look at speed, payment options, whether the shipping cost shows before checkout, and whether the product page answers the obvious questions.
+2. **Channels.** One total CAC hides which channel is expensive, so measure each one. Shopify describes brands that lowered theirs by moving budget to the channels that performed best and cutting the weakest.
+3. **What you don't pay per click for.** SEO, email and referrals bring you customers without a cost per impression. Shopify lists email among the main levers, because it reaches your own list without paying per message.
+4. **Margin and order value.** Bundles, kits or free shipping above a threshold raise what each purchase leaves you. Your CAC stays the same, but now you can afford it.
+5. **Repeat purchases.** If customers come back, you can pay more to win them, and an email flow after the first order is a cheap way to push the second.
+6. **Ads, after all that.** New creative, targeting and campaign structure do matter, but they won't fix a site that doesn't convert or a margin that doesn't cover the cost.
 
-If you're just starting out and want to get the business in order before spending on acquisition, [starting a business in Argentina](/en/blog/starting-a-business-in-argentina/) covers where I'd begin today.
+If you're just starting out and want the business in order before you spend on acquisition, I wrote about where I'd begin today in [starting a business in Argentina](/en/blog/starting-a-business-in-argentina/).

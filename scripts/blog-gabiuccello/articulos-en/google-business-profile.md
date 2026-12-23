@@ -10,27 +10,27 @@
   "title": "Google Business Profile: How to Set It Up and Rank on Maps",
   "h1": "Google Business Profile: how to set it up and show up on Google Maps",
   "description": "How to create and verify a free Google Business Profile, what to fill in and what to avoid, how to ask for reviews within the rules, and how Google ranks you.",
-  "intro": "A Google Business Profile is the free listing that shows your business on Google Search and Google Maps. It used to be called Google My Business. To show up, you create or claim the profile, verify it, fill it with accurate details and keep collecting reviews. Google ranks local results by relevance, distance and prominence, and you can't pay to move up in that ranking. Here is how we set it up at Worker.",
+  "intro": "A Google Business Profile is the free listing that shows your business on Google Search and Google Maps. It used to be called Google My Business. To show up, you create or claim the profile, verify it, fill it in with accurate details and keep collecting reviews. You can't pay to move up, because Google ranks local results by relevance, distance and prominence, but you can do a lot with how you fill it in. This is how we set it up at Worker, the digital marketing agency I founded in Argentina.",
   "corto": [
-    "Google My Business and Google Business Profile are the same listing under a new name.",
-    "Adding or claiming your profile is free, and local ranking can't be bought.",
-    "Real name, real address and specific categories: stuffing keywords into the name breaks Google's guidelines.",
-    "Ask every customer for a review the same way, and never offer anything in return."
+    "Google My Business and Google Business Profile are the same listing, only the name changed.",
+    "Adding or claiming your profile is free, and nobody can buy a better place in the local ranking.",
+    "Use your real name, your real address and specific categories, because stuffing keywords into the name breaks Google's guidelines.",
+    "Ask every customer for a review in the same way, and never offer anything in return."
   ],
   "faq": [
-    ["Is a Google Business Profile free?", "Yes. Google's help center says you can add or claim your business at no cost. What takes time is keeping it current: hours, photos and replies to reviews."],
+    ["Is a Google Business Profile free?", "Yes. Google's help center says you can add or claim your business at no cost. What it does take is time, because you have to keep the hours and photos current and reply to reviews."],
     ["Can I pay to rank higher on Google Maps?", "Not in the local results. Google's help center says there's no way to request or pay for a better local ranking."],
-    ["Can I have a profile if I serve customers at their location and have no storefront?", "Yes. Google's guidelines cover service-area businesses: you set a service area and hide your address from customers."],
-    ["Can I offer a discount in exchange for a review?", "No. Google's content policy prohibits offering money, discounts or free products for reviews, and also asking only happy customers for positive reviews."]
+    ["Can I have a profile if I serve customers at their location and have no storefront?", "Yes. Google's guidelines cover service-area businesses, so you set the area you serve and hide your address from customers."],
+    ["Can I offer a discount in exchange for a review?", "No. Google's content policy prohibits offering money, discounts or free products for reviews. It also prohibits asking for positive reviews only from the customers you know are happy."]
   ],
-  "cta": {"titulo": "Want help getting found nearby?", "texto": "In a 60-minute 1:1 session we review your profile and your local search, and you leave with the first things to fix, in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=google-business-profile"}
+  "cta": {"titulo": "Want help getting found nearby?", "texto": "We can review your profile and your local search together in a 60-minute 1:1 session. You leave with the first things to fix, in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=google-business-profile"}
 }
 ---
 ## What is a Google Business Profile?
 
-A Google Business Profile is the card that appears when someone searches for your business, or for what you sell near them, on Google Search or Google Maps. It shows your address or service area, hours, phone number, website, photos and reviews. It used to be called Google My Business, and plenty of people still search for it under that name. It's the same listing.
+It's the card that appears when someone searches for your business, or for what you sell near them, on Google Search or Google Maps. It shows your address or service area, hours, phone number, website, photos and reviews. Plenty of people still search for it as Google My Business, which was its old name, but it's the same listing.
 
-I'm Gabi Uccello, founder of Worker, an Argentine digital marketing agency, and I've spent 17 years in digital marketing. We work with ecommerce brands and B2B companies, and for any business that serves a local area this profile is the first thing we check: it's free, and it's what a customer sees before they call or walk in.
+I've spent 17 years in digital marketing, and today we work with ecommerce brands and B2B companies. When a business serves a local area, this profile is the first thing we check, because it's free and it's what a customer sees before they call or walk in.
 
 ## How do I create a Google Business Profile, step by step?
 
@@ -48,11 +48,11 @@ Google's help article on [adding or claiming your business](https://support.goog
 2. Choose "Claim this business" and then "Manage now".
 3. Verify with the option Google shows you.
 
-Verification tells Google you're authorized to represent the business. Without it, the profile isn't in your hands. If someone else already verified it, the same article explains how to request ownership from the current owner.
+Don't leave the verification for later. It's how Google knows you're authorized to represent the business, and until you do it the profile isn't in your hands. If someone else already verified it, the same article explains how to request ownership from the current owner.
 
 ## What should I put in my Google Business Profile, and what should I avoid?
 
-Google's [guidelines for representing your business](https://support.google.com/business/answer/3038177?hl=en) are short and worth reading before you fill anything in. The core of it:
+Google's [guidelines for representing your business](https://support.google.com/business/answer/3038177?hl=en) are short, and I'd read them before filling anything in. These are the main points:
 
 | Field | What to enter | What to avoid |
 |---|---|---|
@@ -61,9 +61,9 @@ Google's [guidelines for representing your business](https://support.google.com/
 | Service area | The areas you cover, if you go to the customer | Showing your home address if you don't receive customers there |
 | Categories | As few as possible, as specific as possible | Categories used as keywords |
 
-Google's test for categories is simple: complete the sentence "this business IS", not "this business HAS". A pizzeria is a pizzeria, even if it delivers.
+If you're not sure about the category, Google suggests completing the sentence "this business IS" instead of "this business HAS". A pizzeria is a pizzeria, even if it delivers.
 
-Add real hours (holidays included), photos of the place, the team and what you sell, and a link to your website. Put UTM parameters on that link so your analytics can tell you how many visits come from the profile.
+Then add your real hours (holidays included), photos of the place, the team and what you sell, and a link to your website. Put UTM parameters on that link so your analytics can tell you how many visits come from the profile.
 
 ## How to show up on Google Maps?
 
@@ -75,29 +75,24 @@ Google's help article on [improving your local ranking](https://support.google.c
 | Distance | How far your business is from the person searching | A real, accurate address or service area |
 | Prominence | How well known your business is | Reviews, replies to those reviews, links to your site, photos |
 
-The same page is clear on two things. You can't request or pay for a better local ranking. And more reviews and positive ratings improve a business's local ranking.
+The same page says you can't request or pay for a better local ranking, and that more reviews and positive ratings do improve it.
 
-You don't control distance, so the work is in the other two: a profile that says exactly what you do, and one that shows signs of life.
+You can't do anything about how far away the person searching is, so put your time into the other two. Explain exactly what you do in the profile, and keep it active with photos, reviews and replies.
 
 ## How do I get Google reviews without breaking the rules?
 
-Reviews count toward prominence, and they're also what makes someone choose you over the place down the street. But there are rules. Google's [content policy on fake engagement](https://support.google.com/contributionpolicy/answer/7400114?hl=en) prohibits:
+Reviews count toward prominence, and they're also what makes someone choose you over the place down the street, so it's tempting to push for them. But Google has a [content policy on fake engagement](https://support.google.com/contributionpolicy/answer/7400114?hl=en), and it doesn't let you offer money, discounts or free products in exchange for a review. You can't offer something for changing or removing a negative one either. And you can't pick only the customers you know were happy and ask them for positive reviews.
 
-- Offering money, discounts or free products in exchange for a review.
-- Selectively asking only customers you know were happy for positive reviews.
-- Offering something in return for changing or removing a negative review.
+What works is asking every customer, every time, at the right moment. When we set this up for local businesses at Worker, the request goes out over WhatsApp after the purchase or visit, because that's where they already talk to their customers. If yours are used to something else, use that: a text, an email, or a QR code at the counter that opens the review form.
 
-What works is asking every customer, every time, at the right moment. At Worker we set up local businesses with a review request over WhatsApp after the purchase or visit, because that's where they already talk to their customers. Use whatever channel your customers already use: a text, an email, or a QR code at the counter that opens the review form.
-
-Reply to every review, good and bad. Google's help center recommends it, and it shows anyone comparing options how you treat customers.
+Then reply to all of them, good and bad. Google's help center recommends it, and anyone comparing options will see how you treat your customers.
 
 ## What mistakes keep a Google Business Profile from working?
 
-- **Keywords in the name.** "Smith Plumbing, Cheapest in Town" breaks the guidelines. Your name is your name.
-- **Two profiles for the same location.** The guidelines ask for one profile per location.
-- **Outdated hours.** Old hours send people to a closed door, and that visit often ends in a bad review.
-- **A generic category.** Choose "store" instead of what you actually sell and you compete with everyone and match no one.
-- **Unanswered reviews.** A profile full of unanswered questions and complaints looks abandoned.
-- **No tracking.** Without a UTM on your website link, you can't tell whether the profile brings in sales.
+The most tempting one is adding keywords to the name. "Smith Plumbing, Cheapest in Town" breaks the guidelines, so use your business name and nothing else. The guidelines also ask for one profile per location, so if you have two for the same place, that's a problem too.
 
-If you want to see the system we use at the agency to keep track of client work like this, it's in [how I use Claude Code for marketing](/en/blog/claude-code-for-marketing/).
+Then there's what happens when nobody looks after the profile. Old hours send people to a closed door, and that visit often ends in a bad review. If questions and complaints pile up without an answer, the business looks abandoned.
+
+Check the category as well. If you choose "store" instead of what you actually sell, you compete with everyone and match no one. And don't forget the UTM on your website link, because without it you can't tell whether the profile brings in sales.
+
+If you're curious about the system we use at the agency to keep track of client work like this, I explain it in [how I use Claude Code for marketing](/en/blog/claude-code-for-marketing/).

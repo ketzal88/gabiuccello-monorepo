@@ -104,6 +104,7 @@ h4{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 
 /* marquee */
 .logos{padding:10px 0 30px}
+.logos+section{padding-top:90px}
 .logos p{text-align:center;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:22px}
 .marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .track{display:flex;gap:12px;padding-right:12px;flex:none;animation:slide 44s linear infinite}
@@ -187,14 +188,11 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 /* mini mockup de Worker Brain en la tarjeta destacada */
 .mock{background:#0F1219;border:1px solid var(--dkline);border-radius:14px;padding:14px;font-size:12.5px}
 .mock .mtop{display:flex;gap:6px;margin-bottom:12px}.mock .mtop i{width:8px;height:8px;border-radius:50%;background:#2F3542}
-.mock .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mock .kpi{background:var(--dk2);border:1px solid var(--dkline);border-radius:10px;padding:10px}
-.mock .kpi small{display:block;color:var(--dkmute);font:500 10px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
-.mock .kpi b{font:700 17px "Inter Tight";color:#fff}
-.mock .bars{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:12px;padding:0 2px}
-.mock .bars span{flex:1;background:linear-gradient(180deg,var(--accentdk),#2B3A8F);border-radius:4px 4px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease)}
-.in .mock .bars span{transform:scaleY(1)}
-.mock .alert{margin-top:12px;display:flex;gap:8px;align-items:center;background:#1E1712;border:1px solid #3A2A1F;color:#FFC9A8;border-radius:10px;padding:8px 10px}
+.mock p{margin:14px 2px 0;font-size:16px;line-height:1.5;color:#F2F4F7}
+.mock .mrow{display:flex;gap:8px;margin-top:16px}
+.mock .mrow span{padding:8px 14px;border-radius:999px;border:1px solid var(--dkline);font-weight:600;color:#F2F4F7}
+.mock .mrow span:first-child{background:var(--accent);border-color:var(--accent);color:#fff}
+.mock .alert{display:flex;gap:8px;align-items:center;background:#1E1712;border:1px solid #3A2A1F;color:#FFC9A8;border-radius:10px;padding:8px 10px}
 .mock .alert i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signaldk);box-shadow:0 0 0 0 rgba(255,138,69,.6);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,138,69,0)}100%{box-shadow:0 0 0 0 rgba(255,138,69,0)}}
 
@@ -235,7 +233,7 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 .labs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .labt{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px dashed var(--dkline);border-radius:var(--r-md);text-decoration:none;color:inherit;transition:border-color .3s,background .3s}
 .labt:hover{border-color:#3A4152;background:var(--dk2)}
-.labt .cm b{font-size:24px}
+.labt p{font-size:14px;line-height:1.5;color:var(--dkmute)}
 .labt h4{font:600 15px "Inter Tight";color:#fff}
 
 /* sobre */
@@ -336,6 +334,7 @@ footer{padding:44px 0 40px;border-top:1px solid var(--line);margin-top:110px}
 }
 @media (max-width:640px){
   section{padding:80px 0}
+  .logos{padding-bottom:0}.logos+section{padding-top:48px}
   .hero{padding-top:40px;padding-bottom:64px}
   .grid5{grid-template-columns:1fr 1fr}
   .bento,.cases,.labs,.grid2,.grid3,.grid4,.steps,.plans,.creds,.notfor ul{grid-template-columns:1fr}
@@ -354,7 +353,6 @@ footer{padding:44px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   *,*:before,*:after{animation:none!important;transition:none!important}
   .rv,.hero h1 .w,.fade-up{opacity:1;transform:none;filter:none}
   .hl{background-size:100% 100%}
-  .mock .bars span{transform:none}
 }
 .hero>*,.about>*,.bento>*,.grid2>*,.grid3>*,.grid4>*,.grid5>*,.cases>*,.phones>*,.labs>*,.case.feat>*,.ph>*,.steps>*,.plans>*,.creds>*{min-width:0}
 @media (max-width:640px){.head h2 br{display:none}}
