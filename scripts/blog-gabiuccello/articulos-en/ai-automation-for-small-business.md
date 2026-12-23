@@ -30,7 +30,7 @@
 
 Automation used to mean fixed rules: if this happens, do that. With AI, the program can also read a text, understand a request written the way you'd say it to a person, and decide the next step within the limits you set.
 
-For a small business, what changes most is who builds it. You used to need a developer for every rule. Now you explain the process to [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), and it writes the program, tests it and leaves it running. I started out as a JavaScript developer and I still use that when I review the work, but most of what I describe here came out of requests in plain language.
+For a small business, what changes most is who builds it. You used to need a developer for every rule. Now you explain the process to [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), and it writes the program, tests it and leaves it running. I worked as a JavaScript developer for years and I still use that when I review the work, but most of what I describe here came out of requests in plain language.
 
 ## How to choose: frequency, time and risk
 

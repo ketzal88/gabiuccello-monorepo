@@ -62,7 +62,7 @@ IDIOMAS = {
         "fecha": lambda a, m, d: f"{int(d)} de {MESES[int(m) - 1]} de {a}",
         "jobTitle": "Fundador de Worker",
         "bio": ('Fundador de <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, agencia de marketing '
-                'digital para ecommerce. 17 años en marketing digital; empecé como programador senior en JavaScript y hoy '
+                'digital para ecommerce. 17 años en marketing digital; también fui programador senior en JavaScript y hoy '
                 f'construyo el software de la agencia con Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
         "links": ('<a href="/consultoria.html">Consultoría</a>\n        <a href="/framework/">Code Framework</a>\n'
                   '        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>'),
@@ -85,7 +85,7 @@ IDIOMAS = {
         "fecha": lambda a, m, d: f"{MONTHS[int(m) - 1]} {int(d)}, {a}",
         "jobTitle": "Founder of Worker",
         "bio": ('Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing '
-                'agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript '
+                'agency for ecommerce brands in Argentina. 17 years in digital marketing; I also worked as a senior JavaScript '
                 f'developer and now build the agency\'s software with Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
         "links": '<a href="/en/consulting/">Consulting</a>',
         "despues_blog": '\n        <a href="/en/tools/">Free tools</a>',

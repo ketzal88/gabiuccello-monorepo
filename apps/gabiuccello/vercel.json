@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/consultoria",
+      "destination": "/consultoria.html",
+      "permanent": false
+    },
+    {
+      "source": "/curso",
+      "destination": "/curso.html",
+      "permanent": false
+    },
+    {
       "source": "/libro.html",
       "destination": "https://libro.gabiuccello.com",
       "permanent": true

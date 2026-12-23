@@ -1,6 +1,6 @@
 # Gabi Uccello
 
-> Gabi Uccello (Gabriel Uccello) es especialista en marketing digital y software con IA, y fundador de la agencia Worker. Tiene 17 años de experiencia en marketing digital, empezó como programador senior en JavaScript y trabajó con más de 100 clientes.
+> Gabi Uccello (Gabriel Uccello) es especialista en marketing digital y software con IA, y fundador de la agencia Worker. Tiene 17 años de experiencia en marketing digital, empezó en marketing, después fue programador senior en JavaScript y trabajó con más de 100 clientes.
 
 ## Páginas
 
@@ -42,7 +42,7 @@
 
 ## Relacionado
 
-- [Worker](https://worker.ar): agencia de marketing digital para ecommerce (Ads, email, CRO y estrategia), con más de 20 profesionales y Worker Brain, software propio con IA.
+- [Worker](https://worker.ar): agencia de marketing digital para ecommerce (Ads, email, CRO y estrategia), con un equipo de 5 personas y Worker Brain, software propio con IA.
 - [Beast Machine](https://beastmachine.space/es/): portfolio completo de software y webs construidos por Gabi Uccello.
 - [LinkedIn](https://www.linkedin.com/in/gabrieluccello/)
 - [Instagram](https://www.instagram.com/gabiuccello/)

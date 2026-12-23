@@ -25,7 +25,7 @@
   ],
   "cta": {
     "titulo": "¿Querés que miremos tus cuentas?",
-    "texto": "Worker es la agencia de marketing digital para ecommerce que fundé. Somos más de 20 profesionales y tenemos software propio que revisa las cuentas todos los días.",
+    "texto": "Worker es la agencia de marketing digital para ecommerce que fundé. Somos 5 personas y tenemos software propio que revisa las cuentas todos los días.",
     "boton": "Conocé Worker",
     "url": "https://worker.ar/?utm_source=gabiuccello&utm_medium=blog&utm_campaign=como-elegir-agencia-de-marketing-digital"
   }

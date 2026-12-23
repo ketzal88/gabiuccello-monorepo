@@ -21,7 +21,7 @@
     ["¿Qué diferencia hay entre Claude Code y el chat de Claude?", "El chat responde con lo que le pegás en la conversación. Claude Code trabaja sobre carpetas y archivos de tu compu, corre comandos y se conecta a otras herramientas, así que puede leer el historial completo de un cliente antes de responder sin depender de lo que te acuerdes de contarle."],
     ["¿Es seguro darle acceso a las cuentas de anuncios?", "Yo tengo los conectores en solo lectura por defecto. Para modificar algo hace falta una autorización explícita, y para publicar anuncios o cambiar presupuestos tengo que dar el OK en cada caso. Las claves viven fuera de las notas y Claude no las lee."],
     ["¿Sirve si no sé programar?", "Sí, todo lo que describo se arma con pedidos en castellano. Saber programar ayuda a entender qué pasa por detrás, pero las reglas importantes, como no inventar métricas o pedir permiso antes de gastar, se escriben en lenguaje común."],
-    ["¿Reemplaza al equipo de la agencia?", "No. En Worker trabajamos más de 20 profesionales, y Claude nos saca de encima la parte repetitiva, como buscar datos, armar borradores, contar caracteres o registrar lo hecho. Qué recomendarle a un cliente lo sigue decidiendo el equipo."]
+    ["¿Reemplaza al equipo de la agencia?", "No. En Worker somos 5, y Claude nos saca de encima la parte repetitiva, como buscar datos, armar borradores, contar caracteres o registrar lo hecho. Qué recomendarle a un cliente lo sigue decidiendo el equipo."]
   ],
   "cta": {
     "titulo": "¿Querés armar algo así en tu negocio?",

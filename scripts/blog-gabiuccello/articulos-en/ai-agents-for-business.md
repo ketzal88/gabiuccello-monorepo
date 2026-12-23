@@ -43,7 +43,7 @@ If you take one thing from that guide, take that. A lot of what gets sold as an 
 
 ## The AI agents I actually run at Worker
 
-Worker has more than 20 people, and I've worked with more than 100 clients over the years. We use two separate pieces, and only one of them is an agent.
+There are 5 of us at Worker, and I've worked with more than 100 clients over the years. We use two separate pieces, and only one of them is an agent.
 
 ### Worker Brain: data and alerts
 

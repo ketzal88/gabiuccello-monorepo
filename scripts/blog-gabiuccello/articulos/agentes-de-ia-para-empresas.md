@@ -48,7 +48,7 @@ Si te vas a llevar una sola cosa de este artículo, que sea esa recomendación. 
 
 ## Qué agentes de IA tengo andando en Worker
 
-En Worker trabajamos más de 20 profesionales y llevamos más de 100 clientes en la historia de la agencia. Uso dos sistemas, y solo uno de los dos es un agente.
+En Worker somos 5 y llevamos más de 100 clientes en la historia de la agencia. Uso dos sistemas, y solo uno de los dos es un agente.
 
 ### Worker Brain: datos y alertas
 
