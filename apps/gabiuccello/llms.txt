@@ -9,6 +9,13 @@
 - [Code Framework](https://www.gabiuccello.com/framework/): framework para construir apps, webs y automatizaciones con Claude sin saber programar. USD 50, pago único, instalación autónoma con guía paso a paso. Opcional: sesión 1:1 de 1 hora por USD 50 más al comprarlo junto (USD 100 en total) o USD 150 suelta. Requiere Claude Pro o superior.
 - [7 Pasos para cambiar tu vida](https://libro.gabiuccello.com/venta): libro de Gabi Uccello con un sistema de 7 pasos para aplicar en 180 días. Libro (PDF + ePub + lectura en la webapp) USD 12,99; libro + app de tracking de hábitos USD 19,99. Pago único, acceso de por vida.
 
+## Blog
+
+- [Blog](https://www.gabiuccello.com/blog/): procesos reales de construir software con Claude, operar una agencia de marketing con IA y armar una tienda online desde cero.
+- [Cómo crear una app con Claude sin saber programar](https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/): requisitos, paso a paso, dónde se rompe y qué reglas lo evitan.
+- [Cómo uso Claude Code para manejar una agencia de marketing](https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/): historial por cliente, conectores, skills, modelos por tarea y lo que no se delega.
+- [Cómo armé una tienda online con Claude, y lo que no pudo hacer](https://www.gabiuccello.com/blog/tienda-online-con-claude/): nombre, catálogo, precios, marca, fotos, carga en Tiendanube y bloqueos reales.
+
 ## Relacionado
 
 - [Worker](https://worker.ar): agencia de marketing digital para ecommerce (Ads, email, CRO y estrategia), con más de 20 profesionales y Worker Brain, software propio con IA.
