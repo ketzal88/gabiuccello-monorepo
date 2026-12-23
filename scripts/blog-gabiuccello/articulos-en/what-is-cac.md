@@ -24,12 +24,7 @@
     ["What is the LTV to CAC ratio?", "It's the value a customer leaves you over time divided by what it cost to acquire them. A widely quoted benchmark is 3 to 1. Calculate it with margin, not revenue, and over a limited time window, or the ratio looks better than it is."],
     ["How often should I calculate CAC?", "Every month, by channel and for the business as a whole. A CAC that rises several months in a row warns you before your cash does: more competition in the ad auctions, an offer that stopped working or a site that converts worse."]
   ],
-  "cta": {
-    "titulo": "Not sure how much you can pay per customer?",
-    "texto": "Send me a message on LinkedIn with your margin and what you spend to win customers, and I'll tell you which lever I'd pull first to bring your CAC down.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Not sure how much you can pay per customer?", "texto": "In a 60-minute 1:1 session we calculate your CAC by channel against your margin and you leave with the two or three levers that move it most in your business.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-cac"}
 }
 ---
 ## What is CAC?

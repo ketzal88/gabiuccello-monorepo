@@ -24,12 +24,7 @@
     ["Is profit margin the same as markup?", "No. Margin divides profit by the selling price; markup divides it by cost. For the same product, markup is always a higher percentage than margin."],
     ["How often should I recalculate my break even point?", "Every time a price, a cost or a payment method changes. If your costs move often, review it monthly."]
   ],
-  "cta": {
-    "titulo": "Want to run these numbers for your business?",
-    "texto": "Send me a message on LinkedIn with your price, costs and ad spend, and I'll tell you where I would look first.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want to run these numbers for your business?", "texto": "In a 60-minute 1:1 session we run your price, costs and ad spend, and you leave knowing your break-even point and where to look first.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-calculate-break-even-point"}
 }
 ---
 ## What is the break even point?

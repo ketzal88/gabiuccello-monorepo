@@ -23,12 +23,7 @@
     ["Is it risky to give an agent access to company systems?", "Yes, if you don't set limits. In my setup, access is read-only by default, and any change that touches money, live ads or outgoing messages needs human approval every single time."],
     ["Where should a small business start?", "With a task someone does every week, using data that already exists, with a result that's easy to check. A weekly sales summary or a review of the ad campaigns that are running are good first candidates."]
   ],
-  "cta": {
-    "titulo": "Not sure which agent to build first?",
-    "texto": "Send me a message on LinkedIn with what your team does every week and I'll tell you which task I would hand to an AI agent first, and with what limits.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Not sure which agent to build first?", "texto": "In a 60-minute 1:1 session we go through what your team does every week and you leave knowing which task to hand to an AI agent first, and with what limits.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=ai-agents-for-business"}
 }
 ---
 ## What AI agents for business are (and what they aren't)

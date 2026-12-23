@@ -2,6 +2,26 @@
 (function () {
   "use strict";
 
+  // Textos de la UI. En las páginas con <html lang="en"> salen en inglés; el resto queda igual que antes.
+  var EN = /^en\b/i.test(document.documentElement.lang || "");
+  var T = EN ? {
+    copiado: "Copied!",
+    noCopiado: "Couldn't copy",
+    promptListo: "Done, the prompt is on your clipboard. Paste it into Claude or ChatGPT and fill in the parts [IN BRACKETS].",
+    promptManual: "Select the prompt text and copy it by hand.",
+    enviando: "Sending...",
+    errorMail: "I couldn't save your email. Check it and try again in a bit.",
+    sinConexion: "No connection. Try again in a bit."
+  } : {
+    copiado: "¡Copiado!",
+    noCopiado: "No se pudo copiar",
+    promptListo: "Listo, el prompt está en tu portapapeles. Pegalo en Claude o en ChatGPT y completá lo que está [ENTRE CORCHETES].",
+    promptManual: "Seleccioná el texto del prompt y copialo a mano.",
+    enviando: "Enviando...",
+    errorMail: "No pude guardar tu mail. Revisalo y probá de nuevo en un rato.",
+    sinConexion: "No hay conexión. Probá de nuevo en un rato."
+  };
+
   function copiarFallback(texto) {
     var ta = document.createElement("textarea");
     ta.value = texto;
@@ -25,7 +45,7 @@
       if (btn) {
         var antes = btn.dataset.txt || btn.textContent;
         btn.dataset.txt = antes;
-        btn.textContent = ok ? "¡Copiado!" : "No se pudo copiar";
+        btn.textContent = ok ? T.copiado : T.noCopiado;
         setTimeout(function () { btn.textContent = antes; }, 1800);
       }
       return ok;
@@ -88,8 +108,7 @@
       prompt.classList.add("abierto");
       form.hidden = true;
       copiar(pre.textContent, btn).then(function (ok) {
-        estado.textContent = ok ? "Listo, el prompt está en tu portapapeles. Pegalo en Claude o en ChatGPT y completá lo que está [ENTRE CORCHETES]."
-          : "Seleccioná el texto del prompt y copialo a mano.";
+        estado.textContent = ok ? T.promptListo : T.promptManual;
       });
     }
 
@@ -107,7 +126,7 @@
       var website = form.querySelector("input[name=website]").value;
       var enviar = form.querySelector("button[type=submit]");
       enviar.disabled = true;
-      estado.textContent = "Enviando...";
+      estado.textContent = T.enviando;
       fetch("/api/suscribir", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -115,16 +134,16 @@
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok; }); })
         .then(function (ok) {
           enviar.disabled = false;
-          if (!ok) { estado.textContent = "No pude guardar tu mail. Revisalo y probá de nuevo en un rato."; return; }
+          if (!ok) { estado.textContent = T.errorMail; return; }
           try { localStorage.setItem("gu_mail", "1"); } catch (e) { /* sin storage: igual se muestra */ }
           abrirYCopiar();
         }, function () {
           enviar.disabled = false;
-          estado.textContent = "No hay conexión. Probá de nuevo en un rato.";
+          estado.textContent = T.sinConexion;
         });
     });
   }
 
-  window.GU = { copiar: copiar, qr: qr, descargar: descargar };
+  window.GU = { copiar: copiar, qr: qr, descargar: descargar, en: EN };
   document.querySelectorAll(".ia[data-herramienta]").forEach(iniciarIA);
 })();

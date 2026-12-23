@@ -23,12 +23,7 @@
     ["Is it good for real projects or only for experiments?", "Karpathy framed it for throwaway weekend projects. With rules for testing, keys and a memory of past mistakes, I use it for software people use every day: this website, the app for my book and my agency's internal system."],
     ["Which tool should I use?", "I use Claude Code from the Claude desktop app, which requires a paid plan. You can do the same with ChatGPT through Codex; the requests and the rules are the same."]
   ],
-  "cta": {
-    "titulo": "Want to try vibe coding with rules?",
-    "texto": "Message me on LinkedIn with what you want to build and I'll tell you how I would start it with Claude.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want to try vibe coding with rules?", "texto": "In a 60-minute 1:1 session we go over what you want to build and you leave with how I would start it with Claude, rules included.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-vibe-coding"}
 }
 ---
 ## What vibe coding is, in one definition

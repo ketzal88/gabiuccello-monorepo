@@ -23,12 +23,7 @@
     ["When should a store move from Tiendanube to Shopify?", "When the business needs something Tiendanube can't do with apps or custom code, such as selling in many countries with different currencies and domains. If you're missing a single feature, building it is often cheaper than migrating everything."],
     ["Are these prices current?", "They come from the official pages as of December 2026. Tiendanube adjusts its prices every quarter, so check its page before deciding."]
   ],
-  "cta": {
-    "titulo": "Not sure which platform fits your store?",
-    "texto": "I run Worker, an ecommerce marketing agency in Argentina that builds and grows stores on both platforms. Send me a message on LinkedIn with your case.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Not sure which platform fits your store?", "texto": "I run Worker, an ecommerce marketing agency in Argentina that builds and grows stores on both platforms. In a 60-minute 1:1 session we go over your case and you leave with a clear pick.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=shopify-vs-tiendanube"}
 }
 ---
 ## Shopify vs Tiendanube at a glance

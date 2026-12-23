@@ -23,12 +23,7 @@
     ["How long did the build take?", "The work in this article runs from November 10 to 22, 2026, according to the store's log. The brand and the store design took one afternoon; the custom app was what took the most rounds."],
     ["Where can I follow the series?", "On Instagram and YouTube, as @gabiuccello. Each episode shows one step with the real screen recording and the order counter, which comes straight from Tiendanube without rounding."]
   ],
-  "cta": {
-    "titulo": "Follow the build to 100 sales",
-    "texto": "Every step of the series, with the order counter, goes out on LinkedIn too. Connect with me there and ask anything about the setup.",
-    "boton": "Connect on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want to build your store the same way?", "texto": "In a 60-minute 1:1 session we go over your store or your idea and you leave with the setup and the first steps, in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=online-store-with-ai"}
 }
 ---
 ## The rules for building an online store with AI

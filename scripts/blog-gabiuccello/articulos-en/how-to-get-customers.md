@@ -23,12 +23,7 @@
     ["How do I know what it costs to get a customer?", "Add up everything you spent on a channel in a period (ads, tools, team hours) and divide it by the new customers that channel brought in during the same period. That's your customer acquisition cost, or CAC."],
     ["Should I hire someone to get customers for me?", "Hire when you already know which channel works and you're short on time to scale it. If you haven't tested any channel yet, hiring before measuring means paying someone else to guess."]
   ],
-  "cta": {
-    "titulo": "Not sure which channel to start with?",
-    "texto": "Send me a message on LinkedIn with what you sell and where your customers come from today, and I'll tell you which channel I'd test first.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Not sure which channel to start with?", "texto": "In a 60-minute 1:1 session we go over what you sell and where your customers come from today, and you leave knowing which channel to test first.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-get-customers"}
 }
 ---
 ## Where do I start to get customers?

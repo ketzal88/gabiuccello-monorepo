@@ -23,12 +23,7 @@
     ["Can I have a catalog on WhatsApp Business?", "Yes. In the app, go to Tools, then Catalog, and add items with photos, a name, price, description and a link to your website. Every item goes through WhatsApp's review and is only visible to customers once it's approved."],
     ["How do I know which WhatsApp sales came from an ad?", "Use a different pre-filled message for each channel, for example one for your Instagram bio and one for each ad, and record the source of every sale. Then you can calculate what each customer cost you by channel."]
   ],
-  "cta": {
-    "titulo": "Want a second look at your WhatsApp sales setup?",
-    "texto": "Send me a message on LinkedIn with how you sell on WhatsApp today and I'll tell you the first thing I'd change.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want a second look at your WhatsApp sales setup?", "texto": "In a 60-minute 1:1 session we go over how you sell on WhatsApp today and you leave with the first things to change.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=whatsapp-business"}
 }
 ---
 ## What do you need to sell with WhatsApp Business?

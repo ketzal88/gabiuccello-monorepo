@@ -22,12 +22,7 @@
     ["Do I need UPC codes to sell on Walmart?", "Yes. Walmart's minimum qualifications include products with GTIN/UPC GS1 company prefix numbers."],
     ["Is it easier to sell on Walmart or Amazon?", "Amazon lets almost anyone register. Walmart reviews each application and asks for a history of ecommerce or marketplace sales, so it's harder to get in. Most brands start on Amazon or their own store and apply to Walmart once they have sales history."]
   ],
-  "cta": {
-    "titulo": "Thinking about adding Walmart to your channels?",
-    "texto": "Send me a message on LinkedIn with what you sell and where you sell it today, and I'll tell you what I'd check before applying.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Thinking about adding Walmart to your channels?", "texto": "In a 60-minute 1:1 session we go over what you sell and where you sell it today, and you leave with what to check before applying.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-sell-on-walmart"}
 }
 ---
 ## What is Walmart Marketplace?

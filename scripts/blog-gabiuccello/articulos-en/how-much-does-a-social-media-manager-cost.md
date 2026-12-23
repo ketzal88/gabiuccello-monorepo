@@ -23,12 +23,7 @@
     ["Does a social media manager run ads?", "Some do, many don't. Running and optimizing paid campaigns is a separate skill. If it's included, the fee goes up, and the ad spend itself is always paid separately to the platform."],
     ["Should I hire a freelancer or an agency?", "A freelancer usually works for one or two networks with simple content. An agency makes sense when content, design, ads and measurement need to move together and you don't want everything to depend on one person."]
   ],
-  "cta": {
-    "titulo": "Not sure what your social media should cost?",
-    "texto": "Send me a message on LinkedIn with the networks you run and what you need, and I'll tell you what I'd ask for in the quote.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Not sure what your social media should cost?", "texto": "In a 60-minute 1:1 session we go over the networks you run and what you need, and you leave knowing what to ask for in the quote and what to pay for.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-much-does-a-social-media-manager-cost"}
 }
 ---
 ## How much does a social media manager cost in the US?

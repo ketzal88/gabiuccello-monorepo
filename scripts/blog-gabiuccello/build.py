@@ -23,18 +23,18 @@ SITIO = AQUI.parent.parent / "apps" / "gabiuccello"
 BLOG = SITIO / "blog"
 BASE = "https://www.gabiuccello.com"
 
-PAGINAS_FIJAS = [  # (url, lastmod) del sitemap que no son del blog
-    ("/", "2026-12-20"),
-    ("/consultoria.html", "2026-12-22"),
-    ("/framework/", "2026-12-21"),
-    ("/herramientas/", "2026-12-22"),
-    ("/herramientas/generador-de-utm/", "2026-12-22"),
-    ("/herramientas/link-de-whatsapp/", "2026-12-22"),
-    ("/herramientas/generador-de-qr/", "2026-12-22"),
-    ("/herramientas/contador-de-caracteres/", "2026-12-22"),
-    ("/herramientas/calculadora-roas/", "2026-12-22"),
-    ("/herramientas/calculadora-de-descuento/", "2026-12-22"),
-    ("/herramientas/generador-de-prompts/", "2026-12-22"),
+PAGINAS_FIJAS = [  # (url, lastmod, url en inglés o None) del sitemap que no son del blog
+    ("/", "2026-12-23", "/en/"),
+    ("/consultoria.html", "2026-12-23", "/en/consulting/"),
+    ("/framework/", "2026-12-21", None),
+    ("/herramientas/", "2026-12-23", "/en/tools/"),
+    ("/herramientas/generador-de-utm/", "2026-12-23", "/en/tools/utm-builder/"),
+    ("/herramientas/link-de-whatsapp/", "2026-12-23", "/en/tools/whatsapp-link-generator/"),
+    ("/herramientas/generador-de-qr/", "2026-12-23", "/en/tools/qr-code-generator/"),
+    ("/herramientas/contador-de-caracteres/", "2026-12-23", "/en/tools/character-counter/"),
+    ("/herramientas/calculadora-roas/", "2026-12-23", "/en/tools/roas-calculator/"),
+    ("/herramientas/calculadora-de-descuento/", "2026-12-23", "/en/tools/discount-calculator/"),
+    ("/herramientas/generador-de-prompts/", "2026-12-23", "/en/tools/prompt-generator/"),
 ]
 
 PERSONA = {"@type": "Person", "@id": f"{BASE}/#gabi", "name": "Gabi Uccello",
@@ -55,7 +55,7 @@ LI = "https://www.linkedin.com/in/gabrieluccello/"
 # Textos por idioma. "par" en el frontmatter = slug del mismo artículo en el otro idioma.
 IDIOMAS = {
     "es": {
-        "carpeta": "articulos", "prefijo": "/blog/", "lang": "es-AR", "locale": "es_AR",
+        "carpeta": "articulos", "prefijo": "/blog/", "home": "/", "lang": "es-AR", "locale": "es_AR",
         "blog": "Blog de Gabi Uccello", "inicio": "Inicio", "en_corto": "En corto",
         "faq": "Preguntas frecuentes", "seguir": "Seguí leyendo", "por": "Por",
         "lectura": "min de lectura", "menu": "Abrir menú", "otro": ("en", "English"),
@@ -78,7 +78,7 @@ IDIOMAS = {
         "feed_desc": "IA, marketing y construir sin código.", "tz": "-03:00",
     },
     "en": {
-        "carpeta": "articulos-en", "prefijo": "/en/blog/", "lang": "en", "locale": "en_US",
+        "carpeta": "articulos-en", "prefijo": "/en/blog/", "home": "/en/", "lang": "en", "locale": "en_US",
         "blog": "Gabi Uccello's Blog", "inicio": "Home", "en_corto": "In short",
         "faq": "FAQ", "seguir": "Keep reading", "por": "By",
         "lectura": "min read", "menu": "Open menu", "otro": ("es", "Español"),
@@ -87,8 +87,9 @@ IDIOMAS = {
         "bio": ('Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing '
                 'agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript '
                 f'developer and now build the agency\'s software with Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
-        "links": "", "despues_blog": "",
-        "boton": f'<a class="btn sm" href="{LI}" target="_blank" rel="noopener">Connect on LinkedIn</a>',
+        "links": '<a href="/en/consulting/">Consulting</a>',
+        "despues_blog": '\n        <a href="/en/tools/">Free tools</a>',
+        "boton": '<a class="btn sm" href="/en/consulting/">Book a session</a>',
         "copy": "© 2026 Gabi Uccello. All rights reserved.",
         "indice_title": "Gabi Uccello's Blog: AI, marketing and building without code",
         "indice_desc": ("How I use Claude to build software, run a digital marketing agency and launch an online store. "
@@ -145,7 +146,7 @@ def nav(L, otro_url):
     return f"""<div class="navbar" id="navbar">
   <div class="wrap">
     <nav class="nav">
-      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <a class="logo" href="{T['home']}">Gabi Uccello<i></i></a>
       <button class="burger" aria-label="{T['menu']}" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="links">
         {T['links']}
@@ -164,7 +165,7 @@ def footer(L, otro_url):
     return f"""<footer>
   <div class="wrap">
     <div class="foot">
-      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <a class="logo" href="{T['home']}">Gabi Uccello<i></i></a>
       <nav>
         {T['links']}
         <a href="{T['prefijo']}">Blog</a>{T['despues_blog']}
@@ -267,7 +268,7 @@ def pagina_articulo(a, todos, por_slug):
          "author": persona(L), "publisher": {"@id": f"{BASE}/#gabi"},
          "isPartOf": {"@type": "Blog", "@id": f"{blog_url}#blog", "name": T["blog"]}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}{T['home']}"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": blog_url},
             {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url}]},
         {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
@@ -278,7 +279,7 @@ def pagina_articulo(a, todos, por_slug):
 {nav(L, otro_url)}
 
 <header class="wrap bhero art">
-  <div class="crumbs"><a href="/">{T['inicio']}</a> / <a href="{T['prefijo']}">Blog</a> / {html.escape(a["tema"])}</div>
+  <div class="crumbs"><a href="{T['home']}">{T['inicio']}</a> / <a href="{T['prefijo']}">Blog</a> / {html.escape(a["tema"])}</div>
   <h1>{html.escape(a["h1"])}</h1>
   <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>{T['por']} <b>Gabi Uccello</b> · {T['fecha'](*a["fecha"].split("-"))} · {a["minutos"]} {T['lectura']}</span></div>
 </header>
@@ -317,7 +318,7 @@ def pagina_indice(L, todos):
          "blogPost": [{"@type": "BlogPosting", "headline": a["h1"], "url": a["url"],
                        "datePublished": a["fecha"]} for a in todos]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}{T['home']}"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]}
     errores = [] if 50 <= len(title) <= 60 and 140 <= len(desc) <= 160 else [f"índice {L}: title {len(title)}, desc {len(desc)}"]
     pagina = f"""{head(L, title, desc, url, "website", ld, alternos)}
@@ -326,7 +327,7 @@ def pagina_indice(L, todos):
 {nav(L, otro_url)}
 
 <header class="wrap bhero">
-  <div class="crumbs"><a href="/">{T['inicio']}</a> / Blog</div>
+  <div class="crumbs"><a href="{T['home']}">{T['inicio']}</a> / Blog</div>
   <h1>{T['indice_h1']}</h1>
   <p class="lead">{T['indice_lead']}</p>
 </header>
@@ -385,7 +386,12 @@ def main():
     por_idioma = {L: [a for a in arts if a["fecha"] <= hoy] for L, arts in por_idioma.items()}
     por_slug = {k: a for k, a in por_slug.items() if a["fecha"] <= hoy}
     indices = {L: pagina_indice(L, por_idioma[L])[0] for L in IDIOMAS}
-    entradas = [(f"{BASE}{u}", m, {}) for u, m in PAGINAS_FIJAS]
+    entradas = []
+    for u, m, en in PAGINAS_FIJAS:
+        alt = {"es": f"{BASE}{u}", "en": f"{BASE}{en}"} if en else {}
+        entradas.append((f"{BASE}{u}", m, alt))
+        if en:
+            entradas.append((f"{BASE}{en}", m, alt))
     for L, T in IDIOMAS.items():
         raiz = SITIO / T["prefijo"].strip("/")
         todos = por_idioma[L]

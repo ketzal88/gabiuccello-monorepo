@@ -23,12 +23,7 @@
     ["Should I run ads from the start?", "Run them once you know which content works without paying. Ads amplify what already sells; they don't fix a product or an offer that doesn't convince."],
     ["How do I know if a sale came from Instagram?", "Add UTM parameters to every link you post: bio, stories and ads. Then Google Analytics or your store shows which post each visit and purchase came from."]
   ],
-  "cta": {
-    "titulo": "Want Instagram to actually sell?",
-    "texto": "I run Worker, an ecommerce marketing agency in Argentina that handles content, ads and tracking for brands selling on Instagram. Message me on LinkedIn.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want Instagram to actually sell?", "texto": "I run Worker, an ecommerce marketing agency in Argentina that handles content, ads and tracking for brands selling on Instagram. In a 60-minute 1:1 session you leave with the first changes to make.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-sell-on-instagram"}
 }
 ---
 ## Before you sell on Instagram: check what your country allows

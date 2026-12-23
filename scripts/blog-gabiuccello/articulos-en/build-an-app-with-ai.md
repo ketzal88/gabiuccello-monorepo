@@ -23,12 +23,7 @@
     ["Can I do this with ChatGPT?", "Yes, with Codex, ChatGPT's tool for building software. The requests and the rules are the same. I use Claude because the checks I set up run automatically there, while with Codex some of them have to be triggered by hand."],
     ["How long does it take to have something working?", "It depends on the size. The brand guide, home page and product page of an online store took me one afternoon. An app with users, payments and data takes more rounds of testing and fixing."]
   ],
-  "cta": {
-    "titulo": "Want to see what I build next?",
-    "texto": "I share every build, with the real numbers, on LinkedIn. Connect with me there and send me a message if you are building something with Claude.",
-    "boton": "Connect on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want to build your own app with AI?", "texto": "In a 60-minute 1:1 session we go over what you want to build and you leave with the setup, the tools and the order of the first steps.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=build-an-app-with-ai"}
 }
 ---
 ## What you need to build an app with AI

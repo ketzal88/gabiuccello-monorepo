@@ -23,12 +23,7 @@
     ["Should I choose the Individual or Professional plan?", "Individual charges $0.99 per item sold, Professional a flat $39.99 a month (as of December 2026). At 40 items a month, Individual adds up to $39.60, so from there Professional costs less. Amazon also points to Professional for advanced tools like Sponsored Brands ads and Brand Analytics."],
     ["Can I use FBA with the Individual plan?", "Yes. Amazon says FBA works with either plan. Before you enroll a product, run it through Amazon's Revenue Calculator to compare FBA costs against shipping it yourself."]
   ],
-  "cta": {
-    "titulo": "Thinking about selling on Amazon and on your own store?",
-    "texto": "Send me a message on LinkedIn with what you sell and where you sell it today, and I'll tell you how I'd set up the pricing for each channel.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Thinking about selling on Amazon and on your own store?", "texto": "In a 60-minute 1:1 session we go over what you sell and where you sell it today, and you leave with how to set up pricing for each channel.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-sell-on-amazon"}
 }
 ---
 ## What do you need to sell on Amazon?

@@ -23,12 +23,7 @@
     ["How much do they cost?", "As of December 2026, both have a free plan. Claude Pro and ChatGPT Plus cost USD 20 a month. ChatGPT also has Go at USD 6. The higher plans start at USD 100 on both. Prices change, so check the official pages before paying."],
     ["Should I pay for both?", "If your work mixes building things and producing visuals, it can make sense. I use both, each for its own job. If you have to pick one, pick the one that handles the task you repeat most."]
   ],
-  "cta": {
-    "titulo": "Building something with Claude?",
-    "texto": "Send me a message on LinkedIn with what you want to build and I'll tell you how I would set it up with Claude.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Building something with Claude?", "texto": "In a 60-minute 1:1 session we go over what you want to build and you leave with how I would set it up with Claude.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-vs-chatgpt"}
 }
 ---
 ## Claude vs ChatGPT: plans and prices as of December 2026

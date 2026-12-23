@@ -23,12 +23,7 @@
     ["Can I try Shopify for free?", "Yes. As of December 2026, Shopify offers a 3-day free trial without a credit card, and then $1 a month for the first 3 months on most plans."],
     ["Can I sell on Amazon and Walmart from Shopify?", "Yes. Shopify's own Marketplace Connect app connects Amazon, eBay, Target Plus and Walmart. As of December 2026 the first 50 synced orders a month are free, then it charges 1% per synced order, capped at $99 a month."]
   ],
-  "cta": {
-    "titulo": "Starting a Shopify store or stuck on the first sales?",
-    "texto": "Send me a message on LinkedIn with your store and what you've tried so far, and I'll tell you where I'd put the first marketing dollar.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Starting a Shopify store or stuck on the first sales?", "texto": "In a 60-minute 1:1 session we go over your store and what you've tried so far, and you leave knowing where to put the first marketing dollar.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-sell-on-shopify"}
 }
 ---
 ## What is Shopify?

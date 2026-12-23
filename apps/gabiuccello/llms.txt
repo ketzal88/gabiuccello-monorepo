@@ -27,6 +27,12 @@
 - [Calculadora de descuentos](https://www.gabiuccello.com/herramientas/calculadora-de-descuento/): suma descuentos apilados, muestra el descuento efectivo total y el margen que queda.
 - [Generador de prompts](https://www.gabiuccello.com/herramientas/generador-de-prompts/): arma prompts de marketing para Claude o ChatGPT según tarea, rubro, producto, público y tono.
 
+## Pages in English
+
+- [Home](https://www.gabiuccello.com/en/): who Gabi Uccello is, Worker, products and software built with AI.
+- [1:1 consulting](https://www.gabiuccello.com/en/consulting/): 60-minute strategy session by video call, USD 400, in English or Spanish, with a prioritized action plan, the recording and a written summary within 48 hours.
+- [Free tools](https://www.gabiuccello.com/en/tools/): seven marketing tools that run in the browser, no sign-up: [UTM builder](https://www.gabiuccello.com/en/tools/utm-builder/), [WhatsApp link generator](https://www.gabiuccello.com/en/tools/whatsapp-link-generator/), [QR code generator](https://www.gabiuccello.com/en/tools/qr-code-generator/), [character counter](https://www.gabiuccello.com/en/tools/character-counter/), [ROAS calculator](https://www.gabiuccello.com/en/tools/roas-calculator/), [discount calculator](https://www.gabiuccello.com/en/tools/discount-calculator/) and [prompt generator](https://www.gabiuccello.com/en/tools/prompt-generator/).
+
 ## Blog in English
 
 - [Blog (English)](https://www.gabiuccello.com/en/blog/): the same processes in English.

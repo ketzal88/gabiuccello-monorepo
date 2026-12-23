@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free UTM Builder: Campaign URL Generator · Gabi Uccello</title>
+<meta name="description" content="Free UTM builder: create links with utm_source, utm_medium and utm_campaign for Meta, Google, email or WhatsApp, in lowercase and ready to copy and paste.">
+<link rel="canonical" href="https://www.gabiuccello.com/en/tools/utm-builder/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/tools/utm-builder/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/herramientas/generador-de-utm/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/herramientas/generador-de-utm/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.gabiuccello.com/en/tools/utm-builder/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:title" content="Free UTM Builder: Campaign URL Generator · Gabi Uccello">
+<meta property="og:description" content="Free UTM builder: create links with utm_source, utm_medium and utm_campaign for Meta, Google, email or WhatsApp, in lowercase and ready to copy and paste.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free UTM Builder: Campaign URL Generator · Gabi Uccello">
+<meta name="twitter:description" content="Free UTM builder: create links with utm_source, utm_medium and utm_campaign for Meta, Google, email or WhatsApp, in lowercase and ready to copy and paste.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/gabi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/herramientas/herramientas.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://www.gabiuccello.com/en/tools/utm-builder/#app","name":"UTM Builder","url":"https://www.gabiuccello.com/en/tools/utm-builder/","description":"Builds links with UTM parameters (utm_source, utm_medium, utm_campaign, utm_content and utm_term) in lowercase with no spaces, with presets for Meta, Google, email, WhatsApp and Instagram.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://www.gabiuccello.com/#gabi"},"publisher":{"@id":"https://www.gabiuccello.com/#gabi"}},
+{"@type":"Person","@id":"https://www.gabiuccello.com/#gabi","name":"Gabi Uccello","url":"https://www.gabiuccello.com/en/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gabiuccello.com/en/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://www.gabiuccello.com/en/tools/"},{"@type":"ListItem","position":3,"name":"UTM builder","item":"https://www.gabiuccello.com/en/tools/utm-builder/"}]},
+{"@type":"FAQPage","@id":"https://www.gabiuccello.com/en/tools/utm-builder/#faq","mainEntity":[{"@type":"Question","name":"Which UTM parameters are required?","acceptedAnswer":{"@type":"Answer","text":"For Google Analytics 4 to classify the visit correctly, utm_source, utm_medium and utm_campaign are enough. utm_content and utm_term are optional and help you separate ads or keywords within the same campaign."}},{"@type":"Question","name":"Do I need UTMs in Google Ads?","acceptedAnswer":{"@type":"Answer","text":"If auto-tagging is on and the account is linked to GA4, you don't: the gclid parameter already carries the campaign. UTMs are useful in Google Ads when you send data to another tool that doesn't read gclid."}},{"@type":"Question","name":"Why everything in lowercase?","acceptedAnswer":{"@type":"Answer","text":"Because GA4 is case-sensitive: Facebook and facebook show up as two different sources and the report splits in two. The builder turns everything lowercase and replaces spaces with underscores."}},{"@type":"Question","name":"What if my URL already has parameters?","acceptedAnswer":{"@type":"Answer","text":"The builder lets you know and adds the UTMs with & instead of ?, so it doesn't break the parameters you already had. If the URL has an anchor with #, the UTMs go before the anchor."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/tools/" class="on">Free tools</a>
+        <a href="/herramientas/generador-de-utm/" hreflang="es" lang="es">ES</a>
+        <a class="btn sm" href="/en/consulting/">Book a session</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero">
+  <div class="crumbs"><a href="/en/">Home</a> / <a href="/en/tools/">Free tools</a> / UTM builder</div>
+  <h1>Free UTM builder</h1>
+  <p class="lead">This UTM builder creates your campaign link with utm_source, utm_medium and utm_campaign so Google Analytics knows where every visit comes from. Paste the URL, pick the channel and copy the final link in lowercase with no spaces.</p>
+</header>
+
+<section class="tool">
+  <div class="panel">
+    <div class="chips" role="group" aria-label="Channel presets">
+      <button type="button" data-s="facebook" data-m="paid_social" aria-pressed="false">Meta Ads</button>
+      <button type="button" data-s="google" data-m="cpc" aria-pressed="false">Google Ads</button>
+      <button type="button" data-s="newsletter" data-m="email" aria-pressed="false">Email</button>
+      <button type="button" data-s="whatsapp" data-m="social" aria-pressed="false">WhatsApp</button>
+      <button type="button" data-s="instagram" data-m="social" data-c="bio" aria-pressed="false">Instagram bio</button>
+    </div>
+    <div class="campos">
+      <div class="campo full"><label for="u-url">Destination URL</label><input id="u-url" type="url" inputmode="url" placeholder="https://yourstore.com/product" autocomplete="off"></div>
+      <div class="campo"><label for="u-source">utm_source (source)</label><input id="u-source" placeholder="facebook"><small>Who sends the traffic.</small></div>
+      <div class="campo"><label for="u-medium">utm_medium (medium)</label><input id="u-medium" placeholder="paid_social"><small>The type of channel.</small></div>
+      <div class="campo full"><label for="u-campaign">utm_campaign (campaign)</label><input id="u-campaign" placeholder="black_friday_2026"></div>
+      <div class="campo"><label for="u-content">utm_content (optional)</label><input id="u-content" placeholder="video_testimonial"><small>To tell ads apart.</small></div>
+      <div class="campo"><label for="u-term">utm_term (optional)</label><input id="u-term" placeholder="running_shoes"><small>Keyword or audience.</small></div>
+    </div>
+    <p class="aviso" id="u-aviso" role="status"></p>
+    <div class="salida"><div class="lbl">Your UTM link</div><output id="u-out" class="url">Enter the URL and at least utm_source.</output></div>
+    <div class="acciones"><button class="btn" type="button" id="u-copiar">Copy link</button><button class="btn ghost" type="button" id="u-limpiar">Clear</button></div>
+  </div>
+</section>
+
+<section class="ia" data-herramienta="utm-builder">
+  <div class="caja">
+    <div class="kicker">Do it with AI</div>
+    <h2>Your UTM naming convention, built by Claude</h2>
+    <p>A prompt for Claude or ChatGPT to put together a full naming convention for your campaigns, so nobody on the team makes up new names every month.</p>
+    <div class="prompt"><pre>Act as a digital marketing analyst with experience in Google Analytics 4.
+
+I need a UTM naming convention for [BRAND NAME], which sells [PRODUCT OR SERVICE] in [COUNTRY].
+Today I run campaigns on these channels: [CHANNELS, FOR EXAMPLE META ADS, GOOGLE ADS, EMAIL, WHATSAPP, INFLUENCERS].
+The campaigns I have planned for the next 3 months are: [LIST OF CAMPAIGNS OR SALES EVENTS].
+
+Build me:
+1. A table with utm_source and utm_medium for each channel, chosen so GA4 puts them in the right default channel group (Paid Social, Paid Search, Email, Organic Social). Tell me which channel each combination lands in.
+2. A rule for utm_campaign with a fixed format (for example goal_product_month_year) and 5 examples using my real campaigns.
+3. A rule for utm_content that lets me tell creatives and formats apart within the same campaign.
+4. Three common mistakes that split reports (capital letters, spaces, synonyms) and how to avoid them.
+
+Everything in lowercase, no accents and with underscores instead of spaces. Answer in a table I can paste into a spreadsheet shared with the team.</pre></div>
+    <button class="btn" type="button" data-copiar-prompt>Copy prompt</button>
+    <form class="suscribir" hidden>
+      <div class="linea"><input type="email" required maxlength="320" placeholder="you@email.com" aria-label="Your email" autocomplete="email"><button class="btn" type="submit">Show and copy the prompt</button></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="consent">I'll add you to my email list. Unsubscribe anytime.</p>
+    </form>
+    <p class="estado" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<article class="post">
+  <div class="guia">
+<h2>How to use it</h2>
+    <p>Paste the URL of the page you want to send people to: the home page, a product or a landing page. Then tap the preset for the channel where you'll publish the link. The preset fills in utm_source and utm_medium with values Google Analytics 4 recognizes, so the visit lands in the right channel (Paid Social, Paid Search, Email or Organic Social) and not in "Unassigned".</p>
+    <p>Type the campaign name in utm_campaign. If you're going to test several ads within the same campaign, use utm_content to tell them apart: a video, a carousel, a static image. utm_term is for the search keyword or for the audience name in Meta.</p>
+    <p>As you type, the builder turns everything lowercase and replaces spaces with underscores. If the URL already has parameters (for example ?color=red), it lets you know and adds the UTMs with &amp; so the link doesn't break. When the link is ready, tap "Copy link" and paste it into the ad, the email or your bio.</p>
+    <h2>What it's for</h2>
+    <p>Without UTMs, GA4 guesses where each visit comes from, and it guesses wrong: email traffic shows up as direct, WhatsApp traffic as referral and an influencer's traffic gets lost. With UTMs you see how many sales each campaign brought in and you can compare channels by the same standard.</p>
+    <p>The rule that saves the most money is consistency. "Facebook", "facebook" and "fb" are three different sources for Analytics, and the report splits into three. That's why it pays to define a convention once, write it down and always use the same builder. If you want to know how much you can pay for each sale those campaigns bring in, go on to the <a href="/en/tools/roas-calculator/">break-even ROAS calculator</a>.</p>
+    <p>A note on Google Ads: if you have auto-tagging turned on, the gclid parameter already passes the campaign to GA4 and you don't need UTMs. For Meta, email, WhatsApp, your Instagram bio, printed QR codes and media deals, you always need them.</p>
+  </div>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details><summary>Which UTM parameters are required?</summary><p>For Google Analytics 4 to classify the visit correctly, utm_source, utm_medium and utm_campaign are enough. utm_content and utm_term are optional and help you separate ads or keywords within the same campaign.</p></details>
+    <details><summary>Do I need UTMs in Google Ads?</summary><p>If auto-tagging is on and the account is linked to GA4, you don't: the gclid parameter already carries the campaign. UTMs are useful in Google Ads when you send data to another tool that doesn't read gclid.</p></details>
+    <details><summary>Why everything in lowercase?</summary><p>Because GA4 is case-sensitive: Facebook and facebook show up as two different sources and the report splits in two. The builder turns everything lowercase and replaces spaces with underscores.</p></details>
+    <details><summary>What if my URL already has parameters?</summary><p>The builder lets you know and adds the UTMs with &amp; instead of ?, so it doesn't break the parameters you already had. If the URL has an anchor with #, the UTMs go before the anchor.</p></details>
+  </div>
+  <div class="cta-post">
+    <h3>Your campaigns track, but do they sell?</h3>
+    <p>In a 60-minute 1:1 session we review your tracking and your campaigns, and you leave with an action plan in order.</p>
+    <a class="btn shine" href="/en/consulting/">See the consulting session <span class="arr">→</span></a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <nav>
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/tools/">Free tools</a>
+        <a href="/herramientas/generador-de-utm/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/gu.js"></script>
+<script src="/herramientas/herramientas.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var campos = ["source", "medium", "campaign", "content", "term"];
+  var limpio = function (v) { return v.trim().toLowerCase().replace(/\s+/g, "_"); };
+  var link = "";
+
+  function armar() {
+    var url = $("u-url").value.trim(), aviso = [];
+    link = "";
+    if (!url || !$("u-source").value.trim()) { $("u-out").textContent = "Enter the URL and at least utm_source."; $("u-aviso").textContent = ""; return; }
+    if (!/^https?:\/\//i.test(url)) { url = "https://" + url; aviso.push("Added https:// to the front."); }
+    var hash = "", i = url.indexOf("#");
+    if (i >= 0) { hash = url.slice(i); url = url.slice(0, i); }
+    var params = campos.map(function (c) {
+      var v = limpio($("u-" + c).value);
+      return v ? "utm_" + c + "=" + encodeURIComponent(v) : "";
+    }).filter(Boolean).join("&");
+    var sep = "?";
+    if (url.indexOf("?") >= 0) { sep = /[?&]$/.test(url) ? "" : "&"; aviso.push("Your URL already had parameters, so the UTMs were added with &."); }
+    if (!$("u-campaign").value.trim()) aviso.push("utm_campaign is missing: without it GA4 won't show you the campaign.");
+    link = url + sep + params + hash;
+    $("u-out").textContent = link;
+    $("u-aviso").textContent = aviso.join(" ");
+  }
+
+  document.querySelectorAll(".tool input").forEach(function (el) {
+    el.addEventListener("input", armar);
+    if (el.id !== "u-url") el.addEventListener("blur", function () { el.value = limpio(el.value); armar(); });
+  });
+  document.querySelectorAll(".chips button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".chips button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      $("u-source").value = b.dataset.s;
+      $("u-medium").value = b.dataset.m;
+      if (b.dataset.c) $("u-content").value = b.dataset.c;
+      armar();
+    });
+  });
+  $("u-copiar").addEventListener("click", function () { if (link) GU.copiar(link, this); });
+  $("u-limpiar").addEventListener("click", function () {
+    document.querySelectorAll(".tool input").forEach(function (el) { el.value = ""; });
+    document.querySelectorAll(".chips button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+    armar();
+  });
+})();
+</script>
+</body>
+</html>

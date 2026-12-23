@@ -23,12 +23,7 @@
     ["Is AI automation worth it for a very small team?", "Yes, often more than for a large company. In a small team every repetitive hour comes out of someone who also sells, answers customers or buys stock. One well-chosen automation shows up within the week."],
     ["What shouldn't I automate?", "Anything that moves money without review, talks to customers without anyone reading it first, or handles personal data without clear rules. Those tasks can have AI inside, but a person has the final say."]
   ],
-  "cta": {
-    "titulo": "Not sure what to automate first?",
-    "texto": "Send me a message on LinkedIn with the tasks that eat your team's week and I'll tell you which one I would automate first.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Not sure what to automate first?", "texto": "In a 60-minute 1:1 session we list the tasks that eat your team's week and you leave with the first one to automate and how to do it.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=ai-automation-for-small-business"}
 }
 ---
 ## What AI automation for small business actually means

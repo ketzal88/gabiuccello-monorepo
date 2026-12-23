@@ -23,12 +23,7 @@
     ["What's the difference between Claude Code and the Claude chat?", "The chat answers with what you paste into it. Claude Code works on your project's files, runs commands, tests what it builds and reads standing instructions from a CLAUDE.md file at the start of every session."],
     ["Is it only for developers?", "No. Requests are written in plain language. I use it to build software and also to run a marketing agency: reports, drafts and checks on the ad accounts."]
   ],
-  "cta": {
-    "titulo": "Starting out with Claude Code?",
-    "texto": "Connect with me on LinkedIn. I share how I build software and run my agency with Claude, and I answer questions there.",
-    "boton": "Connect on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Starting out with Claude Code?", "texto": "In a 60-minute 1:1 session we set up how you'll use Claude Code for what you want to build, and you leave with the first steps in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-claude-code"}
 }
 ---
 ## What is Claude Code

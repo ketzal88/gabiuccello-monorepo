@@ -23,12 +23,7 @@
     ["Do I need to know how to code to use either one?", "No. Both work from plain-language requests. What you do need are written rules: what to test before delivering, what not to touch and what to ask before acting."],
     ["Does what I set up for one work with the other?", "Mostly, yes. Codex reads AGENTS.md files before doing any work, and Claude Code's docs say it can read an existing AGENTS.md in place of a CLAUDE.md. Rules written in plain language carry over."]
   ],
-  "cta": {
-    "titulo": "Building with AI and want a second opinion?",
-    "texto": "Send me a message on LinkedIn with what you're trying to build and which tool you're leaning toward, and I'll tell you how I would set it up.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Building with AI and want a second opinion?", "texto": "In a 60-minute 1:1 session we go over what you're building and which tool you're leaning toward, and you leave with how I would set it up.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-code-vs-codex"}
 }
 ---
 ## What each one is

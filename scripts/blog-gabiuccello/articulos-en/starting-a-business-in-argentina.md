@@ -23,12 +23,7 @@
     ["How often do I need to recategorize?", "According to ARCA, monotributo recategorization happens twice a year, in February and August."],
     ["How much money do I need to start?", "It depends on the business. What works for any business is validating before you buy stock or pay for ads: check whether people search for what you sell and work out how much you keep per sale."]
   ],
-  "cta": {
-    "titulo": "Building something in Argentina?",
-    "texto": "I run a digital marketing agency in Argentina and I'm taking an online store from 0 to 100 sales in public. Connect with me on LinkedIn and ask anything.",
-    "boton": "Connect on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Building something in Argentina?", "texto": "I run a digital marketing agency in Argentina and I'm taking an online store from 0 to 100 sales in public. In a 60-minute 1:1 session you leave with a plan for your first steps.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=starting-a-business-in-argentina"}
 }
 ---
 ## Monotributo or general regime: registering a business in Argentina

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Counter Online, with a Google Ads (RSA) Mode</title>
+<meta name="description" content="Free character counter: characters with and without spaces, words, and a Google Ads mode with 15 headlines, 4 descriptions and 2 paths checked against limits.">
+<link rel="canonical" href="https://www.gabiuccello.com/en/tools/character-counter/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/tools/character-counter/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/herramientas/contador-de-caracteres/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/herramientas/contador-de-caracteres/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.gabiuccello.com/en/tools/character-counter/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:title" content="Character Counter Online, with a Google Ads (RSA) Mode">
+<meta property="og:description" content="Free character counter: characters with and without spaces, words, and a Google Ads mode with 15 headlines, 4 descriptions and 2 paths checked against limits.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Character Counter Online, with a Google Ads (RSA) Mode">
+<meta name="twitter:description" content="Free character counter: characters with and without spaces, words, and a Google Ads mode with 15 headlines, 4 descriptions and 2 paths checked against limits.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/gabi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/herramientas/herramientas.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://www.gabiuccello.com/en/tools/character-counter/#app","name":"Character Counter","url":"https://www.gabiuccello.com/en/tools/character-counter/","description":"Counts characters with and without spaces and words, and checks Google Ads responsive search ad limits: 15 headlines of 30, 4 descriptions of 90 and 2 paths of 15.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://www.gabiuccello.com/#gabi"},"publisher":{"@id":"https://www.gabiuccello.com/#gabi"}},
+{"@type":"Person","@id":"https://www.gabiuccello.com/#gabi","name":"Gabi Uccello","url":"https://www.gabiuccello.com/en/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gabiuccello.com/en/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://www.gabiuccello.com/en/tools/"},{"@type":"ListItem","position":3,"name":"Character counter","item":"https://www.gabiuccello.com/en/tools/character-counter/"}]},
+{"@type":"FAQPage","@id":"https://www.gabiuccello.com/en/tools/character-counter/#faq","mainEntity":[{"@type":"Question","name":"Do spaces count as characters?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Google Ads, on Instagram and in almost every form with a limit, a space counts as one more character. That's why the counter shows both numbers: with spaces and without."}},{"@type":"Question","name":"How many characters can a Google Ads headline have?","acceptedAnswer":{"@type":"Answer","text":"In a responsive search ad each headline allows up to 30 characters, each description up to 90 and each display URL path up to 15. You can add up to 15 headlines and 4 descriptions."}},{"@type":"Question","name":"Does an emoji count as one character?","acceptedAnswer":{"@type":"Answer","text":"This counter counts each simple emoji as one character. Some compound emojis, like flags or families, are made of several characters and can count as more than one. Google Ads also doesn't accept emojis in ad text."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/tools/" class="on">Free tools</a>
+        <a href="/herramientas/contador-de-caracteres/" hreflang="es" lang="es">ES</a>
+        <a class="btn sm" href="/en/consulting/">Book a session</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero">
+  <div class="crumbs"><a href="/en/">Home</a> / <a href="/en/tools/">Free tools</a> / Character counter</div>
+  <h1>Online character counter</h1>
+  <p class="lead">This character counter tells you how many characters, with and without spaces, and how many words your text has. It also has a Google Ads mode that turns red any headline, description or path that goes over the limit.</p>
+</header>
+
+<section class="tool">
+  <div class="panel">
+    <div class="chips" role="group" aria-label="Mode">
+      <button type="button" data-modo="libre" aria-pressed="true">Free text</button>
+      <button type="button" data-modo="rsa" aria-pressed="false">Google ad (RSA)</button>
+    </div>
+    <div id="m-libre">
+      <div class="campo"><label for="c-txt">Your text</label><textarea id="c-txt" style="min-height:180px" placeholder="Paste or type your text here"></textarea></div>
+      <div class="resultados">
+        <div class="res"><small>Characters</small><b id="c-car">0</b></div>
+        <div class="res"><small>Without spaces</small><b id="c-sin">0</b></div>
+        <div class="res"><small>Words</small><b id="c-pal">0</b></div>
+      </div>
+    </div>
+    <div id="m-rsa" hidden>
+      <div class="grupo"><h3>Headlines (up to 30 characters)</h3><div class="campos" id="r-tit"></div></div>
+      <div class="grupo"><h3>Descriptions (up to 90 characters)</h3><div class="campos" id="r-desc"></div></div>
+      <div class="grupo"><h3>Display URL paths (up to 15 characters)</h3><div class="campos" id="r-ruta"></div></div>
+      <p class="aviso" id="r-aviso" role="status"></p>
+      <div class="acciones"><button class="btn" type="button" id="r-copiar">Copy all</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="ia" data-herramienta="character-counter">
+  <div class="caja">
+    <div class="kicker">Do it with AI</div>
+    <h2>15 headlines and 4 descriptions, written by Claude</h2>
+    <p>A prompt for Claude or ChatGPT to write a complete Google ad within the limits, which you then check here.</p>
+    <div class="prompt"><pre>Act as a Google Ads copywriter with experience in responsive search ads (RSA) for the US market.
+
+Product or service: [WHAT YOU SELL]
+Landing page: [URL]
+Main keyword: [KEYWORD]
+Real differentiators: [FREE SHIPPING, FREE RETURNS, YEARS IN BUSINESS, WARRANTY, WHATEVER APPLIES]
+Current price or offer: [PRICE OR OFFER, OR "NONE"]
+
+Write a complete ad:
+- 15 headlines of up to 30 characters each. At least 3 with the keyword, 3 with differentiators, 2 with a call to action and 2 with the brand.
+- 4 descriptions of up to 90 characters, each with a different benefit and a call to action.
+- 2 paths of up to 15 characters for the display URL.
+
+Rules: plain American English, no emojis, no exclamation points in headlines, no all caps and no made-up facts I didn't give you. Next to each text, put its character count in parentheses, counting spaces. If any text goes over the limit, rewrite it before you answer.</pre></div>
+    <button class="btn" type="button" data-copiar-prompt>Copy prompt</button>
+    <form class="suscribir" hidden>
+      <div class="linea"><input type="email" required maxlength="320" placeholder="you@email.com" aria-label="Your email" autocomplete="email"><button class="btn" type="submit">Show and copy the prompt</button></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="consent">I'll add you to my email list. Unsubscribe anytime.</p>
+    </form>
+    <p class="estado" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<article class="post">
+  <div class="guia">
+<h2>How to use it</h2>
+    <p>In "Free text" mode, paste or type any text and you'll see three numbers that update as you go: characters counting spaces, characters without spaces and word count. It works for meta descriptions, bios, email subject lines, text messages or any field with a limit.</p>
+    <p>The "Google ad (RSA)" mode is built for writing a complete responsive search ad. You get 15 fields for headlines of up to 30 characters, 4 for descriptions of up to 90 and 2 for the display URL paths, of up to 15. Each field shows its count and turns red as soon as it goes over the limit, so you can fix it before uploading to Google Ads. When you're done, "Copy all" gives you the texts grouped by type, ready to paste into a spreadsheet or send for review.</p>
+    <p>The count treats every accented letter and every simple emoji as one character, the way a person sees it. Nothing is stored: the text stays in your browser.</p>
+    <h2>What it's for</h2>
+    <p>Google Ads cuts off or rejects texts that go over the limit, and the platform's editor doesn't let you see all the fields together. Writing the ad here first lets you compare headlines side by side, catch repeats and arrive with all 15 headlines and 4 descriptions done. Google recommends filling every field because that gives it more combinations to test.</p>
+    <p>A good RSA mixes headlines with the keyword, with specific differentiators (shipping, returns, warranty) and with a call to action. If you don't know where to start, the prompt above gives you a first draft that you then adjust in the counter.</p>
+  </div>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details><summary>Do spaces count as characters?</summary><p>Yes. In Google Ads, on Instagram and in almost every form with a limit, a space counts as one more character. That's why the counter shows both numbers: with spaces and without.</p></details>
+    <details><summary>How many characters can a Google Ads headline have?</summary><p>In a responsive search ad each headline allows up to 30 characters, each description up to 90 and each display URL path up to 15. You can add up to 15 headlines and 4 descriptions.</p></details>
+    <details><summary>Does an emoji count as one character?</summary><p>This counter counts each simple emoji as one character. Some compound emojis, like flags or families, are made of several characters and can count as more than one. Google Ads also doesn't accept emojis in ad text.</p></details>
+  </div>
+  <div class="cta-post">
+    <h3>Want a second look at your Google campaigns?</h3>
+    <p>In a 60-minute 1:1 session we go over your ads and your keywords, and you leave with an action plan in order.</p>
+    <a class="btn shine" href="/en/consulting/">See the consulting session <span class="arr">→</span></a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <nav>
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/tools/">Free tools</a>
+        <a href="/herramientas/contador-de-caracteres/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/gu.js"></script>
+<script src="/herramientas/herramientas.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var largo = function (s) { return [...s].length; };
+
+  function libre() {
+    var t = $("c-txt").value;
+    $("c-car").textContent = largo(t);
+    $("c-sin").textContent = largo(t.replace(/\s/g, ""));
+    $("c-pal").textContent = t.trim() ? t.trim().split(/\s+/).length : 0;
+  }
+  $("c-txt").addEventListener("input", libre);
+
+  var grupos = [["r-tit", "Headline", 15, 30, "Headlines"], ["r-desc", "Description", 4, 90, "Descriptions"], ["r-ruta", "Path", 2, 15, "Paths"]];
+  grupos.forEach(function (g) {
+    var cont = $(g[0]);
+    for (var i = 1; i <= g[2]; i++) {
+      var id = g[0] + "-" + i, d = document.createElement("div");
+      d.className = "campo" + (g[3] === 90 ? " full" : "");
+      d.innerHTML = '<label for="' + id + '">' + g[1] + " " + i + ' <span class="cnt">0/' + g[3] + '</span></label><input id="' + id + '" data-max="' + g[3] + '" autocomplete="off">';
+      cont.appendChild(d);
+    }
+  });
+
+  function rsa() {
+    var pasados = 0;
+    document.querySelectorAll("#m-rsa input").forEach(function (el) {
+      var n = largo(el.value), max = +el.dataset.max, campo = el.parentNode;
+      campo.querySelector(".cnt").textContent = n + "/" + max;
+      campo.classList.toggle("pasado", n > max);
+      if (n > max) pasados++;
+    });
+    $("r-aviso").textContent = pasados ? pasados + (pasados === 1 ? " field is" : " fields are") + " over the limit." : "";
+  }
+  document.querySelectorAll("#m-rsa input").forEach(function (el) { el.addEventListener("input", rsa); });
+
+  $("r-copiar").addEventListener("click", function () {
+    var out = grupos.map(function (g) {
+      var vals = [];
+      document.querySelectorAll("#" + g[0] + " input").forEach(function (el) { if (el.value.trim()) vals.push(el.value.trim() + " (" + largo(el.value.trim()) + ")"); });
+      return g[4] + ":\n" + (vals.join("\n") || "(empty)");
+    }).join("\n\n");
+    GU.copiar(out, this);
+  });
+
+  document.querySelectorAll("[data-modo]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-modo]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      $("m-libre").hidden = b.dataset.modo !== "libre";
+      $("m-rsa").hidden = b.dataset.modo !== "rsa";
+    });
+  });
+})();
+</script>
+</body>
+</html>

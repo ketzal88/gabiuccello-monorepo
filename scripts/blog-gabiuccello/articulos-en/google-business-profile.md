@@ -23,12 +23,7 @@
     ["Can I have a profile if I serve customers at their location and have no storefront?", "Yes. Google's guidelines cover service-area businesses: you set a service area and hide your address from customers."],
     ["Can I offer a discount in exchange for a review?", "No. Google's content policy prohibits offering money, discounts or free products for reviews, and also asking only happy customers for positive reviews."]
   ],
-  "cta": {
-    "titulo": "Want help getting found nearby?",
-    "texto": "Send me a message on LinkedIn with a link to your profile and I'll tell you the first thing I would fix.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want help getting found nearby?", "texto": "In a 60-minute 1:1 session we review your profile and your local search, and you leave with the first things to fix, in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=google-business-profile"}
 }
 ---
 ## What is a Google Business Profile?

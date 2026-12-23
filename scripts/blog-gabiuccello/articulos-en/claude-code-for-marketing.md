@@ -23,12 +23,7 @@
     ["Does it work if I can't code?", "Yes. Everything I describe is set up with plain-language requests. Knowing how to code helps you understand what happens behind the scenes, but the important rules, like not making up metrics or asking before spending money, are written in plain language."],
     ["Does it replace the agency team?", "No. Worker has more than 20 people. Claude takes the repetitive part: finding data, drafting, counting characters, logging what was done. The judgment about what to recommend to a client stays with the team."]
   ],
-  "cta": {
-    "titulo": "Want to set up something like this in your business?",
-    "texto": "Send me a message on LinkedIn with what your team does today and I'll tell you which processes I would move to Claude first.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want to set up something like this in your business?", "texto": "In a 60-minute 1:1 session we look at what your team does today and you leave knowing which processes to move to Claude first.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-code-for-marketing"}
 }
 ---
 ## Why I use Claude Code for marketing instead of the chat

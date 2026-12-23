@@ -24,12 +24,7 @@
     ["Can I advertise on Instagram without a Facebook page?", "You can boost posts from your Instagram professional profile. Ads Manager needs a Meta ad account, and it's cleanest to have your Instagram account connected to your business portfolio."],
     ["What is CPM?", "Cost per 1,000 impressions. Divide what you spent by impressions and multiply by 1,000. It's useful to compare how much it costs to reach people, but it doesn't tell you whether you sold anything."]
   ],
-  "cta": {
-    "titulo": "Spending on ads and not sure they sell?",
-    "texto": "Send me a message on LinkedIn with what you're running and I'll tell you the first thing I would check.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Spending on ads and not sure they sell?", "texto": "In a 60-minute 1:1 session we review what you're running and you leave with the first thing to check and what to change.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=instagram-ads-cost"}
 }
 ---
 ## Where do you buy Instagram ads?

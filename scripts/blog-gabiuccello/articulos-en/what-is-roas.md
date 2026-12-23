@@ -24,12 +24,7 @@
     ["What's the difference between ROAS and ROI?", "ROAS compares revenue with ad spend. ROI compares profit with everything it cost to get it: product, shipping, payment fees, salaries and tools. A campaign can have a good ROAS and a negative ROI."],
     ["What should I do if my ROAS is below break-even?", "First find where it breaks: cost per click, conversion rate or average order value. If the problem is the margin, no campaign tweak will fix it. You have to look at price, product cost, shipping or bundles that raise the order value."]
   ],
-  "cta": {
-    "titulo": "Want a second look at your ROAS?",
-    "texto": "Send me a message on LinkedIn with your margin and your current ROAS, and I'll tell you where I'd set the break-even line and what I'd check first.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want a second look at your ROAS?", "texto": "In a 60-minute 1:1 session we look at your margin and your current ROAS, and you leave with your break-even line and what to check first.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-roas"}
 }
 ---
 ## What is ROAS?

@@ -23,12 +23,7 @@
     ["How long until I see results?", "The first weeks go into fixing tracking and launching the first tests. Be wary of anyone who guarantees a number for month one without having seen your accounts."],
     ["Should I pick an agency that uses AI?", "Yes, if they use it to work faster and with more data, and a person still decides what happens with your money. Ask what the AI does and what the team reviews."]
   ],
-  "cta": {
-    "titulo": "Want a second opinion on an agency?",
-    "texto": "I run Worker and build the AI tools we use with clients. Send me a message on LinkedIn with what you're evaluating and I'll tell you what I'd ask.",
-    "boton": "Message me on LinkedIn",
-    "url": "https://www.linkedin.com/in/gabrieluccello/"
-  }
+  "cta": {"titulo": "Want a second opinion on an agency?", "texto": "I run Worker and build the AI tools we use with clients. In a 60-minute 1:1 session we go over what you're evaluating and you leave with the questions I'd ask each agency.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=how-to-choose-a-digital-marketing-agency"}
 }
 ---
 ## What to ask a digital marketing agency before you hire it
