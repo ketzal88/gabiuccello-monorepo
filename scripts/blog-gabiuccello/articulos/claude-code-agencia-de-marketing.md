@@ -1,6 +1,7 @@
 ---
 {
   "slug": "claude-code-agencia-de-marketing",
+  "par": "claude-code-for-marketing",
   "fecha": "2026-12-22",
   "orden": 2,
   "minutos": 8,
@@ -82,4 +83,4 @@ Hay tres cosas que Claude no hace sin una persona:
 
 Además, ningún dato personal de los clientes de nuestros clientes (nombres, teléfonos, mails) entra en las notas ni en las respuestas.
 
-Este mismo sistema es el que uso para construir software sin escribir código. Lo cuento en [cómo crear una app con Claude sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). El resto de los procesos está en [el blog](/blog/).
+Este mismo sistema es el que uso para construir software sin escribir código. Lo cuento en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). El resto de los procesos está en [el blog](/blog/).

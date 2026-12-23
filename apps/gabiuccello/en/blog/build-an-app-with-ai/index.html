@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Build an App with AI Without Coding (Using Claude)</title>
+<meta name="description" content="What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.">
+<meta name="author" content="Gabi Uccello">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.gabiuccello.com/en/blog/build-an-app-with-ai/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/blog/build-an-app-with-ai/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gabiuccello.com/en/blog/build-an-app-with-ai/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Build an App with AI Without Coding (Using Claude)">
+<meta property="og:description" content="What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="https://www.gabiuccello.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Build an App with AI Without Coding (Using Claude)">
+<meta name="twitter:description" content="What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Gabi Uccello&#x27;s Blog" href="https://www.gabiuccello.com/en/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/en/blog/build-an-app-with-ai/#post", "headline": "How to build an app with AI without coding", "description": "What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.", "url": "https://www.gabiuccello.com/en/blog/build-an-app-with-ai/", "mainEntityOfPage": "https://www.gabiuccello.com/en/blog/build-an-app-with-ai/", "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "build an app with ai", "articleSection": "Building with AI", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Founder of Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/en/blog/#blog", "name": "Gabi Uccello's Blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to build an app with AI without coding", "item": "https://www.gabiuccello.com/en/blog/build-an-app-with-ai/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/en/blog/build-an-app-with-ai/#faq", "mainEntity": [{"@type": "Question", "name": "Do I need to know how to code to build an app with AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. You describe what you want in plain language and Claude writes the code. What you do need is a clear problem to solve and the habit of checking the result like a user would: click every button, enter real data and confirm it does what you asked."}}, {"@type": "Question", "name": "What do I need to get started?", "acceptedAnswer": {"@type": "Answer", "text": "Claude on the Pro plan or higher, the Claude desktop app, a free GitHub account to store the code and a Mac or Windows computer. That is enough to build and publish a first app."}}, {"@type": "Question", "name": "Can I do this with ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Codex, ChatGPT's tool for building software. The requests and the rules are the same. I use Claude because the checks I set up run automatically there, while with Codex some of them have to be triggered by hand."}}, {"@type": "Question", "name": "How long does it take to have something working?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size. The brand guide, home page and product page of an online store took me one afternoon. An app with users, payments and data takes more rounds of testing and fixing."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        
+        <a href="/en/blog/" class="on">Blog</a>
+        <a href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/" hreflang="es" lang="es">Español</a>
+        <a class="btn sm" href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero art">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/en/blog/">Blog</a> / Building with AI</div>
+  <h1>How to build an app with AI without coding</h1>
+  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>By <b>Gabi Uccello</b> · December 22, 2026 · 7 min read</span></div>
+</header>
+
+<article class="post">
+  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">Yes, you can build an app with AI without knowing how to code. I do it with Claude: you install the Claude app, describe what you want the app to do, and Claude writes the code, tests it and publishes it. What you bring is judgment: what problem it solves, who it is for and how you can tell it works. This guide is the process I use every day.</p>
+  <div class="corto"><div class="kicker">In short</div><ul><li>You need Claude on the Pro plan or higher, a free GitHub account and a Mac or Windows computer.</li><li>You don&#x27;t write code: you describe what you want the way you would explain it to a person.</li><li>The risk isn&#x27;t that Claude can&#x27;t code. It&#x27;s that it calls something done without testing it.</li><li>Start with a small app that you will use yourself first.</li></ul></div>
+<h2>What you need to build an app with AI</h2>
+<p>The list is short, and most of it is free or you already have it:</p>
+<ul>
+<li><strong>Claude on the Pro plan or higher.</strong> Current plans and prices are on the <a href="https://claude.com/pricing" target="_blank" rel="noopener">>official Claude pricing page</a>.</li>
+<li><strong>The Claude desktop app</strong>, for Mac or Windows. Download it from <a href="https://claude.ai/download" target="_blank" rel="noopener">>claude.ai/download</a>. You work from there without opening a terminal.</li>
+<li><strong>A free GitHub account.</strong> It's where your app's code and the history of every change are stored. If something breaks, you go back to the previous version. GitHub has an <a href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github" target="_blank" rel="noopener">>official guide to creating an account</a>.</li>
+<li><strong>A small, concrete idea.</strong> "An app to track my monthly expenses" works better than "an app like Amazon".</li>
+</ul>
+<p>The tool that writes and tests the code is <a href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">>Claude Code</a>. It reads your project files, changes them, runs tests and shows you the result.</p>
+<h2>Step by step: build an app with AI from scratch</h2>
+<h3>1. Write the request the way you would explain it to a person</h3>
+<p>You don't need technical vocabulary. The request that started the app for my book was this:</p>
+<blockquote>
+<p>An app for the book: 7 steps, goals and a 180-day log.</p>
+</blockquote>
+<p>That app is live today at <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">>libro.gabiuccello.com</a>. What matters in the request is the what and the who, not the how.</p>
+<h3>2. Ask for the plan before it builds anything</h3>
+<p>Before it writes a single line, ask Claude to tell you what it is going to do: which screens, what data it stores, where it gets published. It's the cheapest moment to change your mind. Changing an idea in the plan costs one message; changing it once the app is built costs an afternoon.</p>
+<h3>3. Have it test before showing you</h3>
+<p>This is the step that separates an app that works from one that only looks like it works. In every request, include how to test it. A real example from an online store:</p>
+<blockquote>
+<p>Show how much they save if they buy more units, and test that the cart charges that price.</p>
+</blockquote>
+<p>Claude didn't just add the discount: it tested it in the real checkout and showed me the result.</p>
+<h3>4. Publish it and use it yourself first</h3>
+<p>Once it works, Claude publishes it and gives you a link. Use it for a few days before showing it to anyone. The bugs you find in a week are the ones your users would find on day one.</p>
+<h2>Where it breaks (and how I prevent it)</h2>
+<p>Claude codes well. Problems show up in three places, and all three are solved with rules, not with coding skills:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What happens</th>
+<th>The rule that prevents it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calls something done without testing</td>
+<td>It says "done" and the button does nothing</td>
+<td>Nothing is done without a test that shows it working</td>
+</tr>
+<tr>
+<td>Exposes keys</td>
+<td>A password for one of your accounts ends up in published code</td>
+<td>Keys never go in the code or in the chat</td>
+</tr>
+<tr>
+<td>Repeats mistakes</td>
+<td>It fixes something and breaks it again a week later</td>
+<td>Every fixed mistake is written into a memory it reads before working</td>
+</tr>
+</tbody>
+</table>
+<p>With rules like these, Claude also flags things that don't add up. While setting up the promotions for an online store, it pointed out on its own that the bank transfer discount stacked on top of the volume discount: up to 32% off in the worst case. With that warning we ran the numbers for the whole catalog before opening, instead of finding out with the first sale.</p>
+<h2>What you can build</h2>
+<p>I built all of this by asking Claude:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Real example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website</td>
+<td>This site, gabiuccello.com</td>
+</tr>
+<tr>
+<td>App</td>
+<td>The app for my book, with goals and a 180-day log</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Setting up an online store on Tiendanube from the browser</td>
+</tr>
+<tr>
+<td>Internal software</td>
+<td>Worker Brain, the system my agency uses for metrics, alerts and reports</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern repeats: a request in plain language, a plan, a test and a release. Only the size changes.</p>
+<h2>Claude or ChatGPT for building</h2>
+<p>Both work. With ChatGPT you build from Codex, and the requests and rules are the same. I use Claude because the checks run on their own there: testing before delivery, blocking keys and the memory of past mistakes. Whatever you build can later use ChatGPT, Gemini or any model you want inside it.</p>
+<p>If you want to see how I use Claude day to day in an agency, I wrote about <a href="/en/blog/claude-code-for-marketing/">Claude Code for marketing and how I run my agency with it</a>. The rest of the processes are on <a href="/en/blog/">the blog</a>.</p>
+  <h2>FAQ</h2>
+  <div class="faq"><details><summary>Do I need to know how to code to build an app with AI?</summary><p>No. You describe what you want in plain language and Claude writes the code. What you do need is a clear problem to solve and the habit of checking the result like a user would: click every button, enter real data and confirm it does what you asked.</p></details><details><summary>What do I need to get started?</summary><p>Claude on the Pro plan or higher, the Claude desktop app, a free GitHub account to store the code and a Mac or Windows computer. That is enough to build and publish a first app.</p></details><details><summary>Can I do this with ChatGPT?</summary><p>Yes, with Codex, ChatGPT&#x27;s tool for building software. The requests and the rules are the same. I use Claude because the checks I set up run automatically there, while with Codex some of them have to be triggered by hand.</p></details><details><summary>How long does it take to have something working?</summary><p>It depends on the size. The brand guide, home page and product page of an online store took me one afternoon. An app with users, payments and data takes more rounds of testing and fixing.</p></details></div>
+  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript developer and now build the agency's software with Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+  <div class="cta-post"><h3>Want to see what I build next?</h3><p>I share every build, with the real numbers, on LinkedIn. Connect with me there and send me a message if you are building something with Claude.</p><a class="btn" href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">Connect on LinkedIn <span class="arr">→</span></a></div>
+</article>
+
+<section class="related" style="padding-top:0">
+  <h2>Keep reading</h2>
+  <div class="plist"><a class="pcard" href="/en/blog/claude-code-for-marketing/"><div class="kicker">AI in the agency</div><h3>Claude Code for marketing: how I run my agency with it</h3><p>How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.</p></a><a class="pcard" href="/en/blog/online-store-with-ai/"><div class="kicker">0 to 100 series</div><h3>How I built an online store with AI, and where it stopped</h3><p>Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.</p></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <nav>
+        
+        <a href="/en/blog/">Blog</a>
+        <a href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/gu.js"></script>
+</body>
+</html>

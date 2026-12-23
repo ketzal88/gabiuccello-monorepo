@@ -12,9 +12,16 @@
 ## Blog
 
 - [Blog](https://www.gabiuccello.com/blog/): procesos reales de construir software con Claude, operar una agencia de marketing con IA y armar una tienda online desde cero.
-- [Cómo crear una app con Claude sin saber programar](https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/): requisitos, paso a paso, dónde se rompe y qué reglas lo evitan.
+- [Cómo crear una app con IA sin saber programar](https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/): requisitos, paso a paso, dónde se rompe y qué reglas lo evitan.
 - [Cómo uso Claude Code para manejar una agencia de marketing](https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/): historial por cliente, conectores, skills, modelos por tarea y lo que no se delega.
 - [Cómo armé una tienda online con Claude, y lo que no pudo hacer](https://www.gabiuccello.com/blog/tienda-online-con-claude/): nombre, catálogo, precios, marca, fotos, carga en Tiendanube y bloqueos reales.
+
+## Blog in English
+
+- [Blog (English)](https://www.gabiuccello.com/en/blog/): the same processes in English.
+- [How to build an app with AI without coding](https://www.gabiuccello.com/en/blog/build-an-app-with-ai/): requirements, step by step, where it breaks and the rules that prevent it.
+- [Claude Code for marketing: how I run my agency with it](https://www.gabiuccello.com/en/blog/claude-code-for-marketing/): client history, connectors, skills, models per task and what isn't delegated.
+- [How I built an online store with AI, and where it stopped](https://www.gabiuccello.com/en/blog/online-store-with-ai/): name, catalog, pricing, brand, photos, store setup and real blockers.
 
 ## Relacionado
 

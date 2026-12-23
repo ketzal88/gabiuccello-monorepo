@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Marketing: How I Run My Agency With It</title>
+<meta name="description" content="How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.">
+<meta name="author" content="Gabi Uccello">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.gabiuccello.com/en/blog/claude-code-for-marketing/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/blog/claude-code-for-marketing/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gabiuccello.com/en/blog/claude-code-for-marketing/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Claude Code for Marketing: How I Run My Agency With It">
+<meta property="og:description" content="How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="https://www.gabiuccello.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code for Marketing: How I Run My Agency With It">
+<meta name="twitter:description" content="How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Gabi Uccello&#x27;s Blog" href="https://www.gabiuccello.com/en/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/en/blog/claude-code-for-marketing/#post", "headline": "Claude Code for marketing: how I run my agency with it", "description": "How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.", "url": "https://www.gabiuccello.com/en/blog/claude-code-for-marketing/", "mainEntityOfPage": "https://www.gabiuccello.com/en/blog/claude-code-for-marketing/", "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "claude code for marketing", "articleSection": "AI in the agency", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Founder of Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/en/blog/#blog", "name": "Gabi Uccello's Blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Claude Code for marketing: how I run my agency with it", "item": "https://www.gabiuccello.com/en/blog/claude-code-for-marketing/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/en/blog/claude-code-for-marketing/#faq", "mainEntity": [{"@type": "Question", "name": "What's the difference between Claude Code and the Claude chat?", "acceptedAnswer": {"@type": "Answer", "text": "The chat answers with what you paste into the conversation. Claude Code works on folders and files on your computer, runs commands and connects to other tools. That's why it can read a client's full history before answering, instead of depending on what you remember to tell it."}}, {"@type": "Question", "name": "Is it safe to give it access to ad accounts?", "acceptedAnswer": {"@type": "Answer", "text": "In my setup, connectors are read-only by default. Changing anything requires explicit authorization, and publishing ads or changing budgets needs my OK every time. Keys live outside the notes and Claude doesn't read them."}}, {"@type": "Question", "name": "Does it work if I can't code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything I describe is set up with plain-language requests. Knowing how to code helps you understand what happens behind the scenes, but the important rules, like not making up metrics or asking before spending money, are written in plain language."}}, {"@type": "Question", "name": "Does it replace the agency team?", "acceptedAnswer": {"@type": "Answer", "text": "No. Worker has more than 20 people. Claude takes the repetitive part: finding data, drafting, counting characters, logging what was done. The judgment about what to recommend to a client stays with the team."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        
+        <a href="/en/blog/" class="on">Blog</a>
+        <a href="https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/" hreflang="es" lang="es">Español</a>
+        <a class="btn sm" href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero art">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/en/blog/">Blog</a> / AI in the agency</div>
+  <h1>Claude Code for marketing: how I run my agency with it</h1>
+  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>By <b>Gabi Uccello</b> · December 22, 2026 · 8 min read</span></div>
+</header>
+
+<article class="post">
+  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">At Worker, the agency I founded, I use Claude Code for marketing operations, not as a chat that writes copy. It&#x27;s where I work from: it reads each client&#x27;s history, checks the ad accounts, writes deliverables and logs what it did. Here is how it&#x27;s built and the rules I gave it so it doesn&#x27;t make up numbers or decide for me.</p>
+  <div class="corto"><div class="kicker">In short</div><ul><li>Claude Code works on files: every client has a profile and a log of everything that was done.</li><li>It connects to the agency&#x27;s tools to check real data instead of guessing it.</li><li>The agency&#x27;s know-how lives in skills: written processes Claude applies to every request.</li><li>Money, ads and client messages still go through a person.</li></ul></div>
+<h2>Why I use Claude Code for marketing instead of the chat</h2>
+<p><a href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">>Claude Code</a> is the version of Claude that works on folders and files. It reads documents, edits them, runs commands and connects to other tools. The difference from the chat is working memory: in the chat, Claude knows what you paste; in Claude Code, it knows what is saved in the folder.</p>
+<p>In an agency, that changes everything. A reply to a client without their history is a generic reply. With the history, Claude knows what was tested, what worked and what was promised.</p>
+<h2>Claude Code for marketing starts with one folder per client</h2>
+<p>Everything starts in a vault of notes in <a href="https://obsidian.md/" target="_blank" rel="noopener">>Obsidian</a>, which are plain text files. Each client has two core files:</p>
+<ul>
+<li><strong>A profile</strong> with the business, goals, accounts and that client's specific rules.</li>
+<li><strong>A work log</strong>, where every action is recorded with a date: what changed, why and what is still pending.</li>
+</ul>
+<p>Rule number one is written into Claude's instructions: before giving an opinion about a client, read their profile and their log. Without that, no opinion. It sounds obvious, but it prevents most agency mistakes: recommending something that was already tested, or contradicting what was agreed the week before.</p>
+<h2>Connectors: Claude checks, it doesn't guess</h2>
+<p>Claude Code connects to the tools we use every day:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metrics, leads and alerts for every client</td>
+<td>Worker Brain, the agency's own system</td>
+</tr>
+<tr>
+<td>Ads</td>
+<td>Meta Ads</td>
+</tr>
+<tr>
+<td>Email and calendar</td>
+<td>Gmail and Google Calendar</td>
+</tr>
+<tr>
+<td>Client files</td>
+<td>Google Drive</td>
+</tr>
+<tr>
+<td>Clients and deals</td>
+<td>The CRM</td>
+</tr>
+<tr>
+<td>Stores</td>
+<td>Shopify</td>
+</tr>
+<tr>
+<td>Websites and databases</td>
+<td>Vercel and Supabase</td>
+</tr>
+<tr>
+<td>Anything without a direct connection</td>
+<td>The browser</td>
+</tr>
+</tbody>
+</table>
+<p>The rule that comes with the connectors is the most important in the whole system: <strong>no number comes from memory</strong>. If a figure doesn't come from a source Claude checked in that same session, it doesn't get written. And before saying something "doesn't exist" or "isn't set up", it verifies. If it can't, it says so.</p>
+<h2>Skills: the agency's know-how in files</h2>
+<p>A skill is a written process: how to build a Meta ad copy deck, how to read a Search Console report, how to diagnose an account that stopped selling. Today there are more than 150.</p>
+<p>On every request, an automatic check suggests which skills apply. Claude reads the right one and follows it. When it delivers, it names the skill it used. That way, copy written on a Tuesday night follows the same rules as copy written by the best writer on the team: every field length counted with code, not by eye, no stock phrases, in the client's own voice.</p>
+<h2>Two models depending on the task</h2>
+<p>Not every request needs the same level of reasoning. For reading, searching and closed tasks I use Sonnet, which is fast and cheap. For work that needs judgment (copy, proposals, strategy, diagnosis) I switch to Opus. Picking the model per task lowers the cost without lowering quality where it matters.</p>
+<h2>What I don't delegate</h2>
+<p>There are three things Claude doesn't do without a person:</p>
+<ol>
+<li><strong>Spending money.</strong> Changing a budget or turning on a campaign needs my explicit OK, change by change.</li>
+<li><strong>Publishing ads.</strong> Claude can upload them paused; turning them on is the team's decision.</li>
+<li><strong>Talking to clients.</strong> Claude writes drafts. Anything that goes out is reviewed by someone.</li>
+</ol>
+<p>On top of that, no personal data from our clients' customers (names, phone numbers, emails) goes into the notes or the replies.</p>
+<p>This is the same system I use to build software without writing code. I explain it in <a href="/en/blog/build-an-app-with-ai/">how to build an app with AI without coding</a>. The rest of the processes are on <a href="/en/blog/">the blog</a>.</p>
+  <h2>FAQ</h2>
+  <div class="faq"><details><summary>What&#x27;s the difference between Claude Code and the Claude chat?</summary><p>The chat answers with what you paste into the conversation. Claude Code works on folders and files on your computer, runs commands and connects to other tools. That&#x27;s why it can read a client&#x27;s full history before answering, instead of depending on what you remember to tell it.</p></details><details><summary>Is it safe to give it access to ad accounts?</summary><p>In my setup, connectors are read-only by default. Changing anything requires explicit authorization, and publishing ads or changing budgets needs my OK every time. Keys live outside the notes and Claude doesn&#x27;t read them.</p></details><details><summary>Does it work if I can&#x27;t code?</summary><p>Yes. Everything I describe is set up with plain-language requests. Knowing how to code helps you understand what happens behind the scenes, but the important rules, like not making up metrics or asking before spending money, are written in plain language.</p></details><details><summary>Does it replace the agency team?</summary><p>No. Worker has more than 20 people. Claude takes the repetitive part: finding data, drafting, counting characters, logging what was done. The judgment about what to recommend to a client stays with the team.</p></details></div>
+  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript developer and now build the agency's software with Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+  <div class="cta-post"><h3>Want to set up something like this in your business?</h3><p>Send me a message on LinkedIn with what your team does today and I&#x27;ll tell you which processes I would move to Claude first.</p><a class="btn" href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">Message me on LinkedIn <span class="arr">→</span></a></div>
+</article>
+
+<section class="related" style="padding-top:0">
+  <h2>Keep reading</h2>
+  <div class="plist"><a class="pcard" href="/en/blog/build-an-app-with-ai/"><div class="kicker">Building with AI</div><h3>How to build an app with AI without coding</h3><p>What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.</p></a><a class="pcard" href="/en/blog/online-store-with-ai/"><div class="kicker">0 to 100 series</div><h3>How I built an online store with AI, and where it stopped</h3><p>Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.</p></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <nav>
+        
+        <a href="/en/blog/">Blog</a>
+        <a href="https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/gu.js"></script>
+</body>
+</html>

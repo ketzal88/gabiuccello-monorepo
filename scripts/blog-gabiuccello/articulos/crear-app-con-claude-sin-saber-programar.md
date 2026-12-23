@@ -1,15 +1,16 @@
 ---
 {
   "slug": "crear-app-con-claude-sin-saber-programar",
+  "par": "build-an-app-with-ai",
   "fecha": "2026-12-22",
   "orden": 3,
   "minutos": 7,
   "tema": "Construir con IA",
-  "keyword": "crear una app con claude",
-  "title": "Cómo crear una app con Claude sin saber programar (guía)",
-  "h1": "Cómo crear una app con Claude sin saber programar",
+  "keyword": "crear una app con ia",
+  "title": "Cómo crear una app con IA sin saber programar (con Claude)",
+  "h1": "Cómo crear una app con IA sin saber programar",
   "description": "Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.",
-  "intro": "Sí, podés crear una app con Claude sin saber programar. Instalás la app de Claude, le contás qué querés que haga y Claude escribe el código, lo prueba y lo publica. Lo que ponés vos es el criterio: qué problema resuelve, para quién es y cómo te das cuenta de que funciona. Esta guía es el proceso que uso yo todos los días.",
+  "intro": "Sí, podés crear una app con IA sin saber programar. Yo lo hago con Claude: instalás la app de Claude, le contás qué querés que haga y Claude escribe el código, lo prueba y lo publica. Lo que ponés vos es el criterio: qué problema resuelve, para quién es y cómo te das cuenta de que funciona. Esta guía es el proceso que uso yo todos los días.",
   "corto": [
     "Necesitás Claude con plan Pro o superior, una cuenta gratis de GitHub y una compu con Mac o Windows.",
     "No escribís código: describís lo que querés como se lo contarías a una persona.",
@@ -17,7 +18,7 @@
     "Arrancá por una app chica que uses vos primero."
   ],
   "faq": [
-    ["¿Necesito saber programar para crear una app con Claude?", "No. Describís lo que querés en lenguaje común y Claude escribe el código. Lo que sí necesitás es saber qué problema querés resolver y revisar el resultado como lo revisaría un usuario: probar los botones, cargar datos reales y fijarte que haga lo que pediste."],
+    ["¿Necesito saber programar para crear una app con IA?", "No. Describís lo que querés en lenguaje común y Claude escribe el código. Lo que sí necesitás es saber qué problema querés resolver y revisar el resultado como lo revisaría un usuario: probar los botones, cargar datos reales y fijarte que haga lo que pediste."],
     ["¿Qué necesito para empezar?", "Claude con plan Pro o superior, la app de escritorio de Claude, una cuenta gratis de GitHub para guardar el código y una compu con Mac o Windows. Con eso alcanza para construir y publicar una primera app."],
     ["¿Se puede hacer con ChatGPT?", "Sí, con Codex, la herramienta de ChatGPT para construir. Los pedidos y las reglas son los mismos. En mi caso uso Claude porque los controles que armé corren solos ahí, y con Codex algunos se activan a mano."],
     ["¿Cuánto se tarda en tener algo andando?", "Depende del tamaño. El manual de marca, la home y la ficha de producto de una tienda los hice en una tarde. Una app con usuarios, pagos y datos lleva más vueltas de prueba y corrección."]
@@ -30,7 +31,7 @@
   }
 }
 ---
-## Qué necesitás para crear una app con Claude
+## Qué necesitás para crear una app con IA
 
 La lista es corta y casi todo es gratis o ya lo tenés:
 
@@ -41,7 +42,7 @@ La lista es corta y casi todo es gratis o ya lo tenés:
 
 La herramienta que escribe y prueba el código es [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). Lee los archivos de tu proyecto, los modifica, corre pruebas y te muestra el resultado.
 
-## Paso a paso: crear una app con Claude desde cero
+## Paso a paso: crear una app con IA desde cero
 
 ### 1. Escribí el pedido como se lo contarías a una persona
 

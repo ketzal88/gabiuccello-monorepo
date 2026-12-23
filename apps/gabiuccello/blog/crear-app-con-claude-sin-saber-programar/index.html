@@ -3,17 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cómo crear una app con Claude sin saber programar (guía)</title>
+<title>Cómo crear una app con IA sin saber programar (con Claude)</title>
 <meta name="description" content="Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.">
 <meta name="author" content="Gabi Uccello">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/blog/build-an-app-with-ai/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/">
 <meta name="theme-color" content="#2546F5">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/">
 <meta property="og:site_name" content="Gabi Uccello">
 <meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Cómo crear una app con Claude sin saber programar (guía)">
+<meta property="og:title" content="Cómo crear una app con IA sin saber programar (con Claude)">
 <meta property="og:description" content="Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.">
 <meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +24,7 @@
 <meta property="article:published_time" content="2026-12-22">
 <meta property="article:author" content="https://www.gabiuccello.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cómo crear una app con Claude sin saber programar (guía)">
+<meta name="twitter:title" content="Cómo crear una app con IA sin saber programar (con Claude)">
 <meta name="twitter:description" content="Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.">
 <meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +34,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/gu.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/#post", "headline": "Cómo crear una app con Claude sin saber programar", "description": "Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.", "url": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/", "mainEntityOfPage": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/", "inLanguage": "es-AR", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "crear una app con claude", "articleSection": "Construir con IA", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Fundador de Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/blog/#blog", "name": "Blog de Gabi Uccello"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cómo crear una app con Claude sin saber programar", "item": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/#faq", "mainEntity": [{"@type": "Question", "name": "¿Necesito saber programar para crear una app con Claude?", "acceptedAnswer": {"@type": "Answer", "text": "No. Describís lo que querés en lenguaje común y Claude escribe el código. Lo que sí necesitás es saber qué problema querés resolver y revisar el resultado como lo revisaría un usuario: probar los botones, cargar datos reales y fijarte que haga lo que pediste."}}, {"@type": "Question", "name": "¿Qué necesito para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Claude con plan Pro o superior, la app de escritorio de Claude, una cuenta gratis de GitHub para guardar el código y una compu con Mac o Windows. Con eso alcanza para construir y publicar una primera app."}}, {"@type": "Question", "name": "¿Se puede hacer con ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Codex, la herramienta de ChatGPT para construir. Los pedidos y las reglas son los mismos. En mi caso uso Claude porque los controles que armé corren solos ahí, y con Codex algunos se activan a mano."}}, {"@type": "Question", "name": "¿Cuánto se tarda en tener algo andando?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del tamaño. El manual de marca, la home y la ficha de producto de una tienda los hice en una tarde. Una app con usuarios, pagos y datos lleva más vueltas de prueba y corrección."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/#post", "headline": "Cómo crear una app con IA sin saber programar", "description": "Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.", "url": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/", "mainEntityOfPage": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/", "inLanguage": "es-AR", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "crear una app con ia", "articleSection": "Construir con IA", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Fundador de Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/blog/#blog", "name": "Blog de Gabi Uccello"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cómo crear una app con IA sin saber programar", "item": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/blog/crear-app-con-claude-sin-saber-programar/#faq", "mainEntity": [{"@type": "Question", "name": "¿Necesito saber programar para crear una app con IA?", "acceptedAnswer": {"@type": "Answer", "text": "No. Describís lo que querés en lenguaje común y Claude escribe el código. Lo que sí necesitás es saber qué problema querés resolver y revisar el resultado como lo revisaría un usuario: probar los botones, cargar datos reales y fijarte que haga lo que pediste."}}, {"@type": "Question", "name": "¿Qué necesito para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Claude con plan Pro o superior, la app de escritorio de Claude, una cuenta gratis de GitHub para guardar el código y una compu con Mac o Windows. Con eso alcanza para construir y publicar una primera app."}}, {"@type": "Question", "name": "¿Se puede hacer con ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Codex, la herramienta de ChatGPT para construir. Los pedidos y las reglas son los mismos. En mi caso uso Claude porque los controles que armé corren solos ahí, y con Codex algunos se activan a mano."}}, {"@type": "Question", "name": "¿Cuánto se tarda en tener algo andando?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del tamaño. El manual de marca, la home y la ficha de producto de una tienda los hice en una tarde. Una app con usuarios, pagos y datos lleva más vueltas de prueba y corrección."}}]}]}</script>
 </head>
 <body>
 
@@ -45,6 +48,7 @@
         <a href="/framework/">Code Framework</a>
         <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>
         <a href="/blog/" class="on">Blog</a>
+        <a href="https://www.gabiuccello.com/en/blog/build-an-app-with-ai/" hreflang="en" lang="en">English</a>
         <a class="btn sm" href="/framework/">Construí con IA</a>
       </div>
     </nav>
@@ -53,14 +57,14 @@
 
 <header class="wrap bhero art">
   <div class="crumbs"><a href="/">Inicio</a> / <a href="/blog/">Blog</a> / Construir con IA</div>
-  <h1>Cómo crear una app con Claude sin saber programar</h1>
+  <h1>Cómo crear una app con IA sin saber programar</h1>
   <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>Por <b>Gabi Uccello</b> · 22 de diciembre de 2026 · 7 min de lectura</span></div>
 </header>
 
 <article class="post">
-  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">Sí, podés crear una app con Claude sin saber programar. Instalás la app de Claude, le contás qué querés que haga y Claude escribe el código, lo prueba y lo publica. Lo que ponés vos es el criterio: qué problema resuelve, para quién es y cómo te das cuenta de que funciona. Esta guía es el proceso que uso yo todos los días.</p>
+  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">Sí, podés crear una app con IA sin saber programar. Yo lo hago con Claude: instalás la app de Claude, le contás qué querés que haga y Claude escribe el código, lo prueba y lo publica. Lo que ponés vos es el criterio: qué problema resuelve, para quién es y cómo te das cuenta de que funciona. Esta guía es el proceso que uso yo todos los días.</p>
   <div class="corto"><div class="kicker">En corto</div><ul><li>Necesitás Claude con plan Pro o superior, una cuenta gratis de GitHub y una compu con Mac o Windows.</li><li>No escribís código: describís lo que querés como se lo contarías a una persona.</li><li>El riesgo no es que Claude no sepa programar. Es que dé algo por terminado sin probarlo.</li><li>Arrancá por una app chica que uses vos primero.</li></ul></div>
-<h2>Qué necesitás para crear una app con Claude</h2>
+<h2>Qué necesitás para crear una app con IA</h2>
 <p>La lista es corta y casi todo es gratis o ya lo tenés:</p>
 <ul>
 <li><strong>Claude con plan Pro o superior.</strong> Los planes y precios vigentes están en la <a href="https://claude.com/pricing" target="_blank" rel="noopener">>página oficial de Claude</a>.</li>
@@ -69,7 +73,7 @@
 <li><strong>Una idea chica y concreta.</strong> "Una app para registrar mis gastos del mes" funciona mejor que "una app como Mercado Libre".</li>
 </ul>
 <p>La herramienta que escribe y prueba el código es <a href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">>Claude Code</a>. Lee los archivos de tu proyecto, los modifica, corre pruebas y te muestra el resultado.</p>
-<h2>Paso a paso: crear una app con Claude desde cero</h2>
+<h2>Paso a paso: crear una app con IA desde cero</h2>
 <h3>1. Escribí el pedido como se lo contarías a una persona</h3>
 <p>No hace falta vocabulario técnico. El pedido con el que arrancó la app de mi libro fue este:</p>
 <blockquote>
@@ -148,7 +152,7 @@
 <p>Los dos sirven. Con ChatGPT se construye desde Codex, y los pedidos y las reglas son los mismos. Yo uso Claude porque ahí los controles corren solos: la prueba antes de entregar, el bloqueo de claves y la memoria de errores. Lo que construyas puede usar después ChatGPT, Gemini o el modelo que quieras adentro.</p>
 <p>Si querés ver cómo uso Claude en el día a día de una agencia, lo conté en <a href="/blog/claude-code-agencia-de-marketing/">cómo uso Claude Code para manejar una agencia de marketing</a>. Y en <a href="/blog/">el blog</a> están el resto de los procesos.</p>
   <h2>Preguntas frecuentes</h2>
-  <div class="faq"><details><summary>¿Necesito saber programar para crear una app con Claude?</summary><p>No. Describís lo que querés en lenguaje común y Claude escribe el código. Lo que sí necesitás es saber qué problema querés resolver y revisar el resultado como lo revisaría un usuario: probar los botones, cargar datos reales y fijarte que haga lo que pediste.</p></details><details><summary>¿Qué necesito para empezar?</summary><p>Claude con plan Pro o superior, la app de escritorio de Claude, una cuenta gratis de GitHub para guardar el código y una compu con Mac o Windows. Con eso alcanza para construir y publicar una primera app.</p></details><details><summary>¿Se puede hacer con ChatGPT?</summary><p>Sí, con Codex, la herramienta de ChatGPT para construir. Los pedidos y las reglas son los mismos. En mi caso uso Claude porque los controles que armé corren solos ahí, y con Codex algunos se activan a mano.</p></details><details><summary>¿Cuánto se tarda en tener algo andando?</summary><p>Depende del tamaño. El manual de marca, la home y la ficha de producto de una tienda los hice en una tarde. Una app con usuarios, pagos y datos lleva más vueltas de prueba y corrección.</p></details></div>
+  <div class="faq"><details><summary>¿Necesito saber programar para crear una app con IA?</summary><p>No. Describís lo que querés en lenguaje común y Claude escribe el código. Lo que sí necesitás es saber qué problema querés resolver y revisar el resultado como lo revisaría un usuario: probar los botones, cargar datos reales y fijarte que haga lo que pediste.</p></details><details><summary>¿Qué necesito para empezar?</summary><p>Claude con plan Pro o superior, la app de escritorio de Claude, una cuenta gratis de GitHub para guardar el código y una compu con Mac o Windows. Con eso alcanza para construir y publicar una primera app.</p></details><details><summary>¿Se puede hacer con ChatGPT?</summary><p>Sí, con Codex, la herramienta de ChatGPT para construir. Los pedidos y las reglas son los mismos. En mi caso uso Claude porque los controles que armé corren solos ahí, y con Codex algunos se activan a mano.</p></details><details><summary>¿Cuánto se tarda en tener algo andando?</summary><p>Depende del tamaño. El manual de marca, la home y la ficha de producto de una tienda los hice en una tarde. Una app con usuarios, pagos y datos lleva más vueltas de prueba y corrección.</p></details></div>
   <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Fundador de <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, agencia de marketing digital para ecommerce. 17 años en marketing digital; empecé como programador senior en JavaScript y hoy construyo el software de la agencia con Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
   <div class="cta-post"><h3>Code Framework: el sistema que uso para construir con Claude</h3><p>Las reglas, los controles y la memoria de este artículo, ya armados en un proyecto que instalás solo. Pago único de USD 50.</p><a class="btn" href="/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=crear-app-con-claude">Ver Code Framework <span class="arr">→</span></a></div>
 </article>
@@ -167,6 +171,7 @@
         <a href="/framework/">Code Framework</a>
         <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>
         <a href="/blog/">Blog</a>
+        <a href="https://www.gabiuccello.com/en/blog/build-an-app-with-ai/" hreflang="en" lang="en">English</a>
         <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
       </nav>
     </div>

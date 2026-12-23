@@ -1,6 +1,7 @@
 ---
 {
   "slug": "tienda-online-con-claude",
+  "par": "online-store-with-ai",
   "fecha": "2026-12-22",
   "orden": 1,
   "minutos": 8,
@@ -79,4 +80,4 @@ El patrón es claro: Claude se traba donde hace falta una identidad legal o dond
 
 ## Qué sigue
 
-La serie sigue en vivo desde la apertura, con el contador de órdenes en cada video, en [Instagram](https://www.instagram.com/gabiuccello/) y [YouTube](https://www.youtube.com/@gabiuccello). Si te interesa el lado técnico, en [cómo crear una app con Claude sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/) está el proceso paso a paso. Y en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/) está el sistema que corre por detrás.
+La serie sigue en vivo desde la apertura, con el contador de órdenes en cada video, en [Instagram](https://www.instagram.com/gabiuccello/) y [YouTube](https://www.youtube.com/@gabiuccello). Si te interesa el lado técnico, en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/) está el proceso paso a paso. Y en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/) está el sistema que corre por detrás.

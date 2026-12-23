@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Built an Online Store with AI (and Where It Stopped)</title>
+<meta name="description" content="Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.">
+<meta name="author" content="Gabi Uccello">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.gabiuccello.com/en/blog/online-store-with-ai/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/blog/online-store-with-ai/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/blog/tienda-online-con-claude/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/blog/tienda-online-con-claude/">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gabiuccello.com/en/blog/online-store-with-ai/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How I Built an Online Store with AI (and Where It Stopped)">
+<meta property="og:description" content="Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="https://www.gabiuccello.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I Built an Online Store with AI (and Where It Stopped)">
+<meta name="twitter:description" content="Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Gabi Uccello&#x27;s Blog" href="https://www.gabiuccello.com/en/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/en/blog/online-store-with-ai/#post", "headline": "How I built an online store with AI, and where it stopped", "description": "Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.", "url": "https://www.gabiuccello.com/en/blog/online-store-with-ai/", "mainEntityOfPage": "https://www.gabiuccello.com/en/blog/online-store-with-ai/", "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "online store with ai", "articleSection": "0 to 100 series", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Founder of Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/en/blog/#blog", "name": "Gabi Uccello's Blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How I built an online store with AI, and where it stopped", "item": "https://www.gabiuccello.com/en/blog/online-store-with-ai/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/en/blog/online-store-with-ai/#faq", "mainEntity": [{"@type": "Question", "name": "Can AI run an online store on its own?", "acceptedAnswer": {"@type": "Answer", "text": "It can do almost all the screen work: research, design, product uploads, promotions and analysis. Anything that requires a signature, a bank account or a payment in your name you have to do yourself. And someone has to buy the stock and ship the orders."}}, {"@type": "Question", "name": "Which platform is the store on?", "acceptedAnswer": {"@type": "Answer", "text": "Tiendanube, an ecommerce platform widely used in Latin America. Claude set it up from the browser, the way a person would, and for what the platform didn't offer out of the box it built a custom app with a volume discount."}}, {"@type": "Question", "name": "How long did the build take?", "acceptedAnswer": {"@type": "Answer", "text": "The work in this article runs from November 10 to 22, 2026, according to the store's log. The brand and the store design took one afternoon; the custom app was what took the most rounds."}}, {"@type": "Question", "name": "Where can I follow the series?", "acceptedAnswer": {"@type": "Answer", "text": "On Instagram and YouTube, as @gabiuccello. Each episode shows one step with the real screen recording and the order counter, which comes straight from Tiendanube without rounding."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        
+        <a href="/en/blog/" class="on">Blog</a>
+        <a href="https://www.gabiuccello.com/blog/tienda-online-con-claude/" hreflang="es" lang="es">Español</a>
+        <a class="btn sm" href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero art">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/en/blog/">Blog</a> / 0 to 100 series</div>
+  <h1>How I built an online store with AI, and where it stopped</h1>
+  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>By <b>Gabi Uccello</b> · December 22, 2026 · 8 min read</span></div>
+</header>
+
+<article class="post">
+  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">I set out to take an online store with AI from 0 to 100 sales: Básicos de Algodón (Cotton Basics), in Argentina. The rule is that Claude does everything that happens on a screen, and I put up the money, sign the legal paperwork, buy the stock and ship the orders. This is what it did before launch, step by step, with the numbers from the build.</p>
+  <div class="corto"><div class="kicker">In short</div><ul><li>Claude did the research, pricing, branding, photos, store setup and a custom app.</li><li>I put up the money, signed the legal paperwork, bought the stock and handled shipping.</li><li>The most useful part wasn&#x27;t speed: it was flagging, on its own, that two discounts stacked, before that cost money.</li><li>What it couldn&#x27;t do was anything that needs a signature or an account in my name.</li></ul></div>
+<h2>The rules for building an online store with AI</h2>
+<p>Before starting, I wrote down the rules, so the experiment would actually prove something:</p>
+<ol>
+<li><strong>"100% Claude" has a definition.</strong> Claude does everything that happens on a screen: research, pricing, design, setup, copy, ads and analysis. I put up the money, sign the legal paperwork, buy the stock and ship.</li>
+<li><strong>The counter isn't rounded.</strong> Orders come from Tiendanube as they are.</li>
+<li><strong>Sales that come from the series itself are counted separately</strong>, with a coupon or a tagged link. Otherwise, people who buy because they saw the video inflate the number, and the experiment stops proving that the store sells on its own.</li>
+<li><strong>What goes wrong is shown too</strong>, not just what goes right.</li>
+</ol>
+<h2>The name: search data instead of ideas</h2>
+<p>I asked for a name and it didn't brainstorm: it brought search data. It compared three options by Google search volume. "Básicos de algodón" had 10 searches a month; the other two had zero. Then it checked that the domain was available. A name people already type into Google is traffic you don't have to pay for.</p>
+<h2>The catalog: 384 products read in one go</h2>
+<p>The wholesaler has an API, which is a door that lets other systems read its catalog. Instead of going through products one by one, Claude wrote a program that downloaded all 384 products and their 963 images.</p>
+<p>Along the way it found a problem I would have missed by hand: the supplier doesn't publish the fabric composition. In a store called "Cotton Basics", that detail can't be missing.</p>
+<h2>Pricing: a spreadsheet that warns you before a discount loses money</h2>
+<p>Claude built a pricing spreadsheet with break-even ROAS, which is how much each dollar of advertising has to sell to avoid losing money, and the margin of every product at every discount level.</p>
+<p>The best part happened during setup. Claude flagged on its own that the 15% bank transfer discount stacked on top of the volume discount: in the worst case, 32% off the list price. We ran that scenario across the 26 products in the catalog. The tightest one kept a 37.9% margin and none went negative, so the promotion stayed as it was. The difference is that the decision was made with the number in front of us, not after seeing the first sale at a loss.</p>
+<h2>Brand, photos and setting up the online store with AI</h2>
+<ul>
+<li><strong>Brand and store in one afternoon.</strong> Color palette, logo, brand guide, home page and product page.</li>
+<li><strong>Photos without a photographer.</strong> Claude wrote three prompts per product (flat lay, on a model and unboxing) to generate the photos with Gemini, with models whose faces aren't shown.</li>
+<li><strong>Setup from the browser.</strong> With <a href="https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome" target="_blank" rel="noopener">>Claude in Chrome</a>, Claude went into the <a href="https://www.tiendanube.com/" target="_blank" rel="noopener">>Tiendanube</a> admin and set up categories and promotions the way a person would.</li>
+</ul>
+<h2>The app Tiendanube didn't have</h2>
+<p>I wanted a volume discount: more units, lower price per unit, visible in the cart. Tiendanube didn't do it the way I needed, so Claude built a custom app, connected to the <a href="https://tiendanube.github.io/api-documentation/" target="_blank" rel="noopener">>Tiendanube API</a>, and tested it in the real cart. It was the part that took the most rounds: from November 13 to 22.</p>
+<h2>What Claude couldn't do</h2>
+<p>This part teaches more than the wins, because it shows the real limit:</p>
+<table>
+<thead>
+<tr>
+<th>Blocker</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activating the payment method</td>
+<td>It requires the owner's details and signature</td>
+</tr>
+<tr>
+<td>Transferring the store to my name</td>
+<td>It's an account procedure, not something in the admin panel</td>
+</tr>
+<tr>
+<td>Using one part of the Tiendanube API</td>
+<td>It returned an error on the platform's side</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern is clear: Claude gets stuck where a legal identity is required or where the platform fails. Everything else on screen, it did.</p>
+<h2>What's next</h2>
+<p>The series continues live from launch, with the order counter in every video, on <a href="https://www.instagram.com/gabiuccello/" target="_blank" rel="noopener">>Instagram</a> and <a href="https://www.youtube.com/@gabiuccello" target="_blank" rel="noopener">>YouTube</a>. If you're interested in the technical side, <a href="/en/blog/build-an-app-with-ai/">how to build an app with AI without coding</a> has the step-by-step process. And <a href="/en/blog/claude-code-for-marketing/">Claude Code for marketing</a> covers the system running behind it.</p>
+  <h2>FAQ</h2>
+  <div class="faq"><details><summary>Can AI run an online store on its own?</summary><p>It can do almost all the screen work: research, design, product uploads, promotions and analysis. Anything that requires a signature, a bank account or a payment in your name you have to do yourself. And someone has to buy the stock and ship the orders.</p></details><details><summary>Which platform is the store on?</summary><p>Tiendanube, an ecommerce platform widely used in Latin America. Claude set it up from the browser, the way a person would, and for what the platform didn&#x27;t offer out of the box it built a custom app with a volume discount.</p></details><details><summary>How long did the build take?</summary><p>The work in this article runs from November 10 to 22, 2026, according to the store&#x27;s log. The brand and the store design took one afternoon; the custom app was what took the most rounds.</p></details><details><summary>Where can I follow the series?</summary><p>On Instagram and YouTube, as @gabiuccello. Each episode shows one step with the real screen recording and the order counter, which comes straight from Tiendanube without rounding.</p></details></div>
+  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript developer and now build the agency's software with Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+  <div class="cta-post"><h3>Follow the build to 100 sales</h3><p>Every step of the series, with the order counter, goes out on LinkedIn too. Connect with me there and ask anything about the setup.</p><a class="btn" href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">Connect on LinkedIn <span class="arr">→</span></a></div>
+</article>
+
+<section class="related" style="padding-top:0">
+  <h2>Keep reading</h2>
+  <div class="plist"><a class="pcard" href="/en/blog/build-an-app-with-ai/"><div class="kicker">Building with AI</div><h3>How to build an app with AI without coding</h3><p>What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.</p></a><a class="pcard" href="/en/blog/claude-code-for-marketing/"><div class="kicker">AI in the agency</div><h3>Claude Code for marketing: how I run my agency with it</h3><p>How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.</p></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <nav>
+        
+        <a href="/en/blog/">Blog</a>
+        <a href="https://www.gabiuccello.com/blog/tienda-online-con-claude/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/gu.js"></script>
+</body>
+</html>

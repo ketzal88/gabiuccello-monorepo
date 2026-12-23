@@ -1,7 +1,8 @@
 """Genera el blog estático de gabiuccello.com.
 
 Fuente: articulos/<slug>.md (frontmatter JSON entre líneas '---' + cuerpo Markdown).
-Salida: apps/gabiuccello/blog/<slug>/index.html, blog/index.html y sitemap.xml.
+Salida: apps/gabiuccello/blog/ (es) y apps/gabiuccello/en/blog/ (en), feeds y sitemap.xml.
+Versión en inglés: articulos-en/<slug>.md; "par" enlaza las dos versiones (hreflang).
 
 Uso: python scripts/blog-gabiuccello/build.py   (desde la raíz de 7-pasos)
 Falla si un artículo rompe las reglas: title 50-60, description 140-160, em dashes,
@@ -22,7 +23,7 @@ BASE = "https://www.gabiuccello.com"
 
 PAGINAS_FIJAS = [  # (url, lastmod) del sitemap que no son del blog
     ("/", "2026-12-20"),
-    ("/consultoria.html", "2026-12-20"),
+    ("/consultoria.html", "2026-12-22"),
     ("/framework/", "2026-12-21"),
 ]
 
@@ -36,18 +37,70 @@ PERSONA = {"@type": "Person", "@id": f"{BASE}/#gabi", "name": "Gabi Uccello",
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+LI = "https://www.linkedin.com/in/gabrieluccello/"
+
+# Textos por idioma. "par" en el frontmatter = slug del mismo artículo en el otro idioma.
+IDIOMAS = {
+    "es": {
+        "carpeta": "articulos", "prefijo": "/blog/", "lang": "es-AR", "locale": "es_AR",
+        "blog": "Blog de Gabi Uccello", "inicio": "Inicio", "en_corto": "En corto",
+        "faq": "Preguntas frecuentes", "seguir": "Seguí leyendo", "por": "Por",
+        "lectura": "min de lectura", "menu": "Abrir menú", "otro": ("en", "English"),
+        "fecha": lambda a, m, d: f"{int(d)} de {MESES[int(m) - 1]} de {a}",
+        "jobTitle": "Fundador de Worker",
+        "bio": ('Fundador de <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, agencia de marketing '
+                'digital para ecommerce. 17 años en marketing digital; empecé como programador senior en JavaScript y hoy '
+                f'construyo el software de la agencia con Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
+        "links": ('<a href="/consultoria.html">Consultoría</a>\n        <a href="/framework/">Code Framework</a>\n'
+                  '        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>'),
+        "boton": '<a class="btn sm" href="/framework/">Construí con IA</a>',
+        "copy": "© 2026 Gabi Uccello. Todos los derechos reservados.",
+        "indice_title": "Blog de Gabi Uccello: IA, marketing y construir sin código",
+        "indice_desc": ("Cómo uso Claude para construir software, operar una agencia de marketing y armar una tienda "
+                        "online. Procesos reales, con números y sin humo."),
+        "indice_h1": "Lo que construyo con IA, contado paso a paso.",
+        "indice_lead": ("Cómo uso Claude para construir software sin escribir código, operar una agencia de marketing y "
+                        "armar una tienda online desde cero. Procesos reales, con los números del trabajo."),
+        "feed_desc": "IA, marketing y construir sin código.", "tz": "-03:00",
+    },
+    "en": {
+        "carpeta": "articulos-en", "prefijo": "/en/blog/", "lang": "en", "locale": "en_US",
+        "blog": "Gabi Uccello's Blog", "inicio": "Home", "en_corto": "In short",
+        "faq": "FAQ", "seguir": "Keep reading", "por": "By",
+        "lectura": "min read", "menu": "Open menu", "otro": ("es", "Español"),
+        "fecha": lambda a, m, d: f"{MONTHS[int(m) - 1]} {int(d)}, {a}",
+        "jobTitle": "Founder of Worker",
+        "bio": ('Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing '
+                'agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript '
+                f'developer and now build the agency\'s software with Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
+        "links": "",
+        "boton": f'<a class="btn sm" href="{LI}" target="_blank" rel="noopener">Connect on LinkedIn</a>',
+        "copy": "© 2026 Gabi Uccello. All rights reserved.",
+        "indice_title": "Gabi Uccello's Blog: AI, marketing and building without code",
+        "indice_desc": ("How I use Claude to build software, run a digital marketing agency and launch an online store. "
+                        "Real processes from a working agency, with the real numbers."),
+        "indice_h1": "What I build with AI, step by step.",
+        "indice_lead": ("How I use Claude to build software without writing code, run a marketing agency and launch an "
+                        "online store from scratch. Real processes, with the numbers from the work."),
+        "feed_desc": "AI, marketing and building without code.", "tz": "-03:00",
+    },
+}
 
 
-def fecha_larga(iso):
-    a, m, d = iso.split("-")
-    return f"{int(d)} de {MESES[int(m) - 1]} de {a}"
+def persona(L):
+    return {**PERSONA, "jobTitle": IDIOMAS[L]["jobTitle"]}
 
 
-def leer(ruta):
+def leer(ruta, L):
     texto = ruta.read_text(encoding="utf-8")
     _, fm, cuerpo = texto.split("---\n", 2)
     meta = json.loads(fm)
     meta["cuerpo"] = cuerpo
+    meta["L"] = L
+    meta["url"] = f"{BASE}{IDIOMAS[L]['prefijo']}{meta['slug']}/"
     return meta
 
 
@@ -75,50 +128,56 @@ def validar(a):
     return errores
 
 
-def nav():
-    return """<div class="navbar" id="navbar">
+def nav(L, otro_url):
+    T = IDIOMAS[L]
+    cod, nombre = T["otro"]
+    return f"""<div class="navbar" id="navbar">
   <div class="wrap">
     <nav class="nav">
       <a class="logo" href="/">Gabi Uccello<i></i></a>
-      <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="burger" aria-label="{T['menu']}" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="links">
-        <a href="/consultoria.html">Consultoría</a>
-        <a href="/framework/">Code Framework</a>
-        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>
-        <a href="/blog/" class="on">Blog</a>
-        <a class="btn sm" href="/framework/">Construí con IA</a>
+        {T['links']}
+        <a href="{T['prefijo']}" class="on">Blog</a>
+        <a href="{otro_url}" hreflang="{cod}" lang="{cod}">{nombre}</a>
+        {T['boton']}
       </div>
     </nav>
   </div>
 </div>"""
 
 
-def footer():
-    return """<footer>
+def footer(L, otro_url):
+    T = IDIOMAS[L]
+    cod, nombre = T["otro"]
+    return f"""<footer>
   <div class="wrap">
     <div class="foot">
       <a class="logo" href="/">Gabi Uccello<i></i></a>
       <nav>
-        <a href="/consultoria.html">Consultoría</a>
-        <a href="/framework/">Code Framework</a>
-        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>
-        <a href="/blog/">Blog</a>
+        {T['links']}
+        <a href="{T['prefijo']}">Blog</a>
+        <a href="{otro_url}" hreflang="{cod}" lang="{cod}">{nombre}</a>
         <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
       </nav>
     </div>
-    <p class="copy">© 2026 Gabi Uccello. Todos los derechos reservados.</p>
+    <p class="copy">{T['copy']}</p>
   </div>
 </footer>
 <script src="/gu.js"></script>"""
 
 
-def head(title, desc, url, tipo, ld, publicado=None):
+def head(L, title, desc, url, tipo, ld, alternos, publicado=None):
+    T = IDIOMAS[L]
     t, d = html.escape(title), html.escape(desc)
     extra = ""
     if publicado:
         extra = f'\n<meta property="article:published_time" content="{publicado}">\n<meta property="article:author" content="{BASE}/">'
+    hl = "".join(f'\n<link rel="alternate" hreflang="{IDIOMAS[k]["lang"]}" href="{u}">' for k, u in alternos.items())
+    if "es" in alternos:
+        hl += f'\n<link rel="alternate" hreflang="x-default" href="{alternos["es"]}">'
     return f"""<!doctype html>
-<html lang="es-AR">
+<html lang="{T['lang']}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -126,12 +185,12 @@ def head(title, desc, url, tipo, ld, publicado=None):
 <meta name="description" content="{d}">
 <meta name="author" content="Gabi Uccello">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{hl}
 <meta name="theme-color" content="#2546F5">
 <meta property="og:type" content="{tipo}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="Gabi Uccello">
-<meta property="og:locale" content="es_AR">
+<meta property="og:locale" content="{T['locale']}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:image" content="{BASE}/assets/og.jpg">
@@ -142,7 +201,7 @@ def head(title, desc, url, tipo, ld, publicado=None):
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{BASE}/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="Blog de Gabi Uccello" href="{BASE}/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{html.escape(T['blog'])}" href="{BASE}{T['prefijo']}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -153,12 +212,22 @@ def head(title, desc, url, tipo, ld, publicado=None):
 
 
 def tarjeta(a):
-    return (f'<a class="pcard" href="/blog/{a["slug"]}/"><div class="kicker">{html.escape(a["tema"])}</div>'
+    return (f'<a class="pcard" href="{IDIOMAS[a["L"]]["prefijo"]}{a["slug"]}/"><div class="kicker">{html.escape(a["tema"])}</div>'
             f'<h3>{html.escape(a["h1"])}</h3><p>{html.escape(a["description"])}</p></a>')
 
 
-def pagina_articulo(a, todos):
-    url = f"{BASE}/blog/{a['slug']}/"
+def alternos_de(a, por_slug):
+    alt = {a["L"]: a["url"]}
+    par = a.get("par")
+    if par:
+        otro = IDIOMAS[a["L"]]["otro"][0]
+        alt[otro] = por_slug[(otro, par)]["url"]
+    return alt
+
+
+def pagina_articulo(a, todos, por_slug):
+    L, T = a["L"], IDIOMAS[a["L"]]
+    url = a["url"]
     md = markdown.Markdown(extensions=["tables"])
     cuerpo = md.convert(a["cuerpo"])
     cuerpo = re.sub(r'<a href="(https?://(?!www\.gabiuccello\.com)[^"]+)"',
@@ -167,123 +236,157 @@ def pagina_articulo(a, todos):
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>"
                   for q, r in a["faq"])
     otros = [o for o in todos if o["slug"] != a["slug"]][:2]
+    alternos = alternos_de(a, por_slug)
+    otro_cod = T["otro"][0]
+    otro_url = alternos.get(otro_cod, f"{BASE}{IDIOMAS[otro_cod]['prefijo']}")
+    blog_url = f"{BASE}{T['prefijo']}"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "@id": f"{url}#post", "headline": a["h1"], "description": a["description"],
-         "url": url, "mainEntityOfPage": url, "inLanguage": "es-AR", "datePublished": a["fecha"],
+         "url": url, "mainEntityOfPage": url, "inLanguage": T["lang"], "datePublished": a["fecha"],
          "dateModified": a.get("modificado", a["fecha"]), "image": f"{BASE}/assets/og.jpg",
          "keywords": a["keyword"], "articleSection": a["tema"],
-         "author": PERSONA, "publisher": {"@id": f"{BASE}/#gabi"},
-         "isPartOf": {"@type": "Blog", "@id": f"{BASE}/blog/#blog", "name": "Blog de Gabi Uccello"}},
+         "author": persona(L), "publisher": {"@id": f"{BASE}/#gabi"},
+         "isPartOf": {"@type": "Blog", "@id": f"{blog_url}#blog", "name": T["blog"]}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{BASE}/"},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE}/blog/"},
+            {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": blog_url},
             {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url}]},
         {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in a["faq"]]}]}
-    return f"""{head(a["title"], a["description"], url, "article", ld, a["fecha"])}
+    return f"""{head(L, a["title"], a["description"], url, "article", ld, alternos, a["fecha"])}
 <body>
 
-{nav()}
+{nav(L, otro_url)}
 
 <header class="wrap bhero art">
-  <div class="crumbs"><a href="/">Inicio</a> / <a href="/blog/">Blog</a> / {html.escape(a["tema"])}</div>
+  <div class="crumbs"><a href="/">{T['inicio']}</a> / <a href="{T['prefijo']}">Blog</a> / {html.escape(a["tema"])}</div>
   <h1>{html.escape(a["h1"])}</h1>
-  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>Por <b>Gabi Uccello</b> · {fecha_larga(a["fecha"])} · {a["minutos"]} min de lectura</span></div>
+  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>{T['por']} <b>Gabi Uccello</b> · {T['fecha'](*a["fecha"].split("-"))} · {a["minutos"]} {T['lectura']}</span></div>
 </header>
 
 <article class="post">
   <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">{html.escape(a["intro"])}</p>
-  <div class="corto"><div class="kicker">En corto</div><ul>{corto}</ul></div>
+  <div class="corto"><div class="kicker">{T['en_corto']}</div><ul>{corto}</ul></div>
 {cuerpo}
-  <h2>Preguntas frecuentes</h2>
+  <h2>{T['faq']}</h2>
   <div class="faq">{faq}</div>
-  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Fundador de <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, agencia de marketing digital para ecommerce. 17 años en marketing digital; empecé como programador senior en JavaScript y hoy construyo el software de la agencia con Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
-  <div class="cta-post"><h3>{html.escape(a["cta"]["titulo"])}</h3><p>{html.escape(a["cta"]["texto"])}</p><a class="btn" href="{a["cta"]["url"]}">{html.escape(a["cta"]["boton"])} <span class="arr">→</span></a></div>
+  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>{T['bio']}</p></div></div>
+  <div class="cta-post"><h3>{html.escape(a["cta"]["titulo"])}</h3><p>{html.escape(a["cta"]["texto"])}</p><a class="btn" href="{a["cta"]["url"]}"{' target="_blank" rel="noopener"' if a["cta"]["url"].startswith("http") else ""}>{html.escape(a["cta"]["boton"])} <span class="arr">→</span></a></div>
 </article>
 
 <section class="related" style="padding-top:0">
-  <h2>Seguí leyendo</h2>
+  <h2>{T['seguir']}</h2>
   <div class="plist">{"".join(tarjeta(o) for o in otros)}</div>
 </section>
 
-{footer()}
+{footer(L, otro_url)}
 </body>
 </html>
 """
 
 
-def pagina_indice(todos):
-    url = f"{BASE}/blog/"
-    title = "Blog de Gabi Uccello: IA, marketing y construir sin código"
-    desc = ("Cómo uso Claude para construir software, operar una agencia de marketing y armar una tienda "
-            "online. Procesos reales, con números y sin humo.")
+def pagina_indice(L, todos):
+    T = IDIOMAS[L]
+    url = f"{BASE}{T['prefijo']}"
+    title, desc = T["indice_title"], T["indice_desc"]
+    otro_cod = T["otro"][0]
+    otro_url = f"{BASE}{IDIOMAS[otro_cod]['prefijo']}"
+    alternos = {L: url, otro_cod: otro_url}
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Blog", "@id": f"{url}#blog", "name": "Blog de Gabi Uccello", "url": url,
-         "description": desc, "inLanguage": "es-AR", "author": PERSONA,
-         "blogPost": [{"@type": "BlogPosting", "headline": a["h1"], "url": f"{url}{a['slug']}/",
+        {"@type": "Blog", "@id": f"{url}#blog", "name": T["blog"], "url": url,
+         "description": desc, "inLanguage": T["lang"], "author": persona(L),
+         "blogPost": [{"@type": "BlogPosting", "headline": a["h1"], "url": a["url"],
                        "datePublished": a["fecha"]} for a in todos]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}/"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]}
-    errores = [] if 50 <= len(title) <= 60 and 140 <= len(desc) <= 160 else [f"índice: title {len(title)}, desc {len(desc)}"]
-    pagina = f"""{head(title, desc, url, "website", ld)}
+    errores = [] if 50 <= len(title) <= 60 and 140 <= len(desc) <= 160 else [f"índice {L}: title {len(title)}, desc {len(desc)}"]
+    pagina = f"""{head(L, title, desc, url, "website", ld, alternos)}
 <body>
 
-{nav()}
+{nav(L, otro_url)}
 
 <header class="wrap bhero">
-  <div class="crumbs"><a href="/">Inicio</a> / Blog</div>
-  <h1>Lo que construyo con IA, contado paso a paso.</h1>
-  <p class="lead">Cómo uso Claude para construir software sin escribir código, operar una agencia de marketing y armar una tienda online desde cero. Procesos reales, con los números del trabajo.</p>
+  <div class="crumbs"><a href="/">{T['inicio']}</a> / Blog</div>
+  <h1>{T['indice_h1']}</h1>
+  <p class="lead">{T['indice_lead']}</p>
 </header>
 
 <section class="bindex">
   <div class="wrap"><div class="plist">{"".join(tarjeta(a) for a in todos)}</div></div>
 </section>
 
-{footer()}
+{footer(L, otro_url)}
 </body>
 </html>
 """
     return pagina, errores
 
 
-def feed(todos):
+def feed(L, todos):
+    T = IDIOMAS[L]
     items = "".join(
-        f"<item><title>{html.escape(a['h1'])}</title><link>{BASE}/blog/{a['slug']}/</link>"
-        f"<guid>{BASE}/blog/{a['slug']}/</guid><pubDate>{a['fecha']}T12:00:00-03:00</pubDate>"
+        f"<item><title>{html.escape(a['h1'])}</title><link>{a['url']}</link>"
+        f"<guid>{a['url']}</guid><pubDate>{a['fecha']}T12:00:00{T['tz']}</pubDate>"
         f"<description>{html.escape(a['description'])}</description></item>" for a in todos)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-            f'<title>Blog de Gabi Uccello</title><link>{BASE}/blog/</link>'
-            f'<description>IA, marketing y construir sin código.</description><language>es-AR</language>{items}'
+            f'<title>{html.escape(T["blog"])}</title><link>{BASE}{T["prefijo"]}</link>'
+            f'<description>{T["feed_desc"]}</description><language>{T["lang"]}</language>{items}'
             '</channel></rss>\n')
 
 
 def main():
-    todos = sorted((leer(p) for p in (AQUI / "articulos").glob("*.md")),
-                   key=lambda a: (a["fecha"], a.get("orden", 0)), reverse=True)
-    errores = []
-    for a in todos:
-        errores += [f"{a['slug']}: {e}" for e in validar(a)]
-    indice, e = pagina_indice(todos)
-    errores += e
+    por_idioma, por_slug, errores = {}, {}, []
+    for L, T in IDIOMAS.items():
+        arts = sorted((leer(p, L) for p in (AQUI / T["carpeta"]).glob("*.md")),
+                      key=lambda a: (a["fecha"], a.get("orden", 0)), reverse=True)
+        por_idioma[L] = arts
+        for a in arts:
+            por_slug[(L, a["slug"])] = a
+            errores += [f"{L}/{a['slug']}: {e}" for e in validar(a)]
+    for (L, slug), a in por_slug.items():
+        par = a.get("par")
+        if par:
+            otro = IDIOMAS[L]["otro"][0]
+            b = por_slug.get((otro, par))
+            if not b:
+                errores.append(f"{L}/{slug}: par '{par}' no existe en {otro}")
+            elif b.get("par") != slug:
+                errores.append(f"{L}/{slug}: el par {otro}/{par} no apunta de vuelta")
+    indices = {}
+    for L in IDIOMAS:
+        indices[L], e = pagina_indice(L, por_idioma[L])
+        errores += e
     if errores:
         print("\n".join(errores))
         sys.exit(1)
-    for a in todos:
-        destino = BLOG / a["slug"]
-        destino.mkdir(parents=True, exist_ok=True)
-        (destino / "index.html").write_text(pagina_articulo(a, todos), encoding="utf-8")
-    (BLOG / "index.html").write_text(indice, encoding="utf-8")
-    (BLOG / "feed.xml").write_text(feed(todos), encoding="utf-8")
-    ultima = max(a.get("modificado", a["fecha"]) for a in todos)
-    urls = PAGINAS_FIJAS + [("/blog/", ultima)] + [(f"/blog/{a['slug']}/", a.get("modificado", a["fecha"])) for a in todos]
-    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in urls)
-               + "</urlset>\n")
+    entradas = [(f"{BASE}{u}", m, {}) for u, m in PAGINAS_FIJAS]
+    for L, T in IDIOMAS.items():
+        raiz = SITIO / T["prefijo"].strip("/")
+        todos = por_idioma[L]
+        for a in todos:
+            destino = raiz / a["slug"]
+            destino.mkdir(parents=True, exist_ok=True)
+            (destino / "index.html").write_text(pagina_articulo(a, todos, por_slug), encoding="utf-8")
+        raiz.mkdir(parents=True, exist_ok=True)
+        (raiz / "index.html").write_text(indices[L], encoding="utf-8")
+        (raiz / "feed.xml").write_text(feed(L, todos), encoding="utf-8")
+        otro = T["otro"][0]
+        ultima = max(a.get("modificado", a["fecha"]) for a in todos)
+        entradas.append((f"{BASE}{T['prefijo']}", ultima,
+                         {L: f"{BASE}{T['prefijo']}", otro: f"{BASE}{IDIOMAS[otro]['prefijo']}"}))
+        entradas += [(a["url"], a.get("modificado", a["fecha"]), alternos_de(a, por_slug) if a.get("par") else {})
+                     for a in todos]
+
+    def fila(u, m, alt):
+        links = "".join(f'<xhtml:link rel="alternate" hreflang="{IDIOMAS[k]["lang"]}" href="{v}"/>' for k, v in alt.items())
+        return f"  <url><loc>{u}</loc><lastmod>{m}</lastmod>{links}</url>\n"
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+               'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(fila(*e) for e in entradas) + "</urlset>\n")
     (SITIO / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    for a in todos:
-        print(f"ok  {a['slug']}  title {len(a['title'])}  desc {len(a['description'])}  palabras {len(a['cuerpo'].split()) + len(a['intro'].split())}")
+    for L in IDIOMAS:
+        for a in por_idioma[L]:
+            print(f"ok  {L}  {a['slug']}  title {len(a['title'])}  desc {len(a['description'])}  palabras {len(a['cuerpo'].split()) + len(a['intro'].split())}")
 
 
 if __name__ == "__main__":
