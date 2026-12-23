@@ -99,7 +99,7 @@ When an account comes in with a high CAC, I almost never start with the ads, whi
 
 1. **Site conversion.** If fewer out of every 100 visitors buy, each customer costs you more even though you're spending the same on ads. I look at speed, payment options, whether the shipping cost shows before checkout, and whether the product page answers the obvious questions.
 2. **Channels.** One total CAC hides which channel is expensive, so measure each one. Shopify describes brands that lowered theirs by moving budget to the channels that performed best and cutting the weakest.
-3. **What you don't pay per click for.** SEO, email and referrals bring you customers without a cost per impression. Shopify lists email among the main levers, because it reaches your own list without paying per message.
+3. **What you don't pay per click for.** SEO, email and referrals bring you customers without a cost per impression. Shopify lists email among the main levers, because it reaches your own list directly. The email platform still costs money, based on contacts or sends, so count it in.
 4. **Margin and order value.** Bundles, kits or free shipping above a threshold raise what each purchase leaves you. Your CAC stays the same, but now you can afford it.
 5. **Repeat purchases.** If customers come back, you can pay more to win them, and an email flow after the first order is a cheap way to push the second.
 6. **Ads, after all that.** New creative, targeting and campaign structure do matter, but they won't fix a site that doesn't convert or a margin that doesn't cover the cost.

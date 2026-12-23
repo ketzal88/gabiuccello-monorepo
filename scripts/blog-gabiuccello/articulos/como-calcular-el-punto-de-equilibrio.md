@@ -107,7 +107,7 @@ Con los anuncios se usa la misma lógica. Si cada venta te deja un margen de con
 
 **ROAS de equilibrio = 1 ÷ margen de contribución (en decimal)**
 
-Con 40%, da 1 ÷ 0,40 = 2,5. En Worker usamos ese piso para saber si la campaña de una marca de ecommerce está ganando o perdiendo plata, y lo miramos antes que cualquier otra métrica. El detalle está en [qué es el ROAS](/blog/que-es-el-roas/), y la cuenta con tus números la hacés en la [calculadora de ROAS](/herramientas/calculadora-roas/).
+Con 40%, da 1 ÷ 0,40 = 2,5. En Worker usamos ese piso para saber si la campaña de una marca de ecommerce está ganando o perdiendo plata, y lo miramos antes que cualquier otra métrica. Ese piso cubre los costos variables de cada venta y el anuncio, así que para pagar también los costos fijos tenés que estar por encima. El detalle está en [qué es el ROAS](/blog/que-es-el-roas/), y la cuenta con tus números la hacés en la [calculadora de ROAS](/herramientas/calculadora-roas/).
 
 Tené en cuenta que ahí solo entra la primera compra. Si tus clientes vuelven, podés pagar más por conseguirlos, pero hacelo cuando tengas el dato de cuánto vuelven, porque con la esperanza de que vuelvan no alcanza.
 

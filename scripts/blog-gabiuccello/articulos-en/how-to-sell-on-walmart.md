@@ -79,7 +79,7 @@ For standard items, as of December 2026, the [same pricing page](https://marketp
 | 3 lb | $5.45 |
 | 4 to 20 lb | $5.75 plus $0.40 per lb above 4 |
 
-Storage costs $0.75 per cubic foot per month. From October to December, whatever has been there for more than 30 days adds $1.50 per cubic foot, and inventory older than 12 months pays $2.25. Some products also carry an extra fee per unit: $0.50 for apparel, $0.50 for hazardous materials, $1 if the item is priced under $10, and more if it's oversize.
+Storage costs $0.75 per cubic foot per month. From October to December, whatever has been there for more than 30 days adds $1.50 per cubic foot, and inventory stored for more than 365 days pays $2.25 per cubic foot per month, which goes up to $7.50 after 450 days. Some products also carry an extra fee per unit: $0.50 for apparel, $0.50 for hazardous materials, $1 if the item is priced under $10, and more if it's oversize.
 
 There's no inventory minimum, and through the Multichannel Solutions program WFS can also ship the orders from your own site or from other marketplaces.
 

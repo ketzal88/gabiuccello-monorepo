@@ -105,9 +105,9 @@ En Worker, la agencia que fundé, cuando una cuenta tiene el CAC alto casi nunca
 
 1. **La conversión del sitio.** Si de cada 100 visitas compran menos, cada cliente te sale más caro aunque la pauta no haya cambiado. Miro la velocidad, los medios de pago, que el costo de envío se vea antes del checkout y que la ficha de producto conteste las dudas.
 2. **Los canales.** El total esconde cosas, así que medí el CAC de cada canal. Shopify cuenta casos de marcas que lo bajaron pasando presupuesto a los canales que mejor funcionaban y cortando los peores.
-3. **Lo que no pagás por clic.** El SEO, el email y las recomendaciones traen clientes sin costo por impresión. Shopify pone el email entre las palancas principales porque llega directo a tu base sin pagar por cada mensaje.
+3. **Lo que no pagás por clic.** El SEO, el email y las recomendaciones traen clientes sin costo por impresión. Shopify pone el email entre las palancas principales porque llega directo a tu base. Eso sí, la plataforma de email tiene su costo, según contactos o envíos, y va adentro de la cuenta.
 4. **El margen y el ticket.** Un pack, un combo o un envío gratis desde cierto monto suben lo que te deja cada compra. El CAC queda igual, pero lo podés pagar.
-5. **La recompra.** Si los clientes vuelven, podés pagar más por conseguirlos. Un flujo de emails después de la primera compra empuja la segunda sin pagar por cada mensaje.
+5. **La recompra.** Si los clientes vuelven, podés pagar más por conseguirlos. Un flujo de emails después de la primera compra es una forma barata de empujar la segunda.
 6. **Recién después, la pauta.** Las creatividades nuevas, la segmentación y la estructura de campañas importan, pero no te arreglan un sitio que no convierte ni un margen que no alcanza.
 
 Si recién arrancás y querés ordenar el negocio antes de poner plata en conseguir clientes, en [emprender en Argentina](/blog/emprender-en-argentina/) cuento por dónde empezaría hoy.

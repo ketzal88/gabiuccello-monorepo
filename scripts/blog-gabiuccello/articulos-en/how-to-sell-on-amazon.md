@@ -30,7 +30,7 @@
 
 There aren't many steps, but each one affects what you end up earning:
 
-1. **A seller account.** According to Amazon's [seller registration guide](https://sell.amazon.com/sell/registration-guide), you'll need a government-issued ID, a credit card, a bank account, a business license or registration, proof of address and tax information. Identity verification usually takes three business days or less. You don't need an LLC, because you can register as an individual.
+1. **A seller account.** According to Amazon's [seller registration guide](https://sell.amazon.com/sell/registration-guide), you'll need a government-issued ID, a credit card, a bank account, a business license or registration, proof of address and tax information. Identity verification usually takes three business days or less. The business license is on Amazon's general list, but you don't need an LLC or a registered business: when it asks for your business type, you can choose "None, I am an individual".
 2. **A selling plan**, Individual or Professional. I compare them below.
 3. **Listings**, with title, images, attributes and description. This is where most sales are won or lost.
 4. **A fulfillment method.** Either Amazon ships for you (FBA) or you ship yourself (FBM), and that changes what you pay per unit.

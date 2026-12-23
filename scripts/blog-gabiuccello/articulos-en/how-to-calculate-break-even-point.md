@@ -104,7 +104,7 @@ You can use the same logic for ads. If each sale leaves a 40% contribution margi
 
 **Break-even ROAS = 1 ÷ contribution margin (as a decimal)**
 
-At 40%, that's 1 ÷ 0.40 = 2.5. At Worker it's the first thing we look at in an ecommerce campaign, before any other metric, because below that floor the campaign is losing money. There's a full explanation in [what is ROAS](/en/blog/what-is-roas/).
+At 40%, that's 1 ÷ 0.40 = 2.5. At Worker it's the first thing we look at in an ecommerce campaign, before any other metric, because below that floor the campaign is losing money. That floor only covers the variable costs of each sale and the ad itself, so to pay your fixed costs too you need to be above it. There's a full explanation in [what is ROAS](/en/blog/what-is-roas/).
 
 Keep in mind that this only counts the first purchase. If your customers come back you can afford to pay more to get them, but only if you have data on how often they return. Hoping they will doesn't count.
 

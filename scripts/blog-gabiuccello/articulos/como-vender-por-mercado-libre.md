@@ -73,7 +73,7 @@ La cuenta que hacemos es esta:
 
 **Precio en Mercado Libre = (lo que querés que te quede + costo por unidad + envío que pagás vos) ÷ (1 − cargo por vender % − costo de cuotas %)**
 
-En "lo que querés que te quede" solemos poner lo mismo que te deja una venta en tu web. Así, en el peor caso, una venta en Mercado Libre te deja igual que una venta directa. Después redondeás al precio que se ve bien en el listado.
+En "lo que querés que te quede" solemos poner lo mismo que te deja una venta en tu web. Así, en el peor caso, una venta en Mercado Libre te deja igual que una venta directa, antes de impuestos y retenciones. Esa parte sumala con tu contador, porque depende de tu condición fiscal. Después redondeás al precio que se ve bien en el listado.
 
 Para chequear el resultado, Mercado Libre tiene un simulador de costos y ganancias dentro de la cuenta del vendedor. Y si tenés un sistema propio, está el calculador de [costos por vender de la API](https://developers.mercadolibre.com.ar/es_ar/comision-por-vender), que devuelve el cargo para un precio, una categoría y una logística determinados.
 

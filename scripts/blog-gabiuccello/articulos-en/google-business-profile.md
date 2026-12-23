@@ -91,7 +91,7 @@ Then reply to all of them, good and bad. Google's help center recommends it, and
 
 The most tempting one is adding keywords to the name. "Smith Plumbing, Cheapest in Town" breaks the guidelines, so use your business name and nothing else. The guidelines also ask for one profile per location, so if you have two for the same place, that's a problem too.
 
-Then there's what happens when nobody looks after the profile. Old hours send people to a closed door, and that visit often ends in a bad review. If questions and complaints pile up without an answer, the business looks abandoned.
+Then there's what happens when nobody looks after the profile. Old hours send people to a closed door, and that visit often ends in a bad review. If reviews and complaints pile up without an answer, the business looks abandoned.
 
 Check the category as well. If you choose "store" instead of what you actually sell, you compete with everyone and match no one. And don't forget the UTM on your website link, because without it you can't tell whether the profile brings in sales.
 

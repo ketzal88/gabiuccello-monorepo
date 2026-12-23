@@ -55,7 +55,7 @@ Armé la tabla solo con lo que dicen las páginas oficiales a diciembre de 2026.
 | Instrucciones del proyecto | CLAUDE.md (también puede leer AGENTS.md) | AGENTS.md |
 | Hooks | Comandos, y también hooks que evalúan con un modelo | Comandos y herramientas MCP |
 
-Los precios cambian seguido, así que mejor mirarlos en la fuente: [precios de Claude](https://claude.com/pricing) y [precios de Codex](https://learn.chatgpt.com/codex/pricing). A diciembre de 2026, el plan de entrada que incluye cada herramienta (Pro en Claude, Plus en ChatGPT) cuesta USD 20 por mes con pago mensual en las dos.
+Los precios cambian seguido, así que mejor mirarlos en la fuente: [precios de Claude](https://claude.com/pricing) y [precios de Codex](https://learn.chatgpt.com/codex/pricing). A diciembre de 2026, Claude Pro y ChatGPT Plus cuestan USD 20 por mes cada uno, con pago mensual. ChatGPT tiene además un plan más barato, Go, así que fijate cuánto uso de Codex trae antes de elegirlo.
 
 ## Los hooks: la diferencia que a mí me importa
 
