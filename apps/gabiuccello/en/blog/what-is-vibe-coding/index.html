@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is Vibe Coding? How to Start Without Knowing Code</title>
+<meta name="description" content="What vibe coding is, where the term came from, how I do it with Claude, and the three rules I use so what I build doesn&#x27;t break the first time it&#x27;s used.">
+<meta name="author" content="Gabi Uccello">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.gabiuccello.com/en/blog/what-is-vibe-coding/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/blog/what-is-vibe-coding/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/blog/que-es-vibe-coding/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/blog/que-es-vibe-coding/">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gabiuccello.com/en/blog/what-is-vibe-coding/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What Is Vibe Coding? How to Start Without Knowing Code">
+<meta property="og:description" content="What vibe coding is, where the term came from, how I do it with Claude, and the three rules I use so what I build doesn&#x27;t break the first time it&#x27;s used.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:author" content="https://www.gabiuccello.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Vibe Coding? How to Start Without Knowing Code">
+<meta name="twitter:description" content="What vibe coding is, where the term came from, how I do it with Claude, and the three rules I use so what I build doesn&#x27;t break the first time it&#x27;s used.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Gabi Uccello&#x27;s Blog" href="https://www.gabiuccello.com/en/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/en/blog/what-is-vibe-coding/#post", "headline": "What is vibe coding? How to start without knowing how to code", "description": "What vibe coding is, where the term came from, how I do it with Claude, and the three rules I use so what I build doesn't break the first time it's used.", "url": "https://www.gabiuccello.com/en/blog/what-is-vibe-coding/", "mainEntityOfPage": "https://www.gabiuccello.com/en/blog/what-is-vibe-coding/", "inLanguage": "en", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "vibe coding", "articleSection": "Building with AI", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Founder of Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/en/blog/#blog", "name": "Gabi Uccello's Blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gabiuccello.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "What is vibe coding? How to start without knowing how to code", "item": "https://www.gabiuccello.com/en/blog/what-is-vibe-coding/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/en/blog/what-is-vibe-coding/#faq", "mainEntity": [{"@type": "Question", "name": "Is vibe coding the same as coding with AI?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite. A developer using AI reads every change before accepting it. With vibe coding you don't review the code: you check whether what was built does what you asked and, if it doesn't, you say so in your own words."}}, {"@type": "Question", "name": "Do I need to know how to code to do vibe coding?", "acceptedAnswer": {"@type": "Answer", "text": "No. You need to be able to explain what you want and who it's for. Coding knowledge helps you understand what's happening underneath, but the rules that prevent serious mistakes are written in plain language."}}, {"@type": "Question", "name": "Is it good for real projects or only for experiments?", "acceptedAnswer": {"@type": "Answer", "text": "Karpathy framed it for throwaway weekend projects. With rules for testing, keys and a memory of past mistakes, I use it for software people use every day: this website, the app for my book and my agency's internal system."}}, {"@type": "Question", "name": "Which tool should I use?", "acceptedAnswer": {"@type": "Answer", "text": "I use Claude Code from the Claude desktop app, which requires a paid plan. You can do the same with ChatGPT through Codex; the requests and the rules are the same."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/" class="on">Blog</a>
+        <a href="/en/tools/">Free tools</a>
+        <a href="https://www.gabiuccello.com/blog/que-es-vibe-coding/" hreflang="es" lang="es">Español</a>
+        <a class="btn sm" href="/en/consulting/">Book a session</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero art">
+  <div class="crumbs"><a href="/en/">Home</a> / <a href="/en/blog/">Blog</a> / Building with AI</div>
+  <h1>What is vibe coding? How to start without knowing how to code</h1>
+  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>By <b>Gabi Uccello</b> · December 21, 2026 · 6 min read</span></div>
+</header>
+
+<article class="post">
+  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">Vibe coding is building software by telling an AI what you want in plain language and accepting the code it writes without reading it line by line. What matters is whether the result works, not how it&#x27;s written. Here is where the term came from, how I do it with Claude, and the rules I gave it so what I build holds up.</p>
+  <div class="corto"><div class="kicker">In short</div><ul><li>Vibe coding means describing what you want and letting the AI write the code, judging the result instead of the lines.</li><li>Andrej Karpathy coined the term in a post on February 2, 2025, and framed it for weekend projects.</li><li>It breaks in predictable places: calling things done without testing, exposing keys, and repeating mistakes.</li><li>Those problems are fixed with rules the AI follows on every request, not by learning to code.</li></ul></div>
+<h2>What vibe coding is, in one definition</h2>
+<p>Vibe coding is a way of building software where you describe what you want and an AI writes the code. You don't read it or fix it by hand: you check whether it works and, if it doesn't, you say so in your own words.</p>
+<p>The difference from coding with AI assistance is who does the review. A developer using AI reads every change before accepting it. With vibe coding, the result is the test: the button does what it should, or it doesn't.</p>
+<p>That's why it opened the door to people who have never written code. If you can explain an idea, you can start building it.</p>
+<h2>Where the term vibe coding came from</h2>
+<p>The term was put into circulation by AI researcher Andrej Karpathy in <a href="https://x.com/karpathy/status/1886192184808149383" target="_blank" rel="noopener">>a post on X on February 2, 2025</a>. He described a new way of programming: talking to the model by voice, accepting every change without reading the diffs, pasting error messages back without comment and, when something wouldn't get fixed, working around it or asking for random changes until the problem went away.</p>
+<p>The same post carried a caveat that gets quoted much less: Karpathy said this was fine for "throwaway weekend projects." He wasn't presenting it as the way to build something other people rely on every day.</p>
+<p>That caveat is the part I care about most. What has changed since then isn't the idea. It's the tooling that lets things built this way hold up.</p>
+<h2>How I do vibe coding with Claude</h2>
+<p>Today I build almost everything with <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">>Claude Code</a>, the version of Claude that works on your project's files: it reads them, edits them, runs commands and tests what it did. You can use it from the Claude desktop app without opening a terminal. The process has four steps.</p>
+<h3>1. A request written the way you'd explain it to a person</h3>
+<p>The app for my book started with this:</p>
+<blockquote>
+<p>An app for the book: 7 steps, goals and a 180-day log.</p>
+</blockquote>
+<p>It's now live at <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">>libro.gabiuccello.com</a> (the book is in Spanish). The request says what and for whom. Claude works out the how.</p>
+<h3>2. The plan before the code</h3>
+<p>Before it writes anything, I ask it to tell me what it's going to do: which screens, what data it stores, where it gets published. Fixing an idea in the plan costs one message. Fixing it once everything is built costs an afternoon.</p>
+<h3>3. The test is part of the request</h3>
+<p>Every request says how to check that it works. A real example from an online store:</p>
+<blockquote>
+<p>Show how much they save when they buy more units, and test that the cart charges that price.</p>
+</blockquote>
+<h3>4. Use it yourself first</h3>
+<p>Once it works, I use it for a few days before showing anyone. What I find in a week is what a user would find on day one.</p>
+<h2>Where vibe coding breaks</h2>
+<p>Done by the book, vibe coding fails in predictable places:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Done" without testing</td>
+<td>The AI says it's finished and the button does nothing</td>
+</tr>
+<tr>
+<td>Exposed keys</td>
+<td>A password for one of your accounts ends up in the published code</td>
+</tr>
+<tr>
+<td>Mistakes that come back</td>
+<td>Something gets fixed and breaks again a week later, because nobody wrote down why it failed</td>
+</tr>
+<tr>
+<td>Code nobody understands</td>
+<td>The project grows until every change breaks something else</td>
+</tr>
+</tbody>
+</table>
+<p>None of these is solved by learning to code over a weekend. They're solved with rules the AI always follows.</p>
+<h2>The rules I give Claude</h2>
+<p>I worked as a senior JavaScript developer before founding Worker, a digital marketing agency in Argentina, and I still don't review every line Claude writes. What I do is give it rules, written in plain language, that apply to every request:</p>
+<ol>
+<li><strong>Nothing is done without a test.</strong> Claude has to show what it built working. If it can't test it, it says so.</li>
+<li><strong>Keys never go in the code or the chat.</strong> Passwords and credentials live separately, and before anything is published there's a check that none slipped in.</li>
+<li><strong>Every fixed mistake goes into memory.</strong> Claude reads it before working, so it doesn't repeat a mistake that was already fixed.</li>
+</ol>
+<p>With those rules, Claude also stops when something doesn't add up. While loading promotions for an online store, it flagged on its own that two discounts were stacking: up to 32% off in the worst case. We caught it before launch, not with the first sale.</p>
+<p>Those three rules are the core of the framework I use to build the agency's own systems, like Worker Brain. The full step by step is in <a href="/en/blog/build-an-app-with-ai/">how to build an app with AI without coding</a>, and how I use the same setup to run Worker is in <a href="/en/blog/claude-code-for-marketing/">Claude Code for marketing</a>.</p>
+<h2>What you need to start vibe coding</h2>
+<ul>
+<li><strong>Claude on the Pro plan or higher.</strong> Claude Code isn't included in the free plan. Current plans are on <a href="https://claude.com/pricing" target="_blank" rel="noopener">>Claude's official pricing page</a>.</li>
+<li><strong>The Claude desktop app</strong>, for Mac or Windows.</li>
+<li><strong>A free GitHub account</strong>, to keep the history of every change and roll back if something breaks.</li>
+<li><strong>A small idea.</strong> "An app to track my monthly expenses" works. "An Amazon clone" doesn't.</li>
+</ul>
+  <h2>FAQ</h2>
+  <div class="faq"><details><summary>Is vibe coding the same as coding with AI?</summary><p>Not quite. A developer using AI reads every change before accepting it. With vibe coding you don&#x27;t review the code: you check whether what was built does what you asked and, if it doesn&#x27;t, you say so in your own words.</p></details><details><summary>Do I need to know how to code to do vibe coding?</summary><p>No. You need to be able to explain what you want and who it&#x27;s for. Coding knowledge helps you understand what&#x27;s happening underneath, but the rules that prevent serious mistakes are written in plain language.</p></details><details><summary>Is it good for real projects or only for experiments?</summary><p>Karpathy framed it for throwaway weekend projects. With rules for testing, keys and a memory of past mistakes, I use it for software people use every day: this website, the app for my book and my agency&#x27;s internal system.</p></details><details><summary>Which tool should I use?</summary><p>I use Claude Code from the Claude desktop app, which requires a paid plan. You can do the same with ChatGPT through Codex; the requests and the rules are the same.</p></details></div>
+  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript developer and now build the agency's software with Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+  <div class="cta-post"><h3>Want to try vibe coding with rules?</h3><p>In a 60-minute 1:1 session we go over what you want to build and you leave with how I would start it with Claude, rules included.</p><a class="btn" href="/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-vibe-coding">See the consulting session <span class="arr">→</span></a></div>
+</article>
+
+<section class="related" style="padding-top:0">
+  <h2>Keep reading</h2>
+  <div class="plist"><a class="pcard" href="/en/blog/what-is-roas/"><div class="kicker">Marketing</div><h3>What is ROAS, how to calculate it and what your break-even ROAS is</h3><p>What ROAS is, the formula to calculate it, how it differs from ROI and MER, and how to work out your break-even ROAS from the margin on each product.</p></a><a class="pcard" href="/en/blog/build-an-app-with-ai/"><div class="kicker">Building with AI</div><h3>How to build an app with AI without coding</h3><p>What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.</p></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <nav>
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/tools/">Free tools</a>
+        <a href="https://www.gabiuccello.com/blog/que-es-vibe-coding/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/gu.js"></script>
+</body>
+</html>
