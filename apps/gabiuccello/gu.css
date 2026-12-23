@@ -175,6 +175,13 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 .prod.feat:hover{border-color:#3A4152}
 .prod.feat .inner{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;height:100%}
 .prod.feat h3{font-size:clamp(26px,3vw,34px)}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.mini{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--dkline);border-radius:12px;background:var(--dk2);color:#F2F4F7;text-decoration:none;transition:border-color .2s,transform .2s}
+.mini b{font:700 15px/1.2 "Inter Tight";color:#F2F4F7}
+.mini b .arr{color:var(--accentdk)}
+.mini span:not(.arr){font-size:13px;line-height:1.35;color:var(--dkmute)}
+.mini:hover{border-color:var(--accentdk);transform:translateY(-2px)}
+@media(max-width:520px){.minis{grid-template-columns:1fr}}
 .borderglow{position:absolute;inset:-1px;border-radius:calc(var(--r-lg) + 1px);padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,var(--accent) 85%,#FF8A45 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
 
 /* mini mockup de Worker Brain en la tarjeta destacada */
