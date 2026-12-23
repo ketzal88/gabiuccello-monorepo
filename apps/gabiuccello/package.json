@@ -7,7 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/post-compra.test.mjs tests/herramientas.test.mjs tests/herramientas-en.test.mjs",
+    "test": "node --test tests/post-compra.test.mjs tests/herramientas.test.mjs tests/herramientas-en.test.mjs tests/agentes.test.mjs",
     "e2e": "node tests/e2e-local.mjs"
   },
   "dependencies": {

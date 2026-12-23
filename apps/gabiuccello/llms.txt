@@ -26,6 +26,7 @@
 - [Calculadora de ROAS](https://www.gabiuccello.com/herramientas/calculadora-roas/): calcula el margen de contribución, el ROAS de equilibrio y el CPA máximo de un producto.
 - [Calculadora de descuentos](https://www.gabiuccello.com/herramientas/calculadora-de-descuento/): suma descuentos apilados, muestra el descuento efectivo total y el margen que queda.
 - [Generador de prompts](https://www.gabiuccello.com/herramientas/generador-de-prompts/): arma prompts de marketing para Claude o ChatGPT según tarea, rubro, producto, público y tono.
+- [12 agentes de Claude para tu negocio](https://www.gabiuccello.com/agentes/): instrucciones para copiar y pegar en Claude: leer el reporte de la agencia, costo máximo por venta, descuentos, anuncios de Meta, conversaciones, página, fichas, reseñas, stock, calendario, instructivos y prioridades.
 
 ## Pages in English
 
