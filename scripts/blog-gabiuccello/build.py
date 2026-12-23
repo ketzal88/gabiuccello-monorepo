@@ -243,6 +243,14 @@ def pagina_articulo(a, todos, por_slug):
     cuerpo = md.convert(a["cuerpo"])
     cuerpo = re.sub(r'<a href="(https?://(?!www\.gabiuccello\.com)[^"]+)"',
                     r'<a href="\1" target="_blank" rel="noopener">', cuerpo)
+
+    # Links a artículos programados que todavía no salieron: se dejan como texto hasta su fecha
+    # (cada build regenera todo, así que el link aparece solo el día que se publica el destino).
+    def sin_futuro(m):
+        L = "en" if m.group(2) else "es"
+        return m.group(0) if (L, m.group(3)) in por_slug else m.group(4)
+    cuerpo = re.sub(r'<a href="((?:https://www\.gabiuccello\.com)?(/en)?/blog/([a-z0-9-]+)/)"[^>]*>(.*?)</a>',
+                    sin_futuro, cuerpo)
     corto = "".join(f"<li>{html.escape(x)}</li>" for x in a["corto"])
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>"
                   for q, r in a["faq"])
