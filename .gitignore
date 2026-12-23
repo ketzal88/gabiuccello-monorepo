@@ -50,3 +50,6 @@ next-env.d.ts
 /.claude/skills/paid-ads
 /.claude/skills/skill-creator
 /.claude/skills/vercel-react-best-practices
+
+# log del publicador del blog
+scripts/blog-gabiuccello/publicar.log
