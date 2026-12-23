@@ -17,4 +17,3 @@
 .agente pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.65 "JetBrains Mono",monospace;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-top:8px}
 .agente .nota{font-size:15px;color:var(--mute);margin-top:14px}
 @media (max-width:640px){.indice ol{columns:1}.agente{padding:20px}.agente .btn{width:100%;justify-content:center}}
-.ia .caja>p+.suscribir{margin-top:18px}

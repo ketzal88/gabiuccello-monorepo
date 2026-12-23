@@ -18,7 +18,7 @@
 
 ## Herramientas gratis
 
-- [Herramientas gratis](https://www.gabiuccello.com/herramientas/): siete herramientas de marketing que funcionan en el navegador, sin registro.
+- [Herramientas gratis](https://www.gabiuccello.com/herramientas/): siete herramientas de marketing gratis que funcionan en el navegador; la primera vez piden el mail.
 - [Generador de UTM](https://www.gabiuccello.com/herramientas/generador-de-utm/): arma links con parámetros UTM para Meta, Google, mail, WhatsApp e Instagram, en minúsculas y sin espacios.
 - [Link de WhatsApp](https://www.gabiuccello.com/herramientas/link-de-whatsapp/): crea un link wa.me con mensaje prellenado y su código QR, con el 9 de los celulares argentinos explicado.
 - [Generador de código QR](https://www.gabiuccello.com/herramientas/generador-de-qr/): convierte un texto o una URL en un QR descargable en PNG, con tamaño y colores a elección.
@@ -26,13 +26,13 @@
 - [Calculadora de ROAS](https://www.gabiuccello.com/herramientas/calculadora-roas/): calcula el margen de contribución, el ROAS de equilibrio y el CPA máximo de un producto.
 - [Calculadora de descuentos](https://www.gabiuccello.com/herramientas/calculadora-de-descuento/): suma descuentos apilados, muestra el descuento efectivo total y el margen que queda.
 - [Generador de prompts](https://www.gabiuccello.com/herramientas/generador-de-prompts/): arma prompts de marketing para Claude o ChatGPT según tarea, rubro, producto, público y tono.
-- [12 agentes de Claude para tu negocio](https://www.gabiuccello.com/agentes/): instrucciones para copiar y pegar en Claude: leer el reporte de la agencia, costo máximo por venta, descuentos, anuncios de Meta, conversaciones, página, fichas, reseñas, stock, calendario, instructivos y prioridades.
+- [12 agentes de Claude para tu negocio](https://www.gabiuccello.com/agentes/): instrucciones para copiar y pegar en Claude: leer el reporte de la agencia, costo máximo por venta, descuentos, anuncios de Meta, conversaciones, página, fichas, reseñas, stock, calendario, instructivos y prioridades. Gratis; la primera vez pide el mail.
 
 ## Pages in English
 
 - [Home](https://www.gabiuccello.com/en/): who Gabi Uccello is, Worker, products and software built with AI.
 - [1:1 consulting](https://www.gabiuccello.com/en/consulting/): 60-minute strategy session by video call, USD 400, in English or Spanish, with a prioritized action plan, the recording and a written summary within 48 hours.
-- [Free tools](https://www.gabiuccello.com/en/tools/): seven marketing tools that run in the browser, no sign-up: [UTM builder](https://www.gabiuccello.com/en/tools/utm-builder/), [WhatsApp link generator](https://www.gabiuccello.com/en/tools/whatsapp-link-generator/), [QR code generator](https://www.gabiuccello.com/en/tools/qr-code-generator/), [character counter](https://www.gabiuccello.com/en/tools/character-counter/), [ROAS calculator](https://www.gabiuccello.com/en/tools/roas-calculator/), [discount calculator](https://www.gabiuccello.com/en/tools/discount-calculator/) and [prompt generator](https://www.gabiuccello.com/en/tools/prompt-generator/).
+- [Free tools](https://www.gabiuccello.com/en/tools/): seven marketing tools that run in the browser, free, with an email asked once on first use: [UTM builder](https://www.gabiuccello.com/en/tools/utm-builder/), [WhatsApp link generator](https://www.gabiuccello.com/en/tools/whatsapp-link-generator/), [QR code generator](https://www.gabiuccello.com/en/tools/qr-code-generator/), [character counter](https://www.gabiuccello.com/en/tools/character-counter/), [ROAS calculator](https://www.gabiuccello.com/en/tools/roas-calculator/), [discount calculator](https://www.gabiuccello.com/en/tools/discount-calculator/) and [prompt generator](https://www.gabiuccello.com/en/tools/prompt-generator/).
 
 ## Blog in English
 

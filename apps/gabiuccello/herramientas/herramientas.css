@@ -54,5 +54,15 @@
 .suscribir .consent,.ia .estado{font-size:13.5px;color:var(--dkmute)}
 .ia .estado:empty{display:none}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+/* Mail de la primera vez (lo arma herramientas.js) */
+.acceso{margin:auto;width:min(480px,calc(100vw - 32px));border:0;border-radius:var(--r-lg);background:var(--dk);color:#F2F4F7;padding:30px}
+.acceso::backdrop{background:rgba(10,14,28,.6)}
+.acceso h2{color:#fff;font-size:26px;line-height:1.15;letter-spacing:-.025em;margin:0 32px 10px 0}
+.acceso .texto{color:var(--dkmute);font-size:16.5px;line-height:1.5;margin-bottom:18px}
+.acceso .cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--dkmute);font-size:26px;line-height:1;cursor:pointer}
+.acceso .cerrar:hover{color:#fff}
+.acceso .estado{font-size:14.5px;color:#fff;margin-top:10px}
+.acceso .estado:empty{display:none}
+@media (max-width:640px){.acceso{padding:24px 20px}.acceso .btn{width:100%;justify-content:center}}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 @media (max-width:640px){.campos,.resultados{grid-template-columns:1fr}.panel{padding:20px}.ia .caja{padding:22px}}

@@ -41,3 +41,22 @@ test("agentes: las preguntas visibles son las del JSON-LD", () => {
 test("agentes: está en el sitemap, en llms.txt y en /herramientas/", async () => {
   for (const f of ["sitemap.xml", "llms.txt", "herramientas/index.html"]) assert.ok((await fs.readFile(path.join(SITIO, f), "utf8")).includes("/agentes/"), f);
 });
+
+test("mail de la primera vez: agentes y herramientas pasan por GU.acceso y ninguna página promete uso sin mail", async () => {
+  const js = await fs.readFile(path.join(SITIO, "agentes", "agentes.js"), "utf8");
+  assert.equal((js.match(/GU\.acceso\("agentes"/g) || []).length, 2);
+  assert.ok(!html.includes('id="f-mail"'));
+  const paginas = [];
+  for (const dir of ["herramientas", "en/tools"]) {
+    for (const e of await fs.readdir(path.join(SITIO, dir), { withFileTypes: true })) if (e.isDirectory()) paginas.push(`${dir}/${e.name}/index.html`);
+  }
+  assert.equal(paginas.length, 14);
+  for (const p of paginas) {
+    const h = await fs.readFile(path.join(SITIO, p), "utf8");
+    assert.ok(h.includes('class="tool"') && h.includes("/herramientas/herramientas.js"), p);
+    for (const parte of ["data-copiar-prompt", 'class="suscribir"', 'class="estado"']) assert.ok(h.includes(parte), `${p} sin ${parte}`);
+  }
+  for (const p of [...paginas, "en/index.html", "herramientas/index.html", "en/tools/index.html", "llms.txt", "agentes/index.html"]) {
+    assert.doesNotMatch(await fs.readFile(path.join(SITIO, p), "utf8"), /sin registro|sin dejar (el|tu) mail|no sign-up|without signing up/i, p);
+  }
+});
