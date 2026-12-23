@@ -1,5 +1,5 @@
 /* Blog de gabiuccello.com: se suma a gu.css (tokens, nav, footer, faq). */
-.bhero{padding:56px 0 24px}
+.bhero{padding:56px 22px 24px}
 .bhero.art{max-width:764px}
 .bhero h1{font-size:clamp(36px,5vw,58px);max-width:900px}
 .bhero .lead{max-width:680px}
@@ -42,6 +42,6 @@
 .pcard .kicker{margin-bottom:8px}
 .pcard h3{font-size:22px;line-height:1.2;margin-bottom:8px}
 .pcard p{color:var(--mute);font-size:16px}
-.bindex{padding:20px 0 100px}
+.bindex{padding:20px 22px 100px}
 .bindex .plist{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 @media (max-width:640px){.post{font-size:17px}.autor{flex-direction:column}.cta-post{padding:24px}}
