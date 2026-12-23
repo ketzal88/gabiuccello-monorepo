@@ -16,6 +16,17 @@
 - [Cómo uso Claude Code para manejar una agencia de marketing](https://www.gabiuccello.com/blog/claude-code-agencia-de-marketing/): historial por cliente, conectores, skills, modelos por tarea y lo que no se delega.
 - [Cómo armé una tienda online con Claude, y lo que no pudo hacer](https://www.gabiuccello.com/blog/tienda-online-con-claude/): nombre, catálogo, precios, marca, fotos, carga en Tiendanube y bloqueos reales.
 
+## Herramientas gratis
+
+- [Herramientas gratis](https://www.gabiuccello.com/herramientas/): siete herramientas de marketing que funcionan en el navegador, sin registro.
+- [Generador de UTM](https://www.gabiuccello.com/herramientas/generador-de-utm/): arma links con parámetros UTM para Meta, Google, mail, WhatsApp e Instagram, en minúsculas y sin espacios.
+- [Link de WhatsApp](https://www.gabiuccello.com/herramientas/link-de-whatsapp/): crea un link wa.me con mensaje prellenado y su código QR, con el 9 de los celulares argentinos explicado.
+- [Generador de código QR](https://www.gabiuccello.com/herramientas/generador-de-qr/): convierte un texto o una URL en un QR descargable en PNG, con tamaño y colores a elección.
+- [Contador de caracteres](https://www.gabiuccello.com/herramientas/contador-de-caracteres/): cuenta caracteres, sin espacios y palabras, y valida los límites de un anuncio de Google (RSA).
+- [Calculadora de ROAS](https://www.gabiuccello.com/herramientas/calculadora-roas/): calcula el margen de contribución, el ROAS de equilibrio y el CPA máximo de un producto.
+- [Calculadora de descuentos](https://www.gabiuccello.com/herramientas/calculadora-de-descuento/): suma descuentos apilados, muestra el descuento efectivo total y el margen que queda.
+- [Generador de prompts](https://www.gabiuccello.com/herramientas/generador-de-prompts/): arma prompts de marketing para Claude o ChatGPT según tarea, rubro, producto, público y tono.
+
 ## Blog in English
 
 - [Blog (English)](https://www.gabiuccello.com/en/blog/): the same processes in English.

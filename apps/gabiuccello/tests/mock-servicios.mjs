@@ -14,6 +14,8 @@ export async function iniciarMock() {
     fallarGenerate: false,
     mails: [],                 // Resend: { id, to, subject, text, scheduled_at, cancelado }
     idem: new Map(),           // Idempotency-Key -> id
+    contactos: [],             // Resend: POST /contacts recibidos
+    fallarContactos: 0,        // status a devolver en /contacts (0 = normal)
     filas: new Map(),          // PostgREST
     llamadas: [],
   };
@@ -85,6 +87,13 @@ export async function iniciarMock() {
       st.mails.push({ id, to: b.to[0], from: b.from, subject: b.subject, text: b.text, html: b.html, scheduled_at: b.scheduled_at || null, cancelado: false });
       if (k) st.idem.set(k, id);
       return json(res, 200, { id });
+    }
+    if (p === "/resend/contacts" && req.method === "POST") {
+      if (st.fallarContactos) return json(res, st.fallarContactos, { message: "error" });
+      const b = JSON.parse(body);
+      if (st.contactos.some(c => c.email === b.email)) return json(res, 409, { message: "Contact already exists" });
+      st.contactos.push(b);
+      return json(res, 201, { object: "contact", id: `contacto-${++n}` });
     }
     if ((m = p.match(/^\/resend\/emails\/([^/]+)\/cancel$/)) && req.method === "POST") {
       const mail = st.mails.find(x => x.id === m[1]);

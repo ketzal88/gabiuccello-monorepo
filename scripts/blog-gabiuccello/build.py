@@ -25,6 +25,14 @@ PAGINAS_FIJAS = [  # (url, lastmod) del sitemap que no son del blog
     ("/", "2026-12-20"),
     ("/consultoria.html", "2026-12-22"),
     ("/framework/", "2026-12-21"),
+    ("/herramientas/", "2026-12-22"),
+    ("/herramientas/generador-de-utm/", "2026-12-22"),
+    ("/herramientas/link-de-whatsapp/", "2026-12-22"),
+    ("/herramientas/generador-de-qr/", "2026-12-22"),
+    ("/herramientas/contador-de-caracteres/", "2026-12-22"),
+    ("/herramientas/calculadora-roas/", "2026-12-22"),
+    ("/herramientas/calculadora-de-descuento/", "2026-12-22"),
+    ("/herramientas/generador-de-prompts/", "2026-12-22"),
 ]
 
 PERSONA = {"@type": "Person", "@id": f"{BASE}/#gabi", "name": "Gabi Uccello",
@@ -56,6 +64,7 @@ IDIOMAS = {
                 f'construyo el software de la agencia con Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
         "links": ('<a href="/consultoria.html">Consultoría</a>\n        <a href="/framework/">Code Framework</a>\n'
                   '        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>'),
+        "despues_blog": '\n        <a href="/herramientas/">Herramientas</a>',
         "boton": '<a class="btn sm" href="/framework/">Construí con IA</a>',
         "copy": "© 2026 Gabi Uccello. Todos los derechos reservados.",
         "indice_title": "Blog de Gabi Uccello: IA, marketing y construir sin código",
@@ -76,7 +85,7 @@ IDIOMAS = {
         "bio": ('Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing '
                 'agency for ecommerce brands in Argentina. 17 years in digital marketing; I started as a senior JavaScript '
                 f'developer and now build the agency\'s software with Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
-        "links": "",
+        "links": "", "despues_blog": "",
         "boton": f'<a class="btn sm" href="{LI}" target="_blank" rel="noopener">Connect on LinkedIn</a>',
         "copy": "© 2026 Gabi Uccello. All rights reserved.",
         "indice_title": "Gabi Uccello's Blog: AI, marketing and building without code",
@@ -138,7 +147,7 @@ def nav(L, otro_url):
       <button class="burger" aria-label="{T['menu']}" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="links">
         {T['links']}
-        <a href="{T['prefijo']}" class="on">Blog</a>
+        <a href="{T['prefijo']}" class="on">Blog</a>{T['despues_blog']}
         <a href="{otro_url}" hreflang="{cod}" lang="{cod}">{nombre}</a>
         {T['boton']}
       </div>
@@ -156,7 +165,7 @@ def footer(L, otro_url):
       <a class="logo" href="/">Gabi Uccello<i></i></a>
       <nav>
         {T['links']}
-        <a href="{T['prefijo']}">Blog</a>
+        <a href="{T['prefijo']}">Blog</a>{T['despues_blog']}
         <a href="{otro_url}" hreflang="{cod}" lang="{cod}">{nombre}</a>
         <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
       </nav>

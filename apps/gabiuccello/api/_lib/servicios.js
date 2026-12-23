@@ -144,6 +144,20 @@ export async function enviarMail({ to, subject, text, html, scheduledAt, idem })
   return r.body.id;
 }
 
+// Alta en la lista de correo. 409/422 = el contacto ya existe: para el visitante es lo mismo que un alta.
+export async function crearContacto(email) {
+  const c = cfg().resend;
+  const body = { email, unsubscribed: false };
+  if (c.segment) body.segments = [{ id: c.segment }];
+  const r = await pedir(`${c.api}/contacts`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (r.ok || r.status === 409 || r.status === 422) return true;
+  throw new Error(`resend contacto ${r.status}`);
+}
+
 export async function cancelarMail(id) {
   const c = cfg().resend;
   const r = await pedir(`${c.api}/emails/${encodeURIComponent(id)}/cancel`, {

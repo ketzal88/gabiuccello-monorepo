@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de descuentos: precio final y margen real</title>
+<meta name="description" content="Calculadora de descuentos gratis: sumá descuentos apilados, mirá el precio final y el descuento efectivo total, y chequeá cuánto margen te queda sobre el costo.">
+<link rel="canonical" href="https://www.gabiuccello.com/herramientas/calculadora-de-descuento/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.gabiuccello.com/herramientas/calculadora-de-descuento/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Calculadora de descuentos: precio final y margen real">
+<meta property="og:description" content="Calculadora de descuentos gratis: sumá descuentos apilados, mirá el precio final y el descuento efectivo total, y chequeá cuánto margen te queda sobre el costo.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora de descuentos: precio final y margen real">
+<meta name="twitter:description" content="Calculadora de descuentos gratis: sumá descuentos apilados, mirá el precio final y el descuento efectivo total, y chequeá cuánto margen te queda sobre el costo.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/gabi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/herramientas/herramientas.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://www.gabiuccello.com/herramientas/calculadora-de-descuento/#app","name":"Calculadora de descuentos apilados","url":"https://www.gabiuccello.com/herramientas/calculadora-de-descuento/","description":"Calcula el precio final y el descuento efectivo total cuando se suman varios descuentos sobre el mismo precio de lista, y el margen que queda sobre el costo.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://www.gabiuccello.com/#gabi"},"publisher":{"@id":"https://www.gabiuccello.com/#gabi"}},
+{"@type":"Person","@id":"https://www.gabiuccello.com/#gabi","name":"Gabi Uccello","url":"https://www.gabiuccello.com/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.gabiuccello.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://www.gabiuccello.com/herramientas/"},{"@type":"ListItem","position":3,"name":"Calculadora de descuentos","item":"https://www.gabiuccello.com/herramientas/calculadora-de-descuento/"}]},
+{"@type":"FAQPage","@id":"https://www.gabiuccello.com/herramientas/calculadora-de-descuento/#faq","mainEntity":[
+{"@type":"Question","name":"¿Un 20% más un 15% es un 35% de descuento?","acceptedAnswer":{"@type":"Answer","text":"No. Cuando los descuentos se apilan, el segundo se aplica sobre el precio que ya tiene el primero. Un 20% y después un 15% dan 32% de descuento total, porque 1 − 0,80 × 0,85 = 0,32."}},
+{"@type":"Question","name":"¿Importa el orden de los descuentos?","acceptedAnswer":{"@type":"Answer","text":"No para el precio final: multiplicar en un orden o en otro da el mismo resultado. Sí importa si alguno de los descuentos es un monto fijo en pesos, porque ahí cambia sobre qué precio se aplica."}},
+{"@type":"Question","name":"¿Cómo se calcula el margen después del descuento?","acceptedAnswer":{"@type":"Answer","text":"Es el precio final menos el costo del producto. El porcentaje se mide sobre el precio final, que es lo que realmente cobrás. Si da negativo, cada venta con esa combinación de descuentos te hace perder plata."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        <a href="/consultoria.html">Consultoría</a>
+        <a href="/framework/">Code Framework<span class="new">Nuevo</span></a>
+        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>
+        <a href="/blog/">Blog</a>
+        <a href="/herramientas/" class="on">Herramientas</a>
+        <a class="btn sm" href="/framework/">Construí con IA</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero">
+  <div class="crumbs"><a href="/">Inicio</a> / <a href="/herramientas/">Herramientas</a> / Calculadora de descuentos</div>
+  <h1>Calculadora de descuentos apilados</h1>
+  <p class="lead">Esta calculadora de descuentos te muestra el precio final y el descuento real cuando se suman varias promociones sobre el mismo producto. Si cargás el costo, también te dice cuánto margen te queda.</p>
+</header>
+
+<section class="tool">
+  <div class="panel">
+    <div class="campos">
+      <div class="campo"><label for="d-lista">Precio de lista ($)</label><input id="d-lista" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+      <div class="campo"><label for="d-costo">Costo del producto ($, opcional)</label><input id="d-costo" type="number" inputmode="decimal" min="0" step="any" placeholder="Para ver el margen"></div>
+    </div>
+    <div class="grupo"><h3>Descuentos que se apilan</h3><div id="d-filas"></div>
+      <button class="btn ghost sm" type="button" id="d-sumar">+ Sumar descuento</button></div>
+    <div class="resultados">
+      <div class="res"><small>Precio final</small><b id="o-final">-</b></div>
+      <div class="res"><small>Descuento efectivo</small><b id="o-desc">-</b></div>
+      <div class="res" id="b-margen"><small>Margen que queda</small><b id="o-margen">-</b><span id="o-mpct" class="cnt"></span></div>
+    </div>
+    <p class="aviso" id="d-aviso" role="status"></p>
+  </div>
+</section>
+
+<section class="ia" data-herramienta="calculadora-de-descuento">
+  <div class="caja">
+    <div class="kicker">Hacelo con IA</div>
+    <h2>Revisá tus promos con Claude antes de lanzarlas</h2>
+    <p>Un prompt para pegar tu catálogo con costos y que Claude te diga qué productos quedan en pérdida con cada combinación de descuentos.</p>
+    <div class="prompt"><pre>Actuá como analista comercial de un ecommerce en Argentina.
+
+Voy a lanzar estas promociones al mismo tiempo: [LISTA DE PROMOS, POR EJEMPLO 20% LLEVANDO 3 UNIDADES, 15% PAGANDO POR TRANSFERENCIA, CUPÓN DE 10% PRIMERA COMPRA].
+Decime primero cuáles se pueden apilar entre sí según cómo las describo, y si hay algo que no esté claro, preguntame.
+
+Te pego abajo mi catálogo con nombre del producto, precio de lista y costo:
+
+[PEGÁ ACÁ LA TABLA O EL CSV]
+
+Para cada producto calculá:
+1. El precio final en el peor caso, con todas las promos apilables activas (los descuentos se multiplican, no se suman).
+2. El descuento efectivo total en %.
+3. El margen en $ y en % sobre el precio final.
+
+Ordená la tabla de menor a mayor margen y marcá los productos que quedan con menos de [MARGEN MÍNIMO ACEPTABLE]% de margen o en negativo. Al final, proponeme 2 ajustes concretos a las promos para que ningún producto quede por debajo de ese mínimo.</pre></div>
+    <button class="btn" type="button" data-copiar-prompt>Copiar prompt</button>
+    <form class="suscribir" hidden>
+      <div class="linea"><input type="email" required maxlength="320" placeholder="tu@mail.com" aria-label="Tu mail" autocomplete="email"><button class="btn" type="submit">Ver y copiar el prompt</button></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="consent">Te sumo a mi lista de correo. Te das de baja cuando quieras.</p>
+    </form>
+    <p class="estado" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<article class="post">
+  <div class="guia">
+    <h2>Cómo se usa</h2>
+    <p>Cargá el precio de lista del producto. Después agregá una fila por cada descuento que se puede sumar en la misma compra: la promo por cantidad, el descuento por transferencia, un cupón, el día de envío gratis convertido a porcentaje. Podés sumar y sacar filas con los botones.</p>
+    <p>La calculadora aplica los descuentos uno detrás del otro, que es como funcionan en casi todas las tiendas online. Por eso el descuento efectivo no es la suma de los porcentajes: se calcula como 1 − (1 − d1) × (1 − d2) × ... Con un 20% y un 15%, el total no es 35% sino 32%.</p>
+    <p>Si completás el costo del producto, vas a ver el margen que queda en pesos y en porcentaje del precio final. Cuando el margen da negativo, la calculadora te avisa en rojo.</p>
+    <h2>Para qué sirve</h2>
+    <p>Las promos se arman de a una, pero el cliente las usa todas juntas. Un caso real, contado en el artículo sobre <a href="/blog/tienda-online-con-claude/">cómo armé una tienda online con Claude</a>: el 15% por transferencia se sumaba arriba de la promo por cantidad y, en el peor caso, el descuento llegaba a 32% sobre el precio de lista. Con ese número adelante se revisó el margen de cada producto antes de lanzar la promo, no después de la primera venta a pérdida.</p>
+    <p>Usala antes de cada fecha comercial (Hot Sale, Cyber Monday, Black Friday) para probar combinaciones y elegir la que vende sin regalar el margen. Después llevá el precio final a la <a href="/herramientas/calculadora-roas/">calculadora de ROAS</a>: con menos margen, el ROAS mínimo que necesitan tus campañas sube.</p>
+  </div>
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Un 20% más un 15% es un 35% de descuento?</summary><p>No. Cuando los descuentos se apilan, el segundo se aplica sobre el precio que ya tiene el primero. Un 20% y después un 15% dan 32% de descuento total, porque 1 − 0,80 × 0,85 = 0,32.</p></details>
+    <details><summary>¿Importa el orden de los descuentos?</summary><p>No para el precio final: multiplicar en un orden o en otro da el mismo resultado. Sí importa si alguno de los descuentos es un monto fijo en pesos, porque ahí cambia sobre qué precio se aplica.</p></details>
+    <details><summary>¿Cómo se calcula el margen después del descuento?</summary><p>Es el precio final menos el costo del producto. El porcentaje se mide sobre el precio final, que es lo que realmente cobrás. Si da negativo, cada venta con esa combinación de descuentos te hace perder plata.</p></details>
+  </div>
+  <div class="cta-post">
+    <h3>¿Querés armar promos que vendan sin perder margen?</h3>
+    <p>En una sesión 1:1 de 60 minutos revisamos tus precios, tus promos y tus campañas, y te llevás un plan de acción en orden.</p>
+    <a class="btn shine" href="/consultoria.html">Ver la consultoría <span class="arr">→</span></a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/">Gabi Uccello<i></i></a>
+      <nav>
+        <a href="/consultoria.html">Consultoría</a>
+        <a href="/framework/">Code Framework</a>
+        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>
+        <a href="/blog/">Blog</a>
+        <a href="/herramientas/">Herramientas</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="/gu.js"></script>
+<script src="/herramientas/herramientas.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var n = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var plata = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 });
+  var num = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+  var cuenta = 0;
+
+  function fila(valor, nombre) {
+    cuenta++;
+    var d = document.createElement("div");
+    d.className = "fila";
+    d.innerHTML = '<div class="campo"><label for="dn' + cuenta + '">Descuento</label><input id="dn' + cuenta + '" class="d-nom" placeholder="Ej: transferencia"></div>' +
+      '<div class="campo" style="max-width:140px"><label for="dp' + cuenta + '">%</label><input id="dp' + cuenta + '" class="d-pct" type="number" inputmode="decimal" min="0" max="100" step="any"></div>' +
+      '<button type="button" class="quitar" aria-label="Quitar descuento">×</button>';
+    d.querySelector(".d-nom").value = nombre || "";
+    d.querySelector(".d-pct").value = valor == null ? "" : valor;
+    d.querySelector(".quitar").addEventListener("click", function () { d.remove(); calcular(); });
+    d.querySelectorAll("input").forEach(function (el) { el.addEventListener("input", calcular); });
+    $("d-filas").appendChild(d);
+  }
+
+  function calcular() {
+    var lista = n($("d-lista")), queda = 1, aviso = [];
+    document.querySelectorAll(".d-pct").forEach(function (el) {
+      var p = Math.min(100, Math.max(0, n(el)));
+      queda *= 1 - p / 100;
+    });
+    var final = lista * queda;
+    $("o-final").textContent = lista > 0 ? plata.format(final) : "-";
+    $("o-desc").textContent = num.format((1 - queda) * 100) + "%";
+    var costoTxt = $("d-costo").value.trim();
+    $("b-margen").classList.remove("malo");
+    if (!costoTxt || lista <= 0) {
+      $("o-margen").textContent = "-";
+      $("o-mpct").textContent = "";
+    } else {
+      var margen = final - n($("d-costo"));
+      $("o-margen").textContent = plata.format(margen);
+      $("o-mpct").textContent = final > 0 ? num.format(margen / final * 100) + "% del precio final" : "";
+      if (margen < 0) { $("b-margen").classList.add("malo"); aviso.push("Margen negativo: con estos descuentos perdés plata en cada venta."); }
+    }
+    $("d-aviso").textContent = aviso.join(" ");
+  }
+
+  fila(20, "Promo por cantidad");
+  fila(15, "Transferencia");
+  $("d-sumar").addEventListener("click", function () { fila(null, ""); calcular(); });
+  $("d-lista").addEventListener("input", calcular);
+  $("d-costo").addEventListener("input", calcular);
+  calcular();
+})();
+</script>
+</body>
+</html>

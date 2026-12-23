@@ -56,6 +56,7 @@ export function cfg() {
       key: e("RESEND_API_KEY", ""),
       from: e("MAIL_FROM", ""),
       replyTo: e("MAIL_REPLY_TO", ""),
+      segment: e("RESEND_SEGMENT_ID", ""), // segmento de la lista de correo de /herramientas (opcional)
       api: e("RESEND_API_BASE", "https://api.resend.com"),
     },
     store: {
