@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   try {
     if (q.get("tipo") === "sesion") { // sesión 1:1 suelta (sesion.html)
       const r = await resolverSesionSuelta(q.get("session_id"));
-      return send(res, 200, r.estado === "pagado" ? { pagado: true, agenda: r.agenda } : { pagado: false, motivo: r.estado });
+      return send(res, 200, r.estado === "pagado" ? { pagado: true, agenda: r.agenda, producto: "sesion", valor: r.valor, moneda: r.moneda } : { pagado: false, motivo: r.estado });
     }
     const r = await resolverCompra({
       session_id: q.get("session_id"),

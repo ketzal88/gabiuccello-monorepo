@@ -161,6 +161,7 @@
         enviar.disabled = false;
         if (status === 400) { estado.textContent = T.accesoInvalido; mail.focus(); return; }
         // Si falla el servicio, la persona entra igual y se le vuelve a pedir en la próxima visita.
+        if (status === 200 && window.guEvento) window.guEvento("generate_lead", { origen: d.dataset.origen });
         entrar(status === 200);
       });
     });
@@ -240,6 +241,7 @@
         .then(function (ok) {
           enviar.disabled = false;
           if (!ok) { estado.textContent = T.errorMail; return; }
+          if (window.guEvento) window.guEvento("generate_lead", { origen: herramienta });
           liberar(true);
           abrirYCopiar();
         }, function () {

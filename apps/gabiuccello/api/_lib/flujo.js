@@ -245,6 +245,8 @@ export function vistaPublica(rec) {
   return {
     pagado: true,
     medio: rec.medio,
+    valor: Number(rec.monto) || 0, // para el purchase de GA4 (ga.js)
+    moneda: rec.moneda,
     sesion: !!rec.sesion,
     agenda: rec.sesion ? c.agendaUrl || null : null,
     email: rec.email,
@@ -272,5 +274,5 @@ export async function resolverSesionSuelta(session_id) {
     : s.amount_total === c.montoSesionCentavos && s.currency === c.moneda;
   if (!esSesion) return { estado: "no_encontrado" };
   if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
-  return { estado: "pagado", agenda: cfg().agendaUrl || null };
+  return { estado: "pagado", agenda: cfg().agendaUrl || null, valor: s.amount_total / 100, moneda: s.currency.toUpperCase() };
 }

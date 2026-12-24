@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/ga.js"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Gracias · Code Framework</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,7 +271,8 @@ $("gh-form").addEventListener("submit", async e => {
   try {
     const r = await fetch("/api/pago?" + new URLSearchParams(ident));
     const d = await r.json();
-    d.pagado ? pintar(d) : sinPago(d.motivo);
+    if (!d.pagado) return sinPago(d.motivo);
+    pintar(d); window.guCompra?.(ident.session_id || ident.payment_id, d);
   } catch { sinPago("error"); }
 })();
 </script>
