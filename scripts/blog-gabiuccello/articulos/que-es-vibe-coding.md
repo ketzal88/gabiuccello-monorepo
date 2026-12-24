@@ -9,6 +9,7 @@
   "keyword": "vibe coding",
   "title": "Qué es vibe coding y cómo empezar sin saber programar",
   "h1": "Qué es vibe coding y cómo empezar sin saber programar",
+  "pregunta": "¿Qué es vibe coding?",
   "description": "Qué es vibe coding, de dónde sale el término, cómo lo hago con Claude y las tres reglas que uso para que lo que construyo no se rompa al primer uso.",
   "intro": "Vibe coding es construir software pidiéndole a una IA lo que querés, en lenguaje común, y aceptar el código que escribe sin leerlo línea por línea. Vos mirás si anda y, si no anda, se lo decís. Yo construyo casi todo así, con Claude, y por eso además de contarte de dónde sale el término te muestro cómo lo hago y qué reglas le tuve que poner para que las cosas no se rompan al primer uso.",
   "corto": [

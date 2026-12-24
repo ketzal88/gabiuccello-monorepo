@@ -9,6 +9,7 @@
   "keyword": "roas",
   "title": "Qué es el ROAS y cómo calcularlo para saber si ganás plata",
   "h1": "Qué es el ROAS, cómo se calcula y cuál es tu ROAS de equilibrio",
+  "pregunta": "¿Qué es el ROAS y cómo se calcula?",
   "description": "Qué es el ROAS, la fórmula para calcularlo, en qué se diferencia del ROI y del MER, y cómo sacar tu ROAS de equilibrio según el margen de cada producto.",
   "intro": "El ROAS es lo que facturás con tus anuncios por cada peso que ponés en ellos. Se calcula dividiendo las ventas atribuidas a la publicidad por la inversión, así que un ROAS de 4 quiere decir que vendiste $4 por cada $1 de anuncios. Con ese dato todavía no sabés si ganaste plata, porque falta tu margen. Para eso está el ROAS de equilibrio, que es el punto desde el cual cada venta empieza a dejarte algo, y en este artículo te muestro cómo sacar el tuyo y en qué se diferencia todo esto del ROI y del MER.",
   "corto": [

@@ -9,6 +9,7 @@
   "keyword": "whatsapp business",
   "title": "WhatsApp Business: How to Use It to Sell, App vs API",
   "h1": "WhatsApp Business: how to use it to sell",
+  "pregunta": "How do you use WhatsApp Business to sell?",
   "description": "How to sell with WhatsApp Business: app vs API, catalog setup, greeting and away messages, click to chat links, ads that open WhatsApp and how pricing works.",
   "intro": "To sell with WhatsApp Business, set up your account with a profile, a catalog and automated messages, make it easy for people to start a chat with a link or an ad, and keep track of where each sale came from. If you or a small team answer the chats, the WhatsApp Business app is enough. The API, which WhatsApp calls the WhatsApp Business Platform, makes sense when you get so many messages that you need to automate them or connect them to your systems.",
   "corto": [

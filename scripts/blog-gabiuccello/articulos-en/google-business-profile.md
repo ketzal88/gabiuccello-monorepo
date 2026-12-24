@@ -9,6 +9,7 @@
   "keyword": "google business profile",
   "title": "Google Business Profile: How to Set It Up and Rank on Maps",
   "h1": "Google Business Profile: how to set it up and show up on Google Maps",
+  "pregunta": "What is a Google Business Profile and how do you show up on Google Maps?",
   "description": "How to create and verify a free Google Business Profile, what to fill in and what to avoid, how to ask for reviews within the rules, and how Google ranks you.",
   "intro": "A Google Business Profile is the free listing that shows your business on Google Search and Google Maps. It used to be called Google My Business. To show up, you create or claim the profile, verify it, fill it in with accurate details and keep collecting reviews. You can't pay to move up, because Google ranks local results by relevance, distance and prominence, but you can do a lot with how you fill it in. This is how we set it up at Worker, the digital marketing agency I founded in Argentina.",
   "corto": [

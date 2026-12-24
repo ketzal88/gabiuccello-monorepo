@@ -9,6 +9,7 @@
   "keyword": "claude code for marketing",
   "title": "Claude Code for Marketing: How I Run My Agency With It",
   "h1": "Claude Code for marketing: how I run my agency with it",
+  "pregunta": "How do you use Claude Code for marketing at an agency?",
   "description": "How the system I use to run Worker is built: a history for every client, connectors to the ad accounts, skills, and the rules that keep Claude honest.",
   "intro": "I use Claude Code for marketing at Worker, the agency I founded, and I don't mean a chat that writes copy. It reads each client's history, checks the ad accounts, writes deliverables and logs what it did, so it has become the place I work from. I'll show you how it's built, and also the rules I had to give it so it doesn't make up numbers or make decisions that are mine.",
   "corto": [

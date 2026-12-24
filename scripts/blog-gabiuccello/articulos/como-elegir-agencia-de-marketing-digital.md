@@ -9,6 +9,7 @@
   "keyword": "agencia de marketing digital",
   "title": "Cómo elegir una agencia de marketing digital, desde adentro",
   "h1": "Cómo elegir una agencia de marketing digital: lo que miro desde adentro",
+  "pregunta": "¿Cómo elegir una agencia de marketing digital?",
   "description": "Qué preguntar antes de contratar una agencia de marketing digital, qué señales indican que conviene seguir buscando y qué tiene que pasar el primer mes.",
   "intro": "Para elegir una agencia de marketing digital, antes que el precio miraría que las cuentas queden a tu nombre, que los reportes salgan de los datos de la plataforma y que nadie te prometa un resultado fijo. El resto lo vas a ver en el primer mes de trabajo. Fundé Worker hace años y estuve de los dos lados de la mesa, así que te cuento qué preguntaría yo si hoy tuviera que contratar una.",
   "corto": [

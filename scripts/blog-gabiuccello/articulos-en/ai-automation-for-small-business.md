@@ -9,6 +9,7 @@
   "keyword": "ai automation for small business",
   "title": "AI Automation for Small Business: What to Automate First",
   "h1": "AI automation for small business: what to automate first",
+  "pregunta": "What should a small business automate first with AI?",
   "description": "How to pick what to automate with AI in a small business: frequency, time and risk, real cases from my agency, tools, what it costs and the common mistakes.",
   "intro": "If you're looking into AI automation for small business, start with something your team does over and over, that takes real time and that doesn't break anything if it goes wrong. Leave whatever touches money or talks to customers for later, and keep a person reviewing it. That's how I decide what to automate at Worker, the marketing agency I founded in Argentina, and below I tell you what we've automated so far, with which tools, and the mistakes I see most.",
   "corto": [

@@ -9,6 +9,7 @@
   "keyword": "vender por whatsapp",
   "title": "Cómo vender por WhatsApp: app, API, catálogo y anuncios",
   "h1": "Cómo vender por WhatsApp con WhatsApp Business",
+  "pregunta": "¿Cómo vender por WhatsApp con WhatsApp Business?",
   "description": "Cómo vender por WhatsApp: app o API de WhatsApp Business, catálogo, mensajes automáticos, links con mensaje armado, anuncios a WhatsApp y cómo medir ventas.",
   "intro": "Para vender por WhatsApp necesitás una cuenta de WhatsApp Business con perfil, catálogo y mensajes automáticos, y un camino corto para que la gente te escriba, como un link con el mensaje armado o un anuncio que abre el chat. También te hace falta alguna forma de saber de dónde vino cada venta. Si atendés vos o un equipo chico, alcanza con la app. La API de WhatsApp Business te conviene cuando son tantos mensajes que necesitás automatizar o conectar el chat con tus sistemas.",
   "corto": [

@@ -9,6 +9,7 @@
   "keyword": "crear una app con ia",
   "title": "Cómo crear una app con IA sin saber programar (con Claude)",
   "h1": "Cómo crear una app con IA sin saber programar",
+  "pregunta": "¿Cómo crear una app con IA sin saber programar?",
   "description": "Qué necesitás, cómo pedirle las cosas a Claude y dónde se rompe. La guía que uso para construir apps, webs y automatizaciones sin escribir código.",
   "intro": "Sí, podés crear una app con IA sin saber programar. Instalás la app de Claude, le contás qué querés que haga, y Claude escribe el código, lo prueba y lo publica. A vos te queda la parte que él no puede adivinar: qué problema resuelve la app, para quién es y cómo te vas a dar cuenta de que funciona. Yo trabajo así todos los días y este es el proceso que sigo.",
   "corto": [

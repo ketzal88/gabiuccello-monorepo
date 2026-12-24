@@ -8,6 +8,7 @@
   "keyword": "vender por mercado libre",
   "title": "Cómo vender por Mercado Libre: costos, precio y fichas",
   "h1": "Cómo vender por Mercado Libre sin perder plata en cada venta",
+  "pregunta": "¿Cómo vender por Mercado Libre y cuánto cobra por venta?",
   "description": "Cómo vender por Mercado Libre en Argentina: costos oficiales, cómo calcular el precio, qué hace que una publicación venda y cuándo sumar tienda propia.",
   "intro": "Para vender por Mercado Libre necesitás una cuenta de vendedor, publicaciones con el título, las fotos y la ficha completos, y un precio que cubra lo que te cobran por cada venta. Publicar es gratis y pagás cuando vendés: según la página oficial, entre 10,40% y 17,75% del precio, más un costo por unidad en productos baratos y lo que sumes por cuotas y envío. Donde más plata se pierde es en el precio, así que te muestro cómo lo calculamos en Worker, qué miramos cuando una publicación no vende y cuándo conviene tener además una tienda propia.",
   "corto": [

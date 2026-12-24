@@ -9,6 +9,7 @@
   "keyword": "publicidad en instagram",
   "title": "Publicidad en Instagram: cómo hacerla y cuánto cuesta",
   "h1": "Cómo hacer publicidad en Instagram y cuánto cuesta",
+  "pregunta": "¿Cómo hacer publicidad en Instagram y cuánto cuesta?",
   "description": "Cómo hacer publicidad en Instagram desde el Administrador de anuncios, cómo funciona la subasta de Meta, si hay presupuesto mínimo y cómo medir lo que vende.",
   "intro": "La publicidad en Instagram se compra en Meta, el mismo sistema que vende los anuncios de Facebook, y no tiene un precio fijo: vos definís cuánto querés gastar y cada impresión se define en una subasta. Podés promocionar una publicación desde el perfil, que es lo más rápido, o armar una campaña en el Administrador de anuncios, que es lo que hacemos en Worker. Te cuento cómo la armamos, qué hace que salga más cara o más barata y cómo saber si te está vendiendo.",
   "corto": [

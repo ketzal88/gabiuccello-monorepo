@@ -9,6 +9,7 @@
   "keyword": "break even point",
   "title": "Break Even Point: How to Calculate It, With a Simple Example",
   "h1": "How to calculate the break even point for your business, with an example",
+  "pregunta": "What is the break even point and how do you calculate it?",
   "description": "Break even point formulas in units and sales, contribution margin, gross and net profit margin, margin vs markup, and how much you can spend on ads.",
   "intro": "The break even point is how much you need to sell to cover your costs, so that you neither make nor lose money. To get it, you divide your fixed costs by what each sale leaves you after paying its variable costs. Once you have that number you know how much you have to sell each month, what a discount really costs you and how much you can pay for ads. I'll go through the formulas with an example, and show you how we use them at Worker.",
   "corto": [

@@ -9,6 +9,7 @@
   "keyword": "tiendanube vs shopify",
   "title": "Tiendanube vs Shopify: cuál elegir si vendés en Argentina",
   "h1": "Tiendanube vs Shopify: cuál conviene para vender en Argentina",
+  "pregunta": "¿Conviene Tiendanube o Shopify para vender en Argentina?",
   "description": "Comparo Tiendanube y Shopify desde una agencia que trabaja con las dos: costos oficiales, cobros locales, apps, facturación en Argentina y cuándo migrar.",
   "intro": "En Tiendanube vs Shopify, para la mayoría de las marcas que venden en Argentina gana Tiendanube, porque cobra en pesos, trae su propio medio de pago y se conecta fácil con la facturación de ARCA. Shopify te conviene si vendés en varios países o necesitás un ecosistema de apps más grande, siempre que estés dispuesto a pagar en dólares y a armar los cobros con terceros. Trabajo con las dos en Worker, la agencia que fundé, así que te cuento cómo las comparo cuando un cliente me pregunta.",
   "corto": [

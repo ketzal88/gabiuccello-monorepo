@@ -9,6 +9,7 @@
   "keyword": "business in argentina",
   "title": "Starting a Business in Argentina: The Practical First Steps",
   "h1": "Starting a business in Argentina: the practical steps before you spend",
+  "pregunta": "How do you start a business in Argentina?",
   "description": "Monotributo or general tax regime, how to get paid, your first sales channel and how to validate an idea before you invest: the practical side of it.",
   "intro": "To start a business in Argentina, first register with ARCA, the national tax agency (most people begin under the monotributo, the simplified regime), choose a simple way to get paid and make sure someone wants what you sell. The logo can wait, and the rest gets sorted out along the way. I've spent 17 years in digital marketing and Worker, the agency I founded, is here in Argentina, so this is what I'd do if I were starting from scratch today.",
   "corto": [

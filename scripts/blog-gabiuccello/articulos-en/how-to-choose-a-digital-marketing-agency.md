@@ -9,6 +9,7 @@
   "keyword": "digital marketing agency",
   "title": "How to Choose a Digital Marketing Agency (from the Inside)",
   "h1": "How to choose a digital marketing agency: what I look at from the inside",
+  "pregunta": "How do you choose a digital marketing agency?",
   "description": "What to ask before hiring a digital marketing agency, the red flags that mean you should keep looking, and what should happen in the first month.",
   "intro": "Before you compare prices to choose a digital marketing agency, make sure the ad accounts will be in your name, the reports come from platform data and nobody is promising you a fixed result. The rest you'll see in the first month of work. I'm the founder of one, Worker, in Argentina, and I've sat on both sides of the table, so these are the questions I'd ask if I had to hire an agency today.",
   "corto": [

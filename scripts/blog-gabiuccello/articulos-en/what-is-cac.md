@@ -9,6 +9,7 @@
   "keyword": "cac",
   "title": "What Is CAC? How to Calculate It and How to Bring It Down",
   "h1": "What is CAC (customer acquisition cost) and how to lower it",
+  "pregunta": "What is CAC and how is it calculated?",
   "description": "What CAC is, the formula with every cost it should include, how it relates to LTV, how much you can pay per new customer and what actually brings it down.",
   "intro": "CAC, or customer acquisition cost, is what it costs you to win one new customer: everything you spent on marketing and sales in a period divided by the new customers from that same period. The number means little until you compare it with what that customer leaves you, on the first order and on the ones that come after, because that's what tells you if your growth is profitable. Let's go through the formula, the costs people forget to include, how it relates to LTV and what I'd do to bring it down.",
   "corto": [

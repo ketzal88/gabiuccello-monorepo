@@ -9,6 +9,7 @@
   "keyword": "tienda online con claude",
   "title": "Cómo armé una tienda online con Claude (y lo que no pudo)",
   "h1": "Cómo armé una tienda online con Claude, y lo que no pudo hacer",
+  "pregunta": "¿Qué hace Claude y qué hace una persona al armar una tienda online?",
   "description": "Nombre, catálogo, precios, marca, fotos y carga en Tiendanube: lo que hizo Claude para armar una tienda desde cero, con los números del armado.",
   "intro": "Estoy armando una tienda online con Claude y me propuse llevarla de 0 a 100 ventas. Se llama Básicos de Algodón. Claude hace todo lo que pasa en una pantalla, y yo pongo la plata, firmo lo legal, compro el stock y despacho. Acá cuento lo que hizo antes de la apertura, desde elegir el nombre hasta programar una app, y también dónde se trabó.",
   "corto": [

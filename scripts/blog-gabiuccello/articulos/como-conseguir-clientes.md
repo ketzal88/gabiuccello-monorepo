@@ -9,6 +9,7 @@
   "keyword": "conseguir clientes",
   "title": "Cómo conseguir clientes para tu pyme: canales y cómo medir",
   "h1": "Cómo conseguir clientes para tu negocio",
+  "pregunta": "¿Cómo conseguir clientes para tu negocio?",
   "description": "Cómo conseguir clientes con referidos, Google, WhatsApp, redes y anuncios, en qué orden probarlos y cómo calcular cuánto te cuesta cada cliente nuevo.",
   "intro": "Para conseguir clientes, empezá por lo que ya tenés: los que ya te compraron y te pueden recomendar, y la gente que ya te busca en Google o te escribe por WhatsApp. Después sumá los canales que salen a buscar gente nueva, como el contenido en redes y los anuncios pagos. Y desde el primer día medí cuánto te cuesta cada cliente, porque con ese número vas a decidir a qué canal ponerle más plata y cuál cortar. Acá te dejo el orden en que lo haría yo.",
   "corto": [

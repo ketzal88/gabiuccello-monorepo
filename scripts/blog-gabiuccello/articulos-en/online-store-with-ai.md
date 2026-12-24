@@ -9,6 +9,7 @@
   "keyword": "online store with ai",
   "title": "How I Built an Online Store with AI (and Where It Stopped)",
   "h1": "How I built an online store with AI, and where it stopped",
+  "pregunta": "What does AI do and what does a person do when building an online store?",
   "description": "Name, catalog, pricing, brand, photos and store setup: what Claude did to build an online store from scratch, with the real numbers from the build.",
   "intro": "I set out to take an online store with AI from 0 to 100 sales. It's called Básicos de Algodón (Cotton Basics) and it's in Argentina. The deal is that Claude does everything that happens on a screen, while I put up the money, sign the legal paperwork, buy the stock and ship the orders. This is what it did before launch, with the numbers from the build, and also the places where it got stuck and I had to step in.",
   "corto": [

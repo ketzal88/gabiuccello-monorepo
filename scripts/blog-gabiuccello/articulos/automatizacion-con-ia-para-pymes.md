@@ -9,6 +9,7 @@
   "keyword": "automatización con ia",
   "title": "Automatización con IA para pymes: qué automatizar primero",
   "h1": "Automatización con IA para pymes: qué conviene automatizar primero",
+  "pregunta": "¿Qué conviene automatizar primero con IA en una pyme?",
   "description": "Cómo elegir qué automatizar con IA en una pyme: frecuencia, tiempo y riesgo, casos reales que uso en Worker, herramientas, qué cuesta y errores comunes.",
   "intro": "La automatización con IA en una pyme conviene empezarla por las tareas que se repiten mucho, llevan tiempo y no rompen nada si salen mal. Lo que toca plata o habla con clientes lo dejaría para después, y siempre con una persona que revise. Es el criterio que uso en Worker, la agencia que fundé, y en mis otros proyectos. Acá te muestro qué automaticé, con qué herramientas, y los errores que más veo.",
   "corto": [

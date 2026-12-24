@@ -9,6 +9,7 @@
   "keyword": "punto de equilibrio",
   "title": "Punto de equilibrio: cómo calcularlo con un ejemplo simple",
   "h1": "Cómo calcular el punto de equilibrio de tu negocio, con un ejemplo",
+  "pregunta": "¿Qué es el punto de equilibrio y cómo se calcula?",
   "description": "Fórmulas del punto de equilibrio en unidades y en pesos, margen de contribución, margen de ganancia bruto y neto, y cuánto podés gastar en anuncios sin perder.",
   "intro": "El punto de equilibrio es la cantidad que tenés que vender para que lo que entra iguale lo que gastás, o sea, para no ganar ni perder. Se calcula dividiendo tus costos fijos por lo que te deja cada venta después de pagar sus costos variables. Con ese número sabés cuánto tenés que vender por mes, qué pasa si hacés un descuento y cuánto podés poner en publicidad. Abajo están las fórmulas, con un ejemplo hecho paso a paso.",
   "corto": [

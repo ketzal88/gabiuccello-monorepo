@@ -8,6 +8,7 @@
   "keyword": "shopify",
   "title": "How to Sell on Shopify: Costs and Whether It's Worth It",
   "h1": "How to sell on Shopify: costs and whether it's worth it",
+  "pregunta": "How do you sell on Shopify and is it worth it?",
   "description": "How to sell on Shopify: setting up the store, official plan prices and transaction fees, whether it's worth it, how to get first sales and when to add Amazon.",
   "intro": "To sell on Shopify you pick a plan, load your products, choose a theme, connect a domain and a payment provider, and then you have to bring people to the store, because Shopify won't do that for you. As of December 2026, its US pricing page lists the Basic plan at $25 a month billed monthly ($19 billed yearly), with a 3-day free trial and then $1 a month for 3 months on most plans. So it's worth it once you're ready to go and get your own customers. I'll walk you through the setup, what it really costs and how I'd get the first sales.",
   "corto": [

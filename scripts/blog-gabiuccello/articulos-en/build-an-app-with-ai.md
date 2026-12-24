@@ -9,6 +9,7 @@
   "keyword": "build an app with ai",
   "title": "How to Build an App with AI Without Coding (Using Claude)",
   "h1": "How to build an app with AI without coding",
+  "pregunta": "How do you build an app with AI without coding?",
   "description": "What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.",
   "intro": "Yes, you can build an app with AI without knowing how to code. I do it with Claude. You install the Claude app and describe what you want, and Claude writes the code, tests it and publishes it. Your part is knowing what problem the app solves, who it's for and how you'll tell if it works. This is the process I use every day, including the places where it tends to go wrong.",
   "corto": [

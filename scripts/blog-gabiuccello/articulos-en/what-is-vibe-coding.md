@@ -9,6 +9,7 @@
   "keyword": "vibe coding",
   "title": "What Is Vibe Coding? How to Start Without Knowing Code",
   "h1": "What is vibe coding? How to start without knowing how to code",
+  "pregunta": "What is vibe coding?",
   "description": "What vibe coding is, where the term came from, how I do it with Claude, and the three rules I use so what I build doesn't break the first time it's used.",
   "intro": "Vibe coding is building software by telling an AI what you want in plain language and accepting the code it writes without reading it line by line. You judge it by whether it works. It's how I build almost everything today, with Claude, and I've learned where it tends to break. So besides explaining what it is and who came up with the name, I'll show you how I do it and the rules I gave Claude so that what I build holds up.",
   "corto": [

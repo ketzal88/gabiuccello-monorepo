@@ -9,6 +9,7 @@
   "keyword": "roas",
   "title": "What Is ROAS and How to Calculate It (Plus Break-Even ROAS)",
   "h1": "What is ROAS, how to calculate it and what your break-even ROAS is",
+  "pregunta": "What is ROAS and how do you calculate it?",
   "description": "What ROAS is, the formula to calculate it, how it differs from ROI and MER, and how to work out your break-even ROAS from the margin on each product.",
   "intro": "ROAS is the revenue your ads bring in for every dollar you spend on them, so you get it by dividing ad-attributed sales by ad spend. A ROAS of 4 means $4 in sales for every $1 in ads. What it doesn't tell you is whether you're making money. For that you need your break-even ROAS, which comes from your margin. Below you'll find both formulas, how ROAS differs from ROI and MER, and what happens to your numbers when you run a discount.",
   "corto": [

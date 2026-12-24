@@ -8,6 +8,7 @@
   "keyword": "sell on amazon",
   "title": "How to Sell on Amazon: Fees, FBA vs FBM and Pricing",
   "h1": "How to sell on Amazon without losing money on every order",
+  "pregunta": "What do you need to sell on Amazon and what does it cost?",
   "description": "How to sell on Amazon in the US: official plan and referral fees, what FBA is, FBA vs FBM, how to price so each sale leaves margin, and when to add Shopify.",
   "intro": "To sell on Amazon you need a seller account, a selling plan, complete listings and a price that covers what Amazon charges on each order. As of December 2026, Amazon's pricing page lists two plans: Individual at $0.99 per item sold and Professional at $39.99 a month. On top of that you pay a referral fee on every sale, which is a percentage that depends on the category, plus fulfillment costs if Amazon ships for you. The price is where you can end up losing money on every order, so I'll go through the fees, what FBA is, how I'd set the price and when it makes sense to have your own store too.",
   "corto": [

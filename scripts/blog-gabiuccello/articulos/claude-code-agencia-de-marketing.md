@@ -9,6 +9,7 @@
   "keyword": "claude code",
   "title": "Cómo uso Claude Code para manejar una agencia de marketing",
   "h1": "Cómo uso Claude Code para manejar una agencia de marketing",
+  "pregunta": "¿Cómo se usa Claude Code en una agencia de marketing?",
   "description": "Cómo está armado el sistema con el que opero Worker: historial por cliente, conectores a las cuentas, skills y las reglas que evitan que Claude invente.",
   "intro": "En Worker, la agencia que fundé, uso Claude Code para operar: lee el historial de cada cliente, consulta las cuentas de anuncios, escribe entregables y deja anotado lo que hizo. Para que eso funcione con clientes de verdad tuve que ordenar la información y ponerle límites, porque una IA suelta inventa números y decide cosas que no le tocan. Te cuento cómo quedó armado.",
   "corto": [

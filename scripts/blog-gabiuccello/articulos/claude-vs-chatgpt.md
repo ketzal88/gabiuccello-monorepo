@@ -9,6 +9,7 @@
   "keyword": "claude vs chatgpt",
   "title": "Claude vs ChatGPT: cuál uso para construir y operar",
   "h1": "Claude vs ChatGPT: cuál uso para construir software y operar una agencia",
+  "pregunta": "¿Conviene usar Claude o ChatGPT para construir software y operar un negocio?",
   "description": "Claude vs ChatGPT desde el lado de quien construye y opera: planes y precios oficiales, diferencias verificables, en qué uso cada uno y cuál elegir.",
   "intro": "En la comparación Claude vs ChatGPT, para construir software y operar un negocio uso Claude, y para generar imágenes uso ChatGPT. Los dos tienen plan gratis y uno de USD 20 por mes, así que yo no elegiría por el precio de entrada: miraría qué necesitás que haga la herramienta. Te muestro los planes según sus páginas oficiales, las diferencias que cualquiera puede verificar y cómo me reparto el trabajo entre los dos.",
   "corto": [

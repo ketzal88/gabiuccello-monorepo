@@ -9,6 +9,7 @@
   "keyword": "claude code",
   "title": "What Is Claude Code and How to Use It Without Coding",
   "h1": "What is Claude Code and how to use it without coding",
+  "pregunta": "What is Claude Code?",
   "description": "What Claude Code is, how it differs from the Claude chat, which plans include it, how to install it and the first requests I'd make if I were starting today.",
   "intro": "Claude Code is Anthropic's tool for letting Claude work directly on a project's files. It reads them, edits them, runs commands and tests what it did, and because it can see the whole folder it doesn't depend on what you paste into a conversation, the way the chat does. I'll go through how to install it, how to use it if you don't know how to code, and the habits that save me the most mistakes.",
   "corto": [

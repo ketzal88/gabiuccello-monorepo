@@ -9,6 +9,7 @@
   "keyword": "claude code vs codex",
   "title": "Claude Code vs Codex: Real Differences and Which to Use",
   "h1": "Claude Code vs Codex: real differences and which one to use",
+  "pregunta": "What is the difference between Claude Code and Codex?",
   "description": "Claude Code and Codex compared using their official docs: where they run, which plans include them, how they're configured and why I build with Claude.",
   "intro": "If you're deciding on Claude Code vs Codex, the first thing to know is that both do the same core job: they're agents that read your project, write code, run commands and test what they did. What changes is the ecosystem (Claude or ChatGPT), the plans that include them and how you set up automatic checks. I use Claude Code, and I'll tell you why, but Codex works too and for some people it makes more sense.",
   "corto": [

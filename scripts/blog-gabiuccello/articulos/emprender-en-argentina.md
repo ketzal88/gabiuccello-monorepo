@@ -9,6 +9,7 @@
   "keyword": "emprender en argentina",
   "title": "Emprender en Argentina: lo práctico para arrancar bien",
   "h1": "Emprender en Argentina: lo práctico antes de invertir el primer peso",
+  "pregunta": "¿Cómo empezar a emprender en Argentina?",
   "description": "Monotributo o responsable inscripto, cómo cobrar, cuál es el primer canal de ventas y cómo validar una idea antes de invertir: lo práctico para emprender.",
   "intro": "Para emprender en Argentina, antes que un logo necesitás estar inscripto en ARCA (al principio, casi siempre en el monotributo), tener una forma simple de cobrar y comprobar que alguien quiere lo que vendés. Lo demás se ordena en el camino. Llevo 17 años en marketing digital y soy el fundador de Worker, una agencia, así que te cuento lo que haría hoy si tuviera que arrancar de cero.",
   "corto": [

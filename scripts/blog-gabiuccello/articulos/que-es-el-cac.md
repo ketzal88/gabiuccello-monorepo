@@ -9,6 +9,7 @@
   "keyword": "cac",
   "title": "Qué es el CAC, cómo se calcula y cómo bajarlo en tu negocio",
   "h1": "Qué es el CAC (costo de adquisición de clientes) y cómo bajarlo",
+  "pregunta": "¿Qué es el CAC y cómo se calcula?",
   "description": "Qué es el CAC, la fórmula con todos los costos que lleva, cómo se relaciona con el LTV, cuánto podés pagar por cliente nuevo y qué hacer para bajarlo.",
   "intro": "El CAC, o costo de adquisición de clientes, es lo que te cuesta conseguir un cliente nuevo. Se calcula dividiendo todo lo que gastaste en marketing y ventas en un período por los clientes nuevos que entraron en ese mismo período. Solo no te dice mucho: recién sirve cuando lo ponés al lado de lo que ese cliente te deja, en la primera compra y en las que vengan después. Abajo tenés la fórmula, los costos que es fácil olvidarse de sumar, cómo se cruza con el LTV y por dónde empiezo yo cuando hay que bajarlo.",
   "corto": [

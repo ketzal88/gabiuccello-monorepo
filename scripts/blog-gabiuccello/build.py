@@ -130,6 +130,11 @@ def validar(a):
         errores.append("menos de 3 preguntas en FAQ")
     if len(a.get("corto", [])) < 3:
         errores.append("menos de 3 puntos en 'En corto'")
+    pregunta = a.get("pregunta", "")
+    if not pregunta.endswith("?"):
+        errores.append("falta 'pregunta' (la que responde la intro, terminada en ?)")
+    if pregunta in [q for q, _ in a.get("faq", [])]:
+        errores.append("'pregunta' repetida en FAQ")
     kw = a["keyword"].lower()
     if kw not in a["h1"].lower():
         errores.append("keyword no está en el H1")
@@ -268,7 +273,11 @@ def pagina_articulo(a, todos, por_slug):
          "dateModified": a.get("modificado", a["fecha"]), "image": f"{BASE}/assets/og.jpg",
          "keywords": a["keyword"], "articleSection": a["tema"],
          "author": persona(L), "publisher": {"@id": f"{BASE}/#gabi"},
-         "isPartOf": {"@type": "Blog", "@id": f"{blog_url}#blog", "name": T["blog"]}},
+         "isPartOf": {"@type": "Blog", "@id": f"{blog_url}#blog", "name": T["blog"]},
+         # Pregunta principal: la responde la intro visible. No usar QAPage (Google lo excluye en blogs).
+         "mainEntity": {"@type": "Question", "@id": f"{url}#pregunta", "name": a["pregunta"],
+                        "answerCount": 1, "acceptedAnswer": {
+                            "@type": "Answer", "text": a["intro"], "url": url, "author": {"@id": f"{BASE}/#gabi"}}}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": T["inicio"], "item": f"{BASE}{T['home']}"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": blog_url},

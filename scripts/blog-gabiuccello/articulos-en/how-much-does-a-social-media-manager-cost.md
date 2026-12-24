@@ -9,6 +9,7 @@
   "keyword": "social media manager",
   "title": "How Much Does a Social Media Manager Cost? What Sets Price",
   "h1": "How much does a social media manager cost?",
+  "pregunta": "How much does a social media manager cost?",
   "description": "What a social media manager costs, the BLS wage benchmarks behind it, what changes the price, freelancer vs agency, and what a good quote should include.",
   "intro": "What a social media manager costs depends on what you ask them to do: how many networks they run, how much content they produce, whether they answer messages and whether they also handle your ads. There's no official rate, but in the US there's a public wage you can use as a reference. The Bureau of Labor Statistics reports a median of $74,750 a year in May 2025 for public relations specialists, an occupation it describes as monitoring and responding to social media. A freelancer or an agency sets its own price from there, based on what's included, so I'll show you how to read a quote.",
   "corto": [

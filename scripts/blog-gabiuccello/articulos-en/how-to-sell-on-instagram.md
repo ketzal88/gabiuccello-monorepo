@@ -9,6 +9,7 @@
   "keyword": "sell on instagram",
   "title": "How to Sell on Instagram: A Practical Step-by-Step Guide",
   "h1": "How to sell on Instagram, step by step",
+  "pregunta": "How do you sell on Instagram?",
   "description": "Professional profile, shops, WhatsApp link in bio, content that sells, ads and UTM tracking: the practical steps to sell on Instagram, from an agency.",
   "intro": "To sell on Instagram you need a professional profile, content that shows the product in use and a short way to pay, which can be your online store, WhatsApp or Instagram Shops where it's available. You also need to track where each sale came from, or you won't know what to repeat. Check your country first, because not every business can have a shop inside Instagram. In Argentina, where my agency is, we can't, so I'll show you how we set it up for ecommerce brands with and without it.",
   "corto": [

@@ -9,6 +9,7 @@
   "keyword": "claude code",
   "title": "Qué es Claude Code y cómo usarlo sin saber programar",
   "h1": "Qué es Claude Code y cómo usarlo sin saber programar",
+  "pregunta": "¿Qué es Claude Code?",
   "description": "Qué es Claude Code, en qué se diferencia del chat de Claude, qué planes lo incluyen, cómo se instala y los primeros pedidos que le haría si arrancara hoy.",
   "intro": "Claude Code es la herramienta de Anthropic para que Claude trabaje directamente sobre los archivos de un proyecto. Le abrís una carpeta y él lee lo que hay, lo modifica, corre comandos y prueba lo que hizo, así que no depende de lo que te acuerdes de pegarle en un chat. Yo lo uso todos los días, y acá te cuento cómo instalarlo, qué pedirle al principio y qué costumbres me ahorran más errores, aunque no sepas programar.",
   "corto": [

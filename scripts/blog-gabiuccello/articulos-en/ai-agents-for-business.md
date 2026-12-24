@@ -9,6 +9,7 @@
   "keyword": "ai agents for business",
   "title": "AI Agents for Business: What They Are, What to Automate",
   "h1": "AI agents for business: what they are and what to automate first",
+  "pregunta": "What are AI agents for business and what should you automate first?",
   "description": "What an AI agent is, how it differs from a chatbot or an automation, what I actually run at my agency, and what I never let an agent decide on its own.",
   "intro": "AI agents for business are programs that take a goal, decide which steps to follow and use tools (files, accounts, internal systems) to get it done, so nobody has to dictate every step. I'd start by giving them the repetitive work you do with data you already have, and I'd leave money and talking to customers for the very end. That's how we do it at Worker, the digital marketing agency I founded in Argentina, and here I'll show you what we run and what we keep for ourselves.",
   "corto": [

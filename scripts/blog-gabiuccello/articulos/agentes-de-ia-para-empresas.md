@@ -9,6 +9,7 @@
   "keyword": "agentes de ia",
   "title": "Agentes de IA para empresas: qué son y qué automatizar",
   "h1": "Agentes de IA para empresas: qué son y qué automatizar primero",
+  "pregunta": "¿Qué son los agentes de IA para empresas y qué conviene automatizar primero?",
   "description": "Qué es un agente de IA, en qué se diferencia de un chatbot y de una automatización, qué tengo andando en mi agencia y qué no le dejo decidir solo.",
   "intro": "Los agentes de IA son programas a los que les das un objetivo y ellos deciden qué pasos seguir y qué herramientas usar (archivos, cuentas, sistemas) para cumplirlo. Si tenés una empresa, conviene empezar por el trabajo repetitivo que se apoya en datos, y dejar para el final la plata y la conversación con clientes. En Worker, la agencia que fundé, trabajo con uno todos los días, así que te cuento qué hace, qué no lo dejo hacer y cuándo te alcanza con algo más simple.",
   "corto": [

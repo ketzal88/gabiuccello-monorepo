@@ -9,6 +9,7 @@
   "keyword": "shopify vs tiendanube",
   "title": "Shopify vs Tiendanube: Which to Pick in Latin America",
   "h1": "Shopify vs Tiendanube: which one to pick if you sell in Latin America",
+  "pregunta": "Should you pick Shopify or Tiendanube to sell in Latin America?",
   "description": "An agency that runs stores on both compares Shopify and Tiendanube for Latin America: official pricing, local payments, apps, invoicing and migration.",
   "intro": "Shopify vs Tiendanube comes down to where your customers are. If you sell mostly inside Argentina, I'd usually go with Tiendanube, because you pay the plan in pesos and it has its own local payment method and local invoicing apps. If you sell across several countries and need apps for all of them, Shopify makes more sense, as long as you're fine with paying in US dollars and plugging in third-party payments. At my agency we work with both, so I'll go through what each one costs you and where each one gets in the way.",
   "corto": [

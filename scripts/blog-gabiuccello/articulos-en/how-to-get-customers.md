@@ -9,6 +9,7 @@
   "keyword": "get customers",
   "title": "How to Get Customers for Your Small Business, in Order",
   "h1": "How to get customers for your small business",
+  "pregunta": "How do you get customers for a small business?",
   "description": "How to get customers for a small business: referrals, Google, messaging, social content and ads, the order to try them in, and how to measure cost per customer.",
   "intro": "To get customers for a small business, start with the people who are closest to buying: the ones a happy customer can send you, the ones already searching for what you sell on Google, and the ones ready to send you a message. Once that's working, add social content and paid ads to reach people who don't know you yet. And write down what each new customer costs you from day one, because that's how you'll know which channel deserves more money and which one to drop. This is the order I'd follow and how to measure it.",
   "corto": [

@@ -9,6 +9,7 @@
   "keyword": "community manager",
   "title": "Cuánto cobra un community manager en Argentina y por qué",
   "h1": "Cuánto cobra un community manager en Argentina",
+  "pregunta": "¿Cuánto cobra un community manager en Argentina?",
   "description": "Cuánto cobra un community manager en Argentina según un tarifario público, de qué depende el precio, freelance o agencia y qué pedir en un presupuesto.",
   "intro": "Lo que cobra un community manager en Argentina depende de cuántas redes maneja, cuánto contenido produce, si responde mensajes y si se ocupa de los anuncios. Para tener una referencia pública, el tarifario sugerido de la FCEDU-UNER y el sindicato de prensa de Entre Ríos, actualizado en agosto de 2026, pone la gestión de una red entre $172.400 y $229.800 por mes, y la de tres redes entre $459.550 y $574.650. Más abajo te explico qué entra en ese número y cuándo te conviene un freelance o una agencia.",
   "corto": [

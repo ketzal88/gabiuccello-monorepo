@@ -9,6 +9,7 @@
   "keyword": "vender por instagram",
   "title": "Cómo vender por Instagram: pasos prácticos desde Argentina",
   "h1": "Cómo vender por Instagram en Argentina, paso a paso",
+  "pregunta": "¿Cómo vender por Instagram en Argentina?",
   "description": "Perfil comercial, catálogo, WhatsApp en la bio, contenido que vende, anuncios y UTMs: los pasos para vender por Instagram si estás en Argentina.",
   "intro": "Para vender por Instagram desde Argentina necesitás un perfil comercial, contenido que muestre el producto en uso y un camino corto hasta la compra, que puede ser tu tienda online o WhatsApp. También necesitás medir, para saber de dónde vino cada venta. La tienda dentro de Instagram con etiquetado de productos hoy no está disponible para negocios de Argentina, así que la venta se cierra afuera de la app. Te cuento cómo lo armamos en Worker, la agencia que fundé.",
   "corto": [

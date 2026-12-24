@@ -8,6 +8,7 @@
   "keyword": "sell on walmart",
   "title": "How to Sell on Walmart: Requirements, Fees and WFS",
   "h1": "How to sell on Walmart: requirements, fees and whether it's worth it",
+  "pregunta": "How do you sell on Walmart and what does it cost?",
   "description": "How to sell on Walmart Marketplace: approval requirements, official referral fees by category, what WFS costs, Walmart vs Amazon and when it's worth it.",
   "intro": "To sell on Walmart you apply to Walmart Marketplace and wait for Walmart to approve you. They ask for a US business tax ID, a track record selling online, products with GTIN/UPC codes and a way to ship from the US and take returns. You don't pay anything monthly or to set up: as of December 2026, Walmart keeps a referral fee on each sale, which is 15% in most categories and lower in some. I'll go through the requirements, the fees and what their fulfillment service (WFS) costs, and then how I'd decide whether it's worth adding.",
   "corto": [

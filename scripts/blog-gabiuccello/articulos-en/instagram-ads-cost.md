@@ -9,6 +9,7 @@
   "keyword": "instagram ads cost",
   "title": "Instagram Ads Cost: How Pricing Works and How to Start",
   "h1": "Instagram ads cost: how the pricing works and how to advertise on Instagram",
+  "pregunta": "How much do Instagram ads cost?",
   "description": "What Instagram ads cost and why there's no fixed price: how Meta's auction works, minimum budgets, CPM, how to advertise on Instagram and how to track sales.",
   "intro": "Instagram ads cost whatever you decide to spend, because there's no fixed rate. You set a budget in Meta, the same system that sells Facebook ads, and an auction sets the price of each impression. You can boost a post from your profile or build a full campaign in Ads Manager. I'll explain what makes that price go up or down, how we run these campaigns at Worker and how to tell whether the ads are selling.",
   "corto": [

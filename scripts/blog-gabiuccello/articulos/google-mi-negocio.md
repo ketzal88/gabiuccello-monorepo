@@ -9,6 +9,7 @@
   "keyword": "google mi negocio",
   "title": "Google Mi Negocio: cómo crear tu perfil y salir en Maps",
   "h1": "Google Mi Negocio: cómo crear tu perfil y aparecer en Google Maps",
+  "pregunta": "¿Qué es Google Mi Negocio y cómo aparecer en Google Maps?",
   "description": "Google Mi Negocio hoy se llama Perfil de Empresa: cómo crearlo gratis, verificarlo, qué datos cargar, cómo pedir reseñas y qué mira Google para mostrarte.",
   "intro": "Google Mi Negocio es la ficha gratuita que muestra tu negocio en la Búsqueda y en Google Maps, aunque hoy Google la llama Perfil de Empresa en Google. Para aparecer tenés que crearla (o reclamarla, si ya existe), verificarla, cargar datos reales y juntar reseñas. El orden en que salen los negocios depende de la relevancia, la distancia y la prominencia, y no se puede pagar para subir. Te explico cada parte y cómo lo trabajamos en Worker con los negocios que atienden en una zona.",
   "corto": [
