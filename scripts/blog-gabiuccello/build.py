@@ -36,6 +36,7 @@ PAGINAS_FIJAS = [  # (url, lastmod, url en inglés o None) del sitemap que no so
     ("/herramientas/calculadora-de-descuento/", "2026-12-23", "/en/tools/discount-calculator/"),
     ("/herramientas/generador-de-prompts/", "2026-12-23", "/en/tools/prompt-generator/"),
     ("/agentes/", "2026-12-23", None),
+    ("/en/private/", "2026-12-26", None),
 ]
 
 PERSONA = {"@type": "Person", "@id": f"{BASE}/#gabi", "name": "Gabi Uccello",
