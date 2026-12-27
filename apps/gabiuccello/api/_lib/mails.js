@@ -9,7 +9,7 @@ export function linkGracias(rec) {
     : `${g}?payment_id=${encodeURIComponent(rec.pago_id)}&external_reference=${encodeURIComponent(rec.referencia)}`;
 }
 
-const firma = "Gabi\nCode Framework";
+const firma = "Gabi\nKit Construí con IA";
 const trabado = "¿Te trabaste? Copiale a Claude el error y el paso en el que estás: lo resuelve con vos. También tenés \"Cuando algo no sale\" al final de PEDIDOS.md.";
 
 export function plantillas(rec) {
@@ -31,13 +31,13 @@ export function plantillas(rec) {
     : "";
   return {
     bienvenida: {
-      subject: "Tu acceso a Code Framework",
+      subject: "Tu acceso al Kit Construí con IA",
       text: [
         "Hola,",
-        "Tu pago quedó confirmado. Code Framework se instala solo, con la guía, sin esperar a nadie:",
+        "Tu pago quedó confirmado. El kit se instala solo, con la guía, sin esperar a nadie:",
         repo
           ? `1. Ya cargaste tu usuario de GitHub (${rec.github_usuario}) y creamos tu copia privada: ${repo}`
-          : `1. Cargá tu usuario de GitHub acá: ${link}\nSi no tenés cuenta, creala gratis en https://github.com/signup y volvé a este link. Con tu usuario creamos tu copia privada de Code Framework al instante.`,
+          : `1. Cargá tu usuario de GitHub acá: ${link}\nSi no tenés cuenta, creala gratis en https://github.com/signup y volvé a este link. Con tu usuario creamos tu copia privada del kit al instante.`,
         repo
           ? `2. Aceptá la invitación a tu copia: ${invitaciones} (con tu sesión de GitHub iniciada).`
           : "2. GitHub te manda un mail con la invitación a tu copia. Aceptala desde ese mail.",
@@ -52,7 +52,7 @@ export function plantillas(rec) {
       subject: "Falta tu usuario de GitHub",
       text: [
         "Hola,",
-        "Todavía no cargaste tu usuario de GitHub, así que no pudimos crear tu copia de Code Framework.",
+        "Todavía no cargaste tu usuario de GitHub, así que no pudimos crear tu copia del kit.",
         `Cargalo acá, es un minuto: ${link}`,
         "¿No tenés cuenta? Creala gratis en https://github.com/signup y volvé al link. La copia se crea sola apenas lo cargás.",
         firma,
@@ -63,7 +63,7 @@ export function plantillas(rec) {
       text: [
         "Hola,",
         "Si todavía no arrancaste, hoy hacé solo esto:",
-        "1. Abrí la app de Claude, entrá a Code y elegí tu copia de Code Framework.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
+        "1. Abrí la app de Claude, entrá a Code y elegí tu copia del kit.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
         `Si todavía no tenés acceso, cargá tu usuario de GitHub acá: ${link}`,
         agenda ? `¿Ya elegiste el horario de tu sesión de 1 hora? Si no, reservalo acá: ${agenda}` : ofertaSesion,
         ofertaPack,
@@ -72,7 +72,7 @@ export function plantillas(rec) {
       ],
     },
     dia7: {
-      subject: "Una semana con Code Framework",
+      subject: "Una semana con el kit",
       text: [
         "Hola,",
         "Pasó una semana. Tres cosas que ayudan en esta etapa:",
@@ -93,18 +93,18 @@ export function plantillas(rec) {
       ],
     },
     acceso: {
-      subject: "Tu copia de Code Framework está lista",
+      subject: "Tu copia del kit está lista",
       text: rec.invitacion_estado === "ya_tenia_acceso"
         ? [
             "Hola,",
-            `Tu cuenta de GitHub ya tiene acceso a tu copia de Code Framework: ${repo}`,
+            `Tu cuenta de GitHub ya tiene acceso a tu copia del kit: ${repo}`,
             "Abrí INSTALACION.md y seguí desde el paso 3.",
             packRepo ? `Tu Pack de Marketing también está listo: ${packRepo}\n${instalarPack}` : "",
             firma,
           ]
         : [
             "Hola,",
-            `Listo: creamos tu copia privada de Code Framework y te invitamos: ${repo}`,
+            `Listo: creamos tu copia privada del kit y te invitamos: ${repo}`,
             `1. Aceptá la invitación acá: ${invitaciones} (entrá con la cuenta de GitHub que cargaste). Vence en 7 días; si se te pasa, volvé a cargar tu usuario en ${link} y te invitamos de nuevo.`,
             "2. Abrí INSTALACION.md en tu copia y seguí desde el paso 3: el repositorio ya está creado, no hace falta \"Use this template\".",
             packRepo ? `Tu Pack de Marketing también está listo: ${packRepo}${packInv ? `\nAceptá esa invitación acá: ${packInv}` : ""}\n${instalarPack}` : "",

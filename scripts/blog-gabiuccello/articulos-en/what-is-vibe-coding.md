@@ -90,7 +90,7 @@ I worked as a senior JavaScript developer before founding Worker, a digital mark
 
 With those rules in place, Claude also stops when something doesn't add up. While it was loading promotions for an online store, it warned me, without my asking, that two discounts were stacking: up to 32% off in the worst case. We caught it before launch instead of finding out with the first sale.
 
-Those rules are the core of the framework I use for the agency's own systems, like Worker Brain. If you want to do it yourself, the full step by step is in [how to build an app with AI without coding](/en/blog/build-an-app-with-ai/), and in [Claude Code for marketing](/en/blog/claude-code-for-marketing/) I explain how I run Worker with the same setup.
+Those rules are the core of how I build the agency's own systems, like Worker Brain. If you want to do it yourself, the full step by step is in [how to build an app with AI without coding](/en/blog/build-an-app-with-ai/), and in [Claude Code for marketing](/en/blog/claude-code-for-marketing/) I explain how I run Worker with the same setup.
 
 ## What you need to start vibe coding
 

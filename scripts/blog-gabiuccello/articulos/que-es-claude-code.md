@@ -26,8 +26,8 @@
   ],
   "cta": {
     "titulo": "¿Querés arrancar con Claude Code ya configurado?",
-    "texto": "Code Framework es un proyecto que abrís en Claude y ya viene con las reglas adentro, para que pruebe antes de entregarte algo, no suba tus claves y se acuerde de los errores que ya corrigió. Cuesta USD 50 y se paga una sola vez.",
-    "boton": "Ver Code Framework",
+    "texto": "El Kit Construí con IA es un proyecto que abrís en Claude y ya viene con las reglas adentro, para que pruebe antes de entregarte algo, no suba tus claves y se acuerde de los errores que ya corrigió. Cuesta USD 50 y se paga una sola vez.",
+    "boton": "Ver el kit",
     "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=que-es-claude-code"
   }
 }

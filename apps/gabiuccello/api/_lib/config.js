@@ -39,7 +39,7 @@ export function cfg() {
       token: e("MP_ACCESS_TOKEN", ""),
       webhookSecret: e("MP_WEBHOOK_SECRET", ""),
       monto: Number(e("MP_MONTO_ARS", "82500")),
-      titulo: e("MP_TITULO", "Code Framework"),
+      titulo: e("MP_TITULO", "Kit Construí con IA"),
       api: e("MP_API_BASE", "https://api.mercadopago.com"),
     },
     github: {

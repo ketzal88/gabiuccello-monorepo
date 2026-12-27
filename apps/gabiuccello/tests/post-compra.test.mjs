@@ -263,7 +263,7 @@ test("GitHub: copia nueva privada desde la plantilla, invita solo a la copia y c
   assert.equal(ok.body.repo_url, "https://github.com/dueno/code-framework-comprador-dev");
   assert.equal(ok.body.invitaciones_url, "https://github.com/dueno/code-framework-comprador-dev/invitations");
   assert.equal(mock.st.generados.length, 1);
-  assert.deepEqual(mock.st.generados[0], { plantilla: "dueno/code-framework", owner: "dueno", name: "code-framework-comprador-dev", description: "Code Framework", private: true, include_all_branches: false });
+  assert.deepEqual(mock.st.generados[0], { plantilla: "dueno/code-framework", owner: "dueno", name: "code-framework-comprador-dev", description: "Kit Construí con IA", private: true, include_all_branches: false });
   assert.deepEqual(mock.st.invitaciones, [{ repo: "dueno/code-framework-comprador-dev", login: "comprador-dev", conBody: false }]);
   nuncaALaPlantilla();
   const rec = await store().get(`stripe:${s.id}`);
@@ -271,7 +271,7 @@ test("GitHub: copia nueva privada desde la plantilla, invita solo a la copia y c
 
   const recordatorio = mock.st.mails.find(m => m.subject === "Falta tu usuario de GitHub");
   assert.equal(recordatorio.cancelado, true);
-  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia de Code Framework está lista");
+  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia del kit está lista");
   assert.equal(acceso.length, 1);
   assert.match(acceso[0].text, /github\.com\/dueno\/code-framework-comprador-dev\/invitations/);
 
@@ -294,7 +294,7 @@ test("GitHub: reintento y copia ya existente se reusan y se reinvita, sin genera
   assert.equal(mock.st.invitaciones.length, 2, "cada reintento reinvita");
   assert.equal(r2.body.invitacion_estado, "ya_tenia_acceso");
   nuncaALaPlantilla();
-  assert.equal(mock.st.mails.filter(m => m.subject === "Tu copia de Code Framework está lista").length, 1, "el mail de acceso sale una vez");
+  assert.equal(mock.st.mails.filter(m => m.subject === "Tu copia del kit está lista").length, 1, "el mail de acceso sale una vez");
 });
 
 test("GitHub: repo con ese nombre que no viene de la plantilla da conflicto y no invita", async () => {
@@ -338,7 +338,7 @@ test("GitHub: MP sin mail del pagador lo toma del formulario y manda los mails s
   const r = await post("/api/github-usuario", { payment_id: String(p.id), external_reference: p.external_reference, github: "compradora", email: "nueva@ejemplo.test" });
   assert.equal(r.status, 200);
   const asuntos = mock.st.mails.map(m => m.subject);
-  assert.deepEqual(asuntos, ["Tu acceso a Code Framework", "Tu primer pedido a Claude", "Una semana con Code Framework"]);
+  assert.deepEqual(asuntos, ["Tu acceso al Kit Construí con IA", "Tu primer pedido a Claude", "Una semana con el kit"]);
   assert.match(mock.st.mails[0].text, /Ya cargaste tu usuario de GitHub \(compradora\)/);
   assert.match(mock.st.mails[0].text, /github\.com\/dueno\/code-framework-compradora/);
   assert.equal(mock.st.mails[0].to, "nueva@ejemplo.test");
@@ -385,7 +385,7 @@ test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async 
   assert.equal(p.body.pack, false);
   assert.equal(p.body.pack_url, "https://pack.test/usd9");
   const conOferta = mock.st.mails.filter(m => /pack\.test\/usd9/.test(m.text));
-  assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido a Claude", "Una semana con Code Framework"].sort());
+  assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido a Claude", "Una semana con el kit"].sort());
   sinBasura();
 });
 
@@ -407,7 +407,7 @@ test("Pack: framework + pack crea dos copias, invita a las dos y el mail de acce
   assert.deepEqual(mock.st.generados.map(g => `${g.plantilla}>${g.name}`), ["dueno/code-framework>code-framework-comprador-dev", "dueno/pack-marketing-plantilla>pack-marketing-comprador-dev"]);
   assert.deepEqual(mock.st.invitaciones.map(i => i.repo).sort(), ["dueno/code-framework-comprador-dev", "dueno/pack-marketing-comprador-dev"]);
   assert.ok(mock.st.invitaciones.every(i => !/plantilla$|\/code-framework$/.test(i.repo)), "nadie se invita a una plantilla");
-  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia de Code Framework está lista");
+  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia del kit está lista");
   assert.equal(acceso.length, 1);
   assert.match(acceso[0].text, /pack-marketing-comprador-dev/);
   assert.equal(mock.st.mails.filter(m => m.subject === "Tu Pack de Marketing está listo").length, 0);
@@ -432,7 +432,7 @@ test("Pack suelto: registra producto pack, solo la copia del pack y sus propios 
   assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["dueno/pack-marketing-comprador-dev"]);
   assert.equal(mock.st.mails.find(m => m.subject === "Falta tu usuario de GitHub para el pack").cancelado, true);
   assert.equal(mock.st.mails.filter(m => m.subject === "Tu Pack de Marketing está listo").length, 1);
-  assert.equal(mock.st.mails.filter(m => /Code Framework está lista/.test(m.subject)).length, 0);
+  assert.equal(mock.st.mails.filter(m => /del kit está lista/.test(m.subject)).length, 0);
   sinBasura();
 });
 

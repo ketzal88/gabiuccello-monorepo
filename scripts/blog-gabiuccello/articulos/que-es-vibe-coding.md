@@ -26,8 +26,8 @@
   ],
   "cta": {
     "titulo": "¿Querés hacer vibe coding con reglas?",
-    "texto": "Code Framework ya trae escritas las reglas que cuento acá, así Claude prueba antes de entregarte algo, no sube tus claves y no repite errores que ya corrigió. Cuesta USD 50 y se paga una sola vez.",
-    "boton": "Ver Code Framework",
+    "texto": "El Kit Construí con IA ya trae escritas las reglas que cuento acá, así Claude prueba antes de entregarte algo, no sube tus claves y no repite errores que ya corrigió. Cuesta USD 50 y se paga una sola vez.",
+    "boton": "Ver el kit",
     "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=que-es-vibe-coding"
   }
 }
@@ -95,7 +95,7 @@ Antes de fundar Worker fui programador senior en JavaScript, y aun así no revis
 
 Con las reglas puestas, Claude también frena cuando algo no cierra. Cargando las promociones de una tienda me marcó, sin que se lo pidiera, que dos descuentos se sumaban y que en el peor caso daban hasta 32% menos. Lo vimos antes de abrir y no con la primera venta.
 
-Esas tres reglas son la base de Code Framework, el sistema que uso para construir los proyectos de la agencia, como Worker Brain. Si querés el paso a paso para arrancar, está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Y si te interesa más cómo lo uso para operar Worker, lo cuento en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/).
+Esas tres reglas son la base del Kit Construí con IA, el sistema que uso para construir los proyectos de la agencia, como Worker Brain. Si querés el paso a paso para arrancar, está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Y si te interesa más cómo lo uso para operar Worker, lo cuento en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/).
 
 ## Qué necesitás para empezar con vibe coding
 

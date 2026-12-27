@@ -26,8 +26,8 @@
   ],
   "cta": {
     "titulo": "¿Querés construir con Claude sin saber programar?",
-    "texto": "Code Framework es lo que uso yo para construir apps, webs y automatizaciones con Claude. Trae una guía paso a paso para que lo instales solo. Cuesta USD 50 y es un pago único.",
-    "boton": "Ver Code Framework",
+    "texto": "El Kit Construí con IA es lo que uso yo para construir apps, webs y automatizaciones con Claude. Trae una guía paso a paso para que lo instales solo. Cuesta USD 50 y es un pago único.",
+    "boton": "Ver el kit",
     "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=claude-vs-chatgpt"
   }
 }
@@ -78,7 +78,7 @@ Las imágenes se las pido a ChatGPT, y lo llamo desde Codex para que entre en el
 
 Si escribís, resumís o investigás en el chat y no vas a construir nada, los dos planes de USD 20 te alcanzan. Probalos una semana con tus tareas reales y quedate con el que te entiende mejor. Si necesitás imágenes seguido, andá por ChatGPT, porque Claude no las genera.
 
-Para construir apps, webs o automatizaciones sin programar, yo iría por Claude Pro con Claude Code. Es donde trabajo y donde está armado mi framework, así que lo conozco más. El proceso paso a paso está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Y si operás un negocio con muchas plataformas, conectaría Claude Code a tus herramientas y sumaría ChatGPT solo si además producís piezas visuales.
+Para construir apps, webs o automatizaciones sin programar, yo iría por Claude Pro con Claude Code. Es donde trabajo y donde tengo armadas mis reglas, así que lo conozco más. El proceso paso a paso está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Y si operás un negocio con muchas plataformas, conectaría Claude Code a tus herramientas y sumaría ChatGPT solo si además producís piezas visuales.
 
 Cuando lo primero es el presupuesto, empezá con los planes gratis. Si te quedás corto en ChatGPT, Go cuesta USD 6 por mes, aunque puede mostrarte anuncios. Y si usás la IA todo el día, mirá los límites de uso antes que el precio: en Claude vas a terminar en Max o Ultra, y en ChatGPT, en Pro.
 

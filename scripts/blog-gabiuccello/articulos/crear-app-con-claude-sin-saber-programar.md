@@ -25,9 +25,9 @@
     ["¿Cuánto se tarda en tener algo andando?", "Depende del tamaño. El manual de marca, la home y la ficha de producto de una tienda los hice en una tarde. Una app con usuarios, pagos y datos lleva más vueltas de prueba y corrección."]
   ],
   "cta": {
-    "titulo": "Code Framework: el sistema que uso para construir con Claude",
+    "titulo": "Kit Construí con IA: el sistema que uso para construir con Claude",
     "texto": "Es un proyecto que instalás solo y que ya trae armadas las reglas, los controles y la memoria de errores que cuento en este artículo. Es un pago único de USD 50.",
-    "boton": "Ver Code Framework",
+    "boton": "Ver el kit",
     "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=crear-app-con-claude"
   }
 }

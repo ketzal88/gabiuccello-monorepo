@@ -17,7 +17,7 @@ export default async function handler(req, res) {
       auto_return: "approved",
       notification_url: `${c.sitio}/api/mp-webhook`,
       external_reference: ref,
-      statement_descriptor: "CODE FRAMEWORK",
+      statement_descriptor: "GABI UCCELLO",
     }, token);
     log("mp_preferencia", token);
     return send(res, 200, { url: pref.init_point });

@@ -2,7 +2,7 @@
   "name": "gabiuccello-web",
   "private": true,
   "type": "module",
-  "description": "Sitio estático gabiuccello.com + funciones de Vercel (api/) del post-compra de Code Framework.",
+  "description": "Sitio estático gabiuccello.com + funciones de Vercel (api/) del post-compra de Kit Construí con IA.",
   "engines": {
     "node": ">=20"
   },

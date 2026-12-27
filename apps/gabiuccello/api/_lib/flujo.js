@@ -207,12 +207,12 @@ export async function cargarGithub(rec, loginPedido) {
   const g = cfg().github;
   const esPack = rec.producto === "pack";
   if (!esPack) {
-    const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Code Framework", "github");
+    const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Kit Construí con IA", "github");
     if (fw.error) return fw;
     rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: fw.repo.full_name, invitacion_estado: fw.estado, invitacion_en: new Date().toISOString() });
   }
   if (tienePack(rec)) {
-    const pk = await entregar(rec, u.login, nombreCopiaPack(u.login), g.plantillaPack, "Pack de Marketing para Code Framework", "pack");
+    const pk = await entregar(rec, u.login, nombreCopiaPack(u.login), g.plantillaPack, "Pack de Marketing para el Kit Construí con IA", "pack");
     if (pk.error) return { ...pk, rec }; // el framework ya quedó entregado; el reintento solo rehace el pack
     rec = await store().patch(rec.id, {
       github_usuario: u.login, pack_repo: pk.repo.full_name, pack_invitacion_estado: pk.estado,
