@@ -31,7 +31,7 @@
 ## Pages in English
 
 - [Home](https://www.gabiuccello.com/en/): who Gabi Uccello is, Worker, products and software built with AI.
-- [Private assistants](https://www.gabiuccello.com/en/private/): AI assistants for people and families: companies, daily work, homes, paperwork, scam checks, personal brand and succession, with a paid review, setup and monthly care.
+- [For owners](https://www.gabiuccello.com/en/owners/): private AI assistants for company owners: one summary of every company, email and meetings, spending checks, homes and paperwork, with a paid review, setup and monthly care.
 - [1:1 consulting](https://www.gabiuccello.com/en/consulting/): 60-minute strategy session by video call, USD 400, in English or Spanish, with a prioritized action plan, the recording and a written summary within 48 hours.
 - [Free tools](https://www.gabiuccello.com/en/tools/): seven marketing tools that run in the browser, free, with an email asked once on first use: [UTM builder](https://www.gabiuccello.com/en/tools/utm-builder/), [WhatsApp link generator](https://www.gabiuccello.com/en/tools/whatsapp-link-generator/), [QR code generator](https://www.gabiuccello.com/en/tools/qr-code-generator/), [character counter](https://www.gabiuccello.com/en/tools/character-counter/), [ROAS calculator](https://www.gabiuccello.com/en/tools/roas-calculator/), [discount calculator](https://www.gabiuccello.com/en/tools/discount-calculator/) and [prompt generator](https://www.gabiuccello.com/en/tools/prompt-generator/).
 
