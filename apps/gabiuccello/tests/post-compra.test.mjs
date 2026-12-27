@@ -338,7 +338,7 @@ test("GitHub: MP sin mail del pagador lo toma del formulario y manda los mails s
   const r = await post("/api/github-usuario", { payment_id: String(p.id), external_reference: p.external_reference, github: "compradora", email: "nueva@ejemplo.test" });
   assert.equal(r.status, 200);
   const asuntos = mock.st.mails.map(m => m.subject);
-  assert.deepEqual(asuntos, ["Tu acceso al Kit Construí con IA", "Tu primer pedido a Claude", "Una semana con el kit"]);
+  assert.deepEqual(asuntos, ["Tu acceso al Kit Construí con IA", "Tu primer pedido", "Una semana con el kit"]);
   assert.match(mock.st.mails[0].text, /Ya cargaste tu usuario de GitHub \(compradora\)/);
   assert.match(mock.st.mails[0].text, /github\.com\/dueno\/code-framework-compradora/);
   assert.equal(mock.st.mails[0].to, "nueva@ejemplo.test");
@@ -385,7 +385,7 @@ test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async 
   assert.equal(p.body.pack, false);
   assert.equal(p.body.pack_url, "https://pack.test/usd9");
   const conOferta = mock.st.mails.filter(m => /pack\.test\/usd9/.test(m.text));
-  assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido a Claude", "Una semana con el kit"].sort());
+  assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido", "Una semana con el kit"].sort());
   sinBasura();
 });
 

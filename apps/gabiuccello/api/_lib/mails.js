@@ -10,7 +10,7 @@ export function linkGracias(rec) {
 }
 
 const firma = "Gabi\nKit Construí con IA";
-const trabado = "¿Te trabaste? Copiale a Claude el error y el paso en el que estás: lo resuelve con vos. También tenés \"Cuando algo no sale\" al final de PEDIDOS.md.";
+const trabado = "¿Te trabaste? Copiale a tu IA el error y el paso en el que estás: lo resuelve con vos. También tenés \"Cuando algo no sale\" al final de PEDIDOS.md.";
 
 export function plantillas(rec) {
   const c = cfg();
@@ -59,11 +59,11 @@ export function plantillas(rec) {
       ],
     },
     dia2: {
-      subject: "Tu primer pedido a Claude",
+      subject: "Tu primer pedido",
       text: [
         "Hola,",
         "Si todavía no arrancaste, hoy hacé solo esto:",
-        "1. Abrí la app de Claude, entrá a Code y elegí tu copia del kit.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
+        "1. Abrí tu copia del kit: en la app de Claude, desde Code; en ChatGPT, desde Codex.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
         `Si todavía no tenés acceso, cargá tu usuario de GitHub acá: ${link}`,
         agenda ? `¿Ya elegiste el horario de tu sesión de 1 hora? Si no, reservalo acá: ${agenda}` : ofertaSesion,
         ofertaPack,
