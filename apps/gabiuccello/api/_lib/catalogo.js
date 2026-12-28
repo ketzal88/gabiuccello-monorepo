@@ -24,8 +24,8 @@ export const EXTRAS = {
   cerebro: {
     nombre: "Segundo cerebro con Obsidian", el: "el Segundo cerebro con Obsidian", listo: "está listo", usd: 9, activo: false,
     plantilla: () => e("GITHUB_PLANTILLA_CEREBRO", "code-framework-pack-cerebro"), prefijo: () => e("GITHUB_COPIA_PREFIJO_CEREBRO", "pack-cerebro"),
-    detalle: "Tus notas, clientes y decisiones en un solo lugar, para que tu IA las lea antes de responderte.",
-    instalar: "Para instalarlo abrí el README de tu copia y seguí los pasos.",
+    detalle: "Una carpeta de notas ya ordenada para Obsidian, que tu IA lee antes de contestarte.",
+    instalar: "Abrí el README de tu copia: te guía para bajarla a tu compu y guardar tus notas en un repositorio privado de tu cuenta.",
   },
   ecommerce: {
     nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: false,
