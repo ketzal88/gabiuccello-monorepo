@@ -64,7 +64,7 @@ const pagoMp = (estado, { monto = 82500, ref } = {}) => {
 };
 
 // ---------- Stripe ----------
-test("Stripe: framework solo registra sin sesión, ofrece la sesión y programa los 4 mails", async () => {
+test("Stripe: framework solo registra sin sesión, ofrece la sesión y programa los 3 mails", async () => {
   const s = nuevaSesion();
   const r = await webhookStripe(s);
   assert.equal(r.status, 200);
@@ -73,33 +73,29 @@ test("Stripe: framework solo registra sin sesión, ofrece la sesión y programa 
   assert.equal(rec.monto, 50);
   assert.equal(rec.sesion, false);
   assert.equal(rec.invitacion_estado, "pendiente");
-  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "dia7", "recordatorio_github"]);
+  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "recordatorio_github"]);
   const [bienvenida, ...programados] = mock.st.mails;
   assert.equal(bienvenida.scheduled_at, null);
   assert.doesNotMatch(bienvenida.text, /agenda\.test/);
   assert.match(bienvenida.text, new RegExp(`session_id=${s.id}`));
-  assert.equal(programados.length, 3);
+  assert.equal(programados.length, 2);
   for (const m of programados) assert.ok(Date.parse(m.scheduled_at) > Date.now() + 23 * H);
-  assert.ok(mock.st.mails.some(m => /sesion\.test\/usd150/.test(m.text)), "algún mail ofrece la sesión de USD 150");
   const p = await get(`/api/pago?session_id=${s.id}`);
   assert.equal(p.body.sesion, false);
   assert.equal(p.body.agenda, null);
   assert.equal(p.body.sesion_url, "https://sesion.test/usd150");
 });
 
-test("Stripe: combo USD 100 registra con sesión, agenda en página y mails, y programa otra_sesion", async () => {
+test("Stripe: combo USD 100 registra con sesión, agenda en página y mails", async () => {
   const s = nuevaSesion({ link: "plink_combo" });
   await webhookStripe(s);
   const rec = await store().get(`stripe:${s.id}`);
   assert.equal(rec.monto, 100);
   assert.equal(rec.sesion, true);
-  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "dia7", "otra_sesion", "recordatorio_github"]);
-  assert.equal(mock.st.mails.length, 5);
+  assert.deepEqual(Object.keys(rec.mails).sort(), ["bienvenida", "dia2", "recordatorio_github"]);
+  assert.equal(mock.st.mails.length, 3);
   assert.match(mock.st.mails[0].text, /agenda\.test\/sesion/);
   for (const m of mock.st.mails) assert.doesNotMatch(m.text + m.subject, /—|undefined|null/);
-  const otra = mock.st.mails.find(m => /sesion\.test\/usd150/.test(m.text) && /Seguimos/.test(m.subject));
-  assert.ok(otra, "mail de otra sesión");
-  assert.ok(Date.parse(otra.scheduled_at) > Date.now() + 13 * 24 * H);
   const p = await get(`/api/pago?session_id=${s.id}`);
   assert.equal(p.body.sesion, true);
   assert.equal(p.body.agenda, "https://agenda.test/sesion");
@@ -120,10 +116,10 @@ test("Stripe: webhook repetido no duplica compra ni mails", async () => {
   await webhookStripe(s);
   await webhookStripe(s);
   await webhookStripe(s, { tipo: "checkout.session.async_payment_succeeded" });
-  assert.equal(mock.st.mails.length, 4);
+  assert.equal(mock.st.mails.length, 3);
   const p = await get(`/api/pago?session_id=${s.id}`); // gracias.html después del webhook
   assert.equal(p.body.pagado, true);
-  assert.equal(mock.st.mails.length, 4);
+  assert.equal(mock.st.mails.length, 3);
 });
 
 test("Stripe: compra de otro link no da acceso al framework", async () => {
@@ -141,7 +137,7 @@ test("Stripe: gracias.html confirma con Stripe aunque el webhook no haya llegado
   assert.equal(r.body.agenda, null);
   assert.equal(r.body.email, "comprador@ejemplo.test");
   await webhookStripe(s); // llega después: no duplica
-  assert.equal(mock.st.mails.length, 4);
+  assert.equal(mock.st.mails.length, 3);
 });
 
 test("Stripe: sesión sin pagar no da acceso", async () => {
@@ -156,7 +152,8 @@ test("Sesión suelta: pago del link de USD 150 devuelve la agenda y no da acceso
   const r = await get(`/api/pago?tipo=sesion&session_id=${s.id}`);
   assert.equal(r.body.pagado, true);
   assert.equal(r.body.agenda, "https://agenda.test/sesion");
-  assert.equal((await webhookStripe(s)).body.ignorado, "otro_producto");
+  assert.equal((await webhookStripe(s)).body.ok, true);
+  assert.equal((await store().get(`stripe:${s.id}`)).producto, "sesion");
   assert.equal((await get(`/api/pago?session_id=${s.id}`)).body.pagado, false);
   assert.equal(mock.st.mails.length, 0);
 });
@@ -195,7 +192,7 @@ test("MP: pago aprobado registra, programa mails y el webhook repetido no duplic
   assert.equal(rec.medio, "mercadopago");
   assert.equal(rec.monto, 82500);
   assert.equal(rec.sesion, false);
-  assert.equal(mock.st.mails.length, 4);
+  assert.equal(mock.st.mails.length, 3);
   assert.match(mock.st.mails[0].text, /payment_id=\d+&external_reference=cf\./);
   const g = await get(`/api/pago?payment_id=${p.id}&external_reference=${p.external_reference}`);
   assert.equal(g.body.pagado, true);
@@ -339,7 +336,7 @@ test("GitHub: MP sin mail del pagador lo toma del formulario y manda los mails s
   const r = await post("/api/github-usuario", { payment_id: String(p.id), external_reference: p.external_reference, github: "compradora", email: "nueva@ejemplo.test" });
   assert.equal(r.status, 200);
   const asuntos = mock.st.mails.map(m => m.subject);
-  assert.deepEqual(asuntos, ["Tu acceso al Kit Construí con IA", "Tu primer pedido", "Una semana con el kit"]);
+  assert.deepEqual(asuntos, ["Tu acceso al Kit Construí con IA", "Tu primer pedido"]);
   assert.match(mock.st.mails[0].text, /Ya cargaste tu usuario de GitHub \(compradora\)/);
   assert.match(mock.st.mails[0].text, /github\.com\/dueno\/code-framework-compradora/);
   assert.equal(mock.st.mails[0].to, "nueva@ejemplo.test");
@@ -365,7 +362,7 @@ test("Mails: sin rayas largas, con voseo y links completos", async () => {
   const s = nuevaSesion();
   await webhookStripe(s);
   await post("/api/github-usuario", { session_id: s.id, github: "dev" });
-  assert.equal(mock.st.mails.length, 5);
+  assert.equal(mock.st.mails.length, 4);
   for (const m of mock.st.mails) {
     assert.doesNotMatch(m.text + m.subject, /—/);
     assert.doesNotMatch(m.text, /undefined|null/);
@@ -376,7 +373,7 @@ test("Mails: sin rayas largas, con voseo y links completos", async () => {
 // ---------- Pack de Marketing ----------
 const sinBasura = () => { for (const m of mock.st.mails) assert.doesNotMatch(m.text + m.subject, /—|undefined|null/); };
 
-test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async () => {
+test("Pack: framework sin pack ofrece el pack en la página", async () => {
   const s = nuevaSesion();
   await webhookStripe(s);
   const rec = await store().get(`stripe:${s.id}`);
@@ -386,8 +383,6 @@ test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async 
   assert.deepEqual(p.body.packs, []);
   assert.deepEqual(p.body.ofertas.map(o => o.id), ["marketing", "video", "cerebro", "ecommerce"]);
   assert.equal(p.body.pack_url, "https://pack.test/usd9");
-  const conOferta = mock.st.mails.filter(m => /pack\.test\/usd9/.test(m.text));
-  assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido", "Una semana con el kit"].sort());
   sinBasura();
 });
 
@@ -508,14 +503,11 @@ test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la
   sinBasura();
 });
 
-test("Checkout: solo el kit, y los mails ofrecen los packs que faltan", async () => {
+test("Checkout: solo el kit", async () => {
   const s = await pagar((await post("/api/checkout", { extras: [] })).body.url);
   const rec = await store().get(`stripe:${s.id}`);
   assert.equal(rec.monto, 50);
   assert.deepEqual([rec.sesion, rec.packs, rec.producto], [false, [], "framework"]);
-  const dia2 = mock.st.mails.find(m => m.subject === "Tu primer pedido");
-  assert.match(dia2.text, /pack\.test\/usd9/);
-  assert.match(dia2.text, /la Fábrica de videos virales \(USD 15\), el Segundo cerebro con Obsidian \(USD 9\) y el Pack de Ecommerce \(USD 9\)/);
   sinBasura();
 });
 

@@ -27,6 +27,7 @@ alter table public.cf_compras add column if not exists packs jsonb not null defa
 alter table public.cf_compras add column if not exists pack_repo text;                            -- "<owner>/pack-marketing-<usuario>"
 alter table public.cf_compras add column if not exists pack_invitacion_estado text;
 alter table public.cf_compras add column if not exists packs_entrega jsonb not null default '{}'::jsonb;  -- { video: { repo, estado } }, 2026-12-28
+alter table public.cf_compras add column if not exists baja_en timestamptz; -- pidió no recibir más mails de seguimiento, 2026-12-28
 alter table public.cf_compras enable row level security;
 
 create index if not exists cf_compras_creado_en on public.cf_compras (creado_en desc);

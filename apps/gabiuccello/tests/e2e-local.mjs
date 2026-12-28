@@ -39,10 +39,10 @@ const payload = JSON.stringify({ id: "evt_e2e_1", object: "event", type: "checko
 const firma = stripe.webhooks.generateTestHeaderString({ payload, secret: process.env.STRIPE_WEBHOOK_SECRET });
 let r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma }, body: payload });
 ok(r.status === 200, `webhook firmado con stripe.webhooks.generateTestHeaderString -> ${r.status} ${JSON.stringify(await r.json())}`);
-r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma.replace(/v1=./, "v1=0") }, body: payload });
+r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma.replace(/v1=(.)/, (_, c) => `v1=${c === "0" ? "1" : "0"}`) }, body: payload });
 ok(r.status === 400, `misma carga con firma alterada -> ${r.status}`);
 r = await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma }, body: payload });
-ok(r.status === 200 && mock.st.mails.length === 5, `webhook repetido -> ${r.status}, mails siguen en ${mock.st.mails.length}`);
+ok(r.status === 200 && mock.st.mails.length === 3, `webhook repetido -> ${r.status}, mails siguen en ${mock.st.mails.length}`);
 console.log(" mails:\n" + resumenMails(0));
 let p = await get(`/api/pago?session_id=${sid}`);
 ok(p.body.pagado && p.body.sesion && p.body.agenda, `gracias -> pagado=${p.body.pagado} sesion=${p.body.sesion} agenda=${!!p.body.agenda}`);
@@ -74,7 +74,7 @@ ok(!p.body.pagado && p.body.motivo === "pendiente", `gracias con pago pendiente 
 mock.st.pagos.get(pid).status = "approved";
 r = await post("/api/mp-webhook", { type: "payment", data: { id: pid } });
 r = await post("/api/mp-webhook", { type: "payment", data: { id: pid } });
-ok(r.status === 200 && mock.st.mails.length - desde === 4, `aviso aprobado (x2) -> ${r.status}, mails nuevos: ${mock.st.mails.length - desde}`);
+ok(r.status === 200 && mock.st.mails.length - desde === 3, `aviso aprobado (x2) -> ${r.status}, mails nuevos: ${mock.st.mails.length - desde}`);
 p = await get(`/api/pago?collection_id=${pid}&external_reference=${ref}&collection_status=approved`);
 ok(p.body.pagado && !p.body.sesion && p.body.agenda === null && !!p.body.sesion_url, `gracias -> pagado=${p.body.pagado} sesion=${p.body.sesion} agenda=${p.body.agenda} sesion_url=${!!p.body.sesion_url}`);
 dom = await render(`${sitio.url}/framework/gracias.html?payment_id=${pid}&external_reference=${ref}`);

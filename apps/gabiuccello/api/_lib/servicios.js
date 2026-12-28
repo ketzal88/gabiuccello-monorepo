@@ -150,10 +150,11 @@ export async function invitarGithub(repo, login) {
 }
 
 // ---------- Resend ----------
-export async function enviarMail({ to, subject, text, html, scheduledAt, idem }) {
+export async function enviarMail({ to, subject, text, html, scheduledAt, idem, baja }) {
   const c = cfg().resend;
   const body = { from: c.from, to: [to], subject, text, html };
   if (c.replyTo) body.reply_to = c.replyTo;
+  if (baja) body.headers = { "List-Unsubscribe": `<${baja}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
   if (scheduledAt) body.scheduled_at = scheduledAt;
   const r = await pedir(`${c.api}/emails`, {
     method: "POST",

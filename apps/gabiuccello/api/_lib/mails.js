@@ -1,5 +1,6 @@
 // Textos de los mails al comprador. Voseo rioplatense, cortos, sin rayas largas.
-// La instalación es autónoma: ningún mail pide responder ni ofrece ayuda humana para instalar.
+// La instalación es autónoma: ningún mail pide responder ni ofrece ayuda humana para instalar. La reseña sí pide respuesta.
+import crypto from "node:crypto";
 import { cfg } from "./config.js";
 import { EXTRAS, PACKS, activos } from "./catalogo.js";
 import { packsDe, entregasDe } from "./flujo.js";
@@ -9,6 +10,15 @@ export function linkGracias(rec) {
   return rec.medio === "stripe"
     ? `${g}?session_id=${encodeURIComponent(rec.pago_id)}`
     : `${g}?payment_id=${encodeURIComponent(rec.pago_id)}&external_reference=${encodeURIComponent(rec.referencia)}`;
+}
+
+// Baja de los mails de seguimiento: link firmado, para que nadie dé de baja a otro.
+const firmaBaja = id => crypto.createHmac("sha256", cfg().cronSecret).update(`baja:${id}`).digest("hex").slice(0, 32);
+export const linkBaja = rec => `${cfg().sitio}/api/baja?c=${encodeURIComponent(rec.id)}&f=${firmaBaja(rec.id)}`;
+export function firmaBajaValida(id, f) {
+  if (!cfg().cronSecret || !id) return false;
+  const a = Buffer.from(firmaBaja(id)), b = Buffer.from(String(f || ""));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
 const firma = "Gabi\nKit Construí con IA";
@@ -30,12 +40,7 @@ export function plantillas(rec) {
   // Pack suelto: siempre es uno solo.
   const px = EXTRAS[packs[0]] || EXTRAS.marketing, packRepo = repoDe(packs[0]), packInv = invDe(packs[0]);
   const faltan = PACKS.filter(id => activos().includes(id) && !packs.includes(id));
-  const otros = faltan.filter(id => id !== "marketing" || !c.packUrl);
-  const ofertaPack = [
-    faltan.includes("marketing") && c.packUrl
-      ? `¿Querés que Claude sepa de marketing? Sumá el Pack de Marketing: ${EXTRAS.marketing.detalle} USD ${EXTRAS.marketing.usd}: ${c.packUrl}\nAl pagar cargás tu usuario de GitHub y te llega tu copia.` : "",
-    otros.length ? `Desde la página de tu compra podés sumar ${listar(otros.map(id => `${EXTRAS[id].el} (USD ${EXTRAS[id].usd})`))}: ${link}` : "",
-  ].filter(Boolean).join("\n\n");
+  const baja = c.cronSecret ? `Si no querés recibir más mails como este, date de baja acá: ${linkBaja(rec)}` : "";
   const ofertaSesion = sesionUrl
     ? `Si querés armar el plan de tu proyecto conmigo, sumá una sesión 1:1 de 1 hora (USD 150). Vemos tu idea, la ordenamos y la dejamos arrancada: ${sesionUrl}`
     : "";
@@ -75,31 +80,80 @@ export function plantillas(rec) {
         "Si todavía no arrancaste, hoy hacé solo esto:",
         "1. Abrí tu copia del kit: en la app de Claude, desde Code; en ChatGPT, desde Codex.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
         `Si todavía no tenés acceso, cargá tu usuario de GitHub acá: ${link}`,
-        agenda ? `¿Ya elegiste el horario de tu sesión de 1 hora? Si no, reservalo acá: ${agenda}` : ofertaSesion,
-        ofertaPack,
+        agenda ? `¿Ya elegiste el horario de tu sesión de 1 hora? Si no, reservalo acá: ${agenda}` : "",
         trabado,
         firma,
+      ],
+    },
+    // ---- seguimiento (cron) ----
+    recordatorio_github_2: {
+      subject: "Tu kit todavía no está creado",
+      text: [
+        "Hola,",
+        "Compraste el kit hace unos días y todavía no tenés tu copia, porque falta tu usuario de GitHub.",
+        `Cargalo acá y se crea en el momento: ${link}`,
+        "GitHub es el lugar donde se guarda lo que construye tu IA. La cuenta es gratis y se crea en https://github.com/signup",
+        firma,
+        baja,
       ],
     },
     dia7: {
       subject: "Una semana con el kit",
       text: [
         "Hola,",
-        "Pasó una semana. Tres cosas que ayudan en esta etapa:",
-        "1. Pedí de a una cosa: primero que funcione lo básico, después los detalles.\n2. Pedí ver el resultado antes de seguir.\n3. Si algo no sale, leé \"Cuando algo no sale\" al final de PEDIDOS.md.",
-        agenda ? "" : ofertaSesion,
-        ofertaPack,
+        "Ya pasó una semana. Si algo no te está saliendo como querías, casi siempre se arregla pidiendo menos por vez: primero que funcione lo básico, lo mirás, y recién después pedís los detalles.",
+        "Al final de PEDIDOS.md tenés \"Cuando algo no sale\", con lo que conviene hacer si tu IA se traba.",
+        agenda ? `Si todavía no usaste tu sesión de 1 hora, elegí el horario acá: ${agenda}` : ofertaSesion,
         firma,
+        baja,
+      ],
+    },
+    packs: {
+      subject: faltan.length > 1 ? "Los packs que le faltan a tu kit" : "El pack que le falta a tu kit",
+      text: [
+        "Hola,",
+        faltan.length > 1
+          ? "El kit trae lo necesario para construir. Los packs le suman a tu IA conocimiento de un tema puntual, y estos son los que todavía no tenés:"
+          : "El kit trae lo necesario para construir. Los packs le suman a tu IA conocimiento de un tema puntual, y te falta uno solo:",
+        ...faltan.map(id => `${EXTRAS[id].nombre}, USD ${EXTRAS[id].usd}\n${EXTRAS[id].detalle}`),
+        `Se compran desde la página de tu compra: ${link}\nPagás con tarjeta, cargás tu usuario de GitHub y te llega tu copia.`,
+        faltan.length > 1 ? "Yo sumaría solo el que vayas a usar este mes." : "",
+        firma,
+        baja,
+      ],
+    },
+    resena: {
+      subject: "¿Qué armaste con el kit?",
+      text: [
+        "Hola,",
+        "Hace unas tres semanas que tenés el kit y quiero saber cómo te fue, también si no te fue bien. Respondé este mail y contame:",
+        "1. Qué armaste, o qué quisiste armar.\n2. Qué fue lo que más te sirvió y dónde te trabaste.\n3. Si se lo recomendarías a alguien, y a quién.",
+        "Si puedo publicar tu respuesta en la web, agregá \"podés publicarlo\" y el nombre que querés que ponga. Si no lo aclarás, la leo yo y no la publico.",
+        firma,
+        baja,
       ],
     },
     otra_sesion: {
       subject: "¿Seguimos con tu proyecto?",
       text: [
         "Hola,",
-        "Pasaron dos semanas desde tu compra. Si ya tuviste tu sesión, es buen momento para revisar lo que armaste y decidir lo que sigue.",
-        sesionUrl ? `Podés reservar otra sesión 1:1 de 1 hora (USD 150): ${sesionUrl}\nPagás y elegís el horario en la misma página.` : "",
-        agenda ? `Si todavía no usaste la sesión que sumaste, reservala acá: ${agenda}` : "",
+        agenda ? `Pasó un mes desde tu compra. Si todavía no usaste tu sesión de 1 hora, reservala acá: ${agenda}` : "",
+        sesionUrl ? `Si ya la tuviste y querés revisar conmigo lo que armaste, podés sumar otra de 1 hora (USD 150): ${sesionUrl}\nPagás y elegís el horario en la misma página.` : "",
         firma,
+        baja,
+      ],
+    },
+    siguiente: {
+      subject: "Una idea para tu próximo proyecto",
+      text: [
+        "Hola,",
+        "Si lo primero que armaste ya está andando, probaría con algo que hoy hacés a mano todas las semanas.",
+        "En PEDIDOS.md, el pedido 4 es para automatizar una planilla y el 6 para una tarea que se repite. El 6 te muestra primero un plan, así que podés ver qué haría antes de que escriba código.",
+        "Pedile que lo haga en una carpeta nueva de tu copia, para no mezclarlo con lo anterior.",
+        faltan.length && c.clienteCodigo && c.clienteBeneficio
+          ? `Por ser cliente tenés ${c.clienteBeneficio} en ${faltan.length > 1 ? "los packs que te faltan" : EXTRAS[faltan[0]].el} con el código ${c.clienteCodigo}. Lo ponés al pagar, desde la página de tu compra: ${link}` : "",
+        firma,
+        baja,
       ],
     },
     acceso: {

@@ -99,7 +99,7 @@ export async function iniciarMock() {
       if (k && st.idem.has(k)) return json(res, 200, { id: st.idem.get(k) });
       const b = JSON.parse(body);
       const id = `mail-${++n}`;
-      st.mails.push({ id, to: b.to[0], from: b.from, subject: b.subject, text: b.text, html: b.html, scheduled_at: b.scheduled_at || null, cancelado: false });
+      st.mails.push({ id, to: b.to[0], from: b.from, subject: b.subject, text: b.text, html: b.html, scheduled_at: b.scheduled_at || null, headers: b.headers || null, cancelado: false });
       if (k) st.idem.set(k, id);
       return json(res, 200, { id });
     }
@@ -172,6 +172,7 @@ export function envDePrueba(url, store = "memory") {
     MAIL_FROM: "Gabi <hola@ejemplo.test>",
     MAIL_REPLY_TO: "",
     RESEND_API_BASE: `${url}/resend`,
+    CRON_SECRET: "cron_test",
     STORE: store,
     SUPABASE_URL: `${url}/sb`,
     SUPABASE_SERVICE_ROLE_KEY: "sb_test",

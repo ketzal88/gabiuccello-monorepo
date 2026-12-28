@@ -18,6 +18,7 @@ const storeMemoria = {
     memoria.set(id, r);
     return structuredClone(r);
   },
+  async desde(iso) { return [...memoria.values()].filter(r => r.creado_en >= iso).map(r => structuredClone(r)); },
 };
 
 function supabase() {
@@ -50,6 +51,9 @@ function supabase() {
         body: JSON.stringify({ ...campos, actualizado_en: new Date().toISOString() }),
       }), "patch");
       return rows[0];
+    },
+    async desde(iso) {
+      return ok(await fetch(`${base}?creado_en=gte.${encodeURIComponent(iso)}&select=*`, { headers: h() }), "desde");
     },
   };
 }
@@ -90,6 +94,10 @@ function firestore() {
       const ref = await doc(id);
       await ref.update({ ...campos, actualizado_en: new Date().toISOString() }); // un campo objeto (mails) se reemplaza entero, igual que en Supabase
       return (await ref.get()).data();
+    },
+    async desde(iso) {
+      const s = await (await firestoreDb()).collection(cfg().store.coleccion).where("creado_en", ">=", iso).get();
+      return s.docs.map(d => d.data());
     },
   };
 }

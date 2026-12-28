@@ -45,6 +45,19 @@ function compraPorLink(s) {
   return { producto: tipo === "pack" ? "pack" : "framework", sesion: tipo === "combo", packs: tipo === "pack" ? ["marketing"] : [] };
 }
 
+// Sesión 1:1 comprada suelta. Se registra para no volver a ofrecérsela; no lleva mails ni da acceso al kit.
+function esSesionSuelta(s) {
+  const c = cfg().stripe;
+  return s.payment_link ? c.paymentLinksSesion.includes(s.payment_link) : s.metadata?.cf !== "1" && s.amount_total === c.montoSesionCentavos && s.currency === c.moneda;
+}
+export async function registrarSesionSuelta(s) {
+  if (!s.payment_link || !esSesionSuelta(s) || s.status !== "complete" || s.payment_status !== "paid") return null;
+  return registrar({
+    id: `stripe:${s.id}`, medio: "stripe", pago_id: s.id, referencia: null, monto: s.amount_total / 100, moneda: s.currency.toUpperCase(),
+    comprado_en: new Date(s.created * 1000).toISOString(), producto: "sesion", sesion: true, packs: [], email: s.customer_details?.email || null, detallada: true,
+  });
+}
+
 export function clasificarStripe(s) {
   const que = compraDelCheckout(s) || compraPorLink(s);
   if (!que) return { estado: "otro_producto" };
@@ -122,15 +135,12 @@ export async function registrar({ detallada, ...compra }) {
 }
 
 // Plan de mails desde el registro de la compra. Cada uno se manda una sola vez (registro + Idempotency-Key de Resend).
-// Con sesión: recordatorio de reservar (día 2) y, a los 14 días, la oferta de otra sesión.
-// Sin sesión: día 2 y día 7 ofrecen la sesión suelta (USD 150). Sin pack: día 2 y día 7 ofrecen el pack (USD 9).
+// Acá van solo los de instalación. Los de la semana en adelante (ofertas, reseña) los manda el cron: seguimiento.js.
 // Pack suelto: bienvenida con el link para cargar GitHub y recordatorio a las 24 h.
 const PLAN = [
   { tipo: "bienvenida", horas: 0 },
   { tipo: "recordatorio_github", horas: 24, siFaltaGithub: true },
   { tipo: "dia2", horas: 48 },
-  { tipo: "dia7", horas: 168 },
-  { tipo: "otra_sesion", horas: 336, soloConSesion: true },
   { tipo: "bienvenida_pack", horas: 0, producto: "pack" },
   { tipo: "recordatorio_pack", horas: 24, siFaltaGithub: true, producto: "pack" },
 ];
@@ -141,7 +151,6 @@ export async function asegurarMails(rec) {
   for (const m of PLAN) {
     if (rec.mails?.[m.tipo]) continue;
     if (m.siFaltaGithub && rec.github_usuario) continue;
-    if (m.soloConSesion && !rec.sesion) continue;
     if ((m.producto || "framework") !== (rec.producto || "framework")) continue;
     const cuando = base + m.horas * H;
     const programado = cuando > Date.now() + 60e3 ? new Date(cuando).toISOString() : null;
@@ -150,8 +159,7 @@ export async function asegurarMails(rec) {
   return rec;
 }
 
-async function mandar(rec, tipo, programado = null) {
-  const m = armarMail(tipo, rec);
+export async function mandar(rec, tipo, programado = null, m = armarMail(tipo, rec)) {
   const id = await enviarMail({ to: rec.email, ...m, scheduledAt: programado, idem: `cf-${rec.id}-${tipo}` });
   log("mail", rec.id, `${tipo}${programado ? " programado" : ""}`);
   const mails = { ...(rec.mails || {}), [tipo]: { id, programado, enviado_en: new Date().toISOString() } };
@@ -163,7 +171,8 @@ async function mandar(rec, tipo, programado = null) {
 export async function resolverCompra({ session_id, payment_id, external_reference }) {
   if (session_id) {
     if (!RE_SESION.test(session_id)) return { estado: "no_encontrado" };
-    let rec = await store().get(`stripe:${session_id}`);
+    const rec = await store().get(`stripe:${session_id}`);
+    if (rec?.producto === "sesion") return { estado: "no_encontrado" }; // pagó una sesión, no el kit
     if (rec) return { estado: "pagado", rec };
     const s = await sesionStripe(session_id);
     if (!s) return { estado: "no_encontrado" };
@@ -299,11 +308,7 @@ export async function resolverSesionSuelta(session_id) {
   if (!RE_SESION.test(String(session_id || ""))) return { estado: "no_encontrado" };
   const s = await sesionStripe(session_id);
   if (!s) return { estado: "no_encontrado" };
-  const c = cfg().stripe;
-  const esSesion = s.payment_link
-    ? c.paymentLinksSesion.includes(s.payment_link)
-    : s.amount_total === c.montoSesionCentavos && s.currency === c.moneda;
-  if (!esSesion) return { estado: "no_encontrado" };
+  if (!esSesionSuelta(s)) return { estado: "no_encontrado" };
   if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
   return { estado: "pagado", agenda: cfg().agendaUrl || null, valor: s.amount_total / 100, moneda: s.currency.toUpperCase() };
 }

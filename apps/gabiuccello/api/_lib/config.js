@@ -16,6 +16,11 @@ export function cfg() {
     sesionUrl: e("SESION_URL", "https://buy.stripe.com/28E6oG0IFfJad3M4fe7IY08"),
     // Pack de Marketing suelto, USD 9 (Stripe, redirige a /framework/pack.html). Se ofrece a quien no lo sumó.
     packUrl: e("PACK_URL", "https://buy.stripe.com/fZudR862ZeF64xg2767IY0a"),
+    // Seguimiento a compradores (cron diario). Sin CRON_SECRET no sale ningún mail de seguimiento.
+    cronSecret: e("CRON_SECRET", ""),
+    // Beneficio por ser cliente, en el mail del día 45. Sin código creado en Stripe, el mail sale sin esta parte.
+    clienteCodigo: e("CLIENTE_CODIGO", ""),
+    clienteBeneficio: e("CLIENTE_BENEFICIO", ""), // ej.: "20% de descuento"
     stripe: {
       secret: e("STRIPE_SECRET_KEY", ""),
       webhookSecret: e("STRIPE_WEBHOOK_SECRET", ""),
