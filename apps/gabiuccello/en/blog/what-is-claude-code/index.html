@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/ga.js" defer></script>
+<title>What Is Claude Code and How to Use It Without Coding</title>
+<meta name="description" content="What Claude Code is, how it differs from the Claude chat, which plans include it, how to install it and the first requests I&#x27;d make if I were starting today.">
+<meta name="author" content="Gabi Uccello">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.gabiuccello.com/en/blog/what-is-claude-code/">
+<link rel="alternate" hreflang="en" href="https://www.gabiuccello.com/en/blog/what-is-claude-code/">
+<link rel="alternate" hreflang="es-AR" href="https://www.gabiuccello.com/blog/que-es-claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://www.gabiuccello.com/blog/que-es-claude-code/">
+<meta name="theme-color" content="#2546F5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gabiuccello.com/en/blog/what-is-claude-code/">
+<meta property="og:site_name" content="Gabi Uccello">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What Is Claude Code and How to Use It Without Coding">
+<meta property="og:description" content="What Claude Code is, how it differs from the Claude chat, which plans include it, how to install it and the first requests I&#x27;d make if I were starting today.">
+<meta property="og:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:author" content="https://www.gabiuccello.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Claude Code and How to Use It Without Coding">
+<meta name="twitter:description" content="What Claude Code is, how it differs from the Claude chat, which plans include it, how to install it and the first requests I&#x27;d make if I were starting today.">
+<meta name="twitter:image" content="https://www.gabiuccello.com/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Gabi Uccello&#x27;s Blog" href="https://www.gabiuccello.com/en/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gu.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.gabiuccello.com/en/blog/what-is-claude-code/#post", "headline": "What is Claude Code and how to use it without coding", "description": "What Claude Code is, how it differs from the Claude chat, which plans include it, how to install it and the first requests I'd make if I were starting today.", "url": "https://www.gabiuccello.com/en/blog/what-is-claude-code/", "mainEntityOfPage": "https://www.gabiuccello.com/en/blog/what-is-claude-code/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://www.gabiuccello.com/assets/og.jpg", "keywords": "claude code", "articleSection": "Building with AI", "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Founder of Worker", "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "publisher": {"@id": "https://www.gabiuccello.com/#gabi"}, "isPartOf": {"@type": "Blog", "@id": "https://www.gabiuccello.com/en/blog/#blog", "name": "Gabi Uccello's Blog"}, "mainEntity": {"@type": "Question", "@id": "https://www.gabiuccello.com/en/blog/what-is-claude-code/#pregunta", "name": "What is Claude Code?", "answerCount": 1, "acceptedAnswer": {"@type": "Answer", "text": "Claude Code is Anthropic's tool for letting Claude work directly on a project's files. It reads them, edits them, runs commands and tests what it did, and because it can see the whole folder it doesn't depend on what you paste into a conversation, the way the chat does. I'll go through how to install it, how to use it if you don't know how to code, and the habits that save me the most mistakes.", "url": "https://www.gabiuccello.com/en/blog/what-is-claude-code/", "author": {"@id": "https://www.gabiuccello.com/#gabi"}}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gabiuccello.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.gabiuccello.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "What is Claude Code and how to use it without coding", "item": "https://www.gabiuccello.com/en/blog/what-is-claude-code/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/en/blog/what-is-claude-code/#faq", "mainEntity": [{"@type": "Question", "name": "Is Claude Code free?", "acceptedAnswer": {"@type": "Answer", "text": "No. According to Claude's pricing page as of December 2026, it comes with the Pro, Max, Team and Enterprise plans, and the free plan leaves it out. You can also use it with an Anthropic Console account."}}, {"@type": "Question", "name": "Do I need to use the terminal?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Claude desktop app for Mac and Windows has a Code tab with Claude Code inside. The terminal gives you more options, but if you're building without coding the app is enough."}}, {"@type": "Question", "name": "What's the difference between Claude Code and the Claude chat?", "acceptedAnswer": {"@type": "Answer", "text": "The chat answers with what you paste into it. Claude Code works on your project's files, runs commands and tests what it builds, and at the start of every session it reads your standing instructions from a CLAUDE.md file."}}, {"@type": "Question", "name": "Is it only for developers?", "acceptedAnswer": {"@type": "Answer", "text": "No, you write your requests in plain language. I use it to build software, but also to run a marketing agency, where it helps with reports, drafts and checks on the ad accounts."}}]}]}</script>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="links">
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/" class="on">Blog</a>
+        <a href="/en/tools/">Free tools</a>
+        <a href="https://www.gabiuccello.com/blog/que-es-claude-code/" hreflang="es" lang="es">Español</a>
+        <a class="btn sm" href="/en/consulting/">Book a session</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap bhero art">
+  <div class="crumbs"><a href="/en/">Home</a> / <a href="/en/blog/">Blog</a> / Building with AI</div>
+  <h1>What is Claude Code and how to use it without coding</h1>
+  <div class="meta"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="40" height="40"><span>By <b>Gabi Uccello</b> · December 28, 2026 · 6 min read</span></div>
+</header>
+
+<article class="post">
+  <p class="lead" style="max-width:none;font-size:20px;color:var(--ink)">Claude Code is Anthropic&#x27;s tool for letting Claude work directly on a project&#x27;s files. It reads them, edits them, runs commands and tests what it did, and because it can see the whole folder it doesn&#x27;t depend on what you paste into a conversation, the way the chat does. I&#x27;ll go through how to install it, how to use it if you don&#x27;t know how to code, and the habits that save me the most mistakes.</p>
+  <div class="corto"><div class="kicker">In short</div><ul><li>Claude Code works on folders and files, so it can read a project, change it, run commands and test the result.</li><li>You can use it from the Claude desktop app, the terminal, your code editor or the browser.</li><li>You need a paid Claude plan (Pro, Max, Team or Enterprise), because the free one doesn&#x27;t include it.</li><li>It works much better if you give it a CLAUDE.md file, ask for a plan before it builds and ask for a test every time.</li></ul></div>
+<h2>What is Claude Code</h2>
+<p><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">>Claude Code</a> is the version of Claude that works on a project. You give it access to a folder and from there it can read the code, edit several files at once, run commands, connect to other tools and test what it built.</p>
+<p>I use it every day for two things. One is building software: this website, the app for my book and Worker Brain, the internal system at Worker, the digital marketing agency I founded in Argentina. The other is running the agency itself, but that's a longer story and I tell it in <a href="/en/blog/claude-code-for-marketing/">Claude Code for marketing</a>. Here I'll stick to what you need to get started.</p>
+<h2>Claude Code vs. the Claude chat</h2>
+<p>They're the same Claude underneath, but they work in different places and can do different things:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Claude chat</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works on</td>
+<td>What you paste into the conversation</td>
+<td>The folders and files in your project</td>
+</tr>
+<tr>
+<td>Delivers</td>
+<td>Text and standalone files</td>
+<td>Changes applied to the project</td>
+</tr>
+<tr>
+<td>Runs code and tests</td>
+<td>In an isolated space, with what you upload</td>
+<td>On your project</td>
+</tr>
+<tr>
+<td>Standing instructions</td>
+<td>You set them in a Claude Project</td>
+<td>It reads them from a CLAUDE.md file every session</td>
+</tr>
+</tbody>
+</table>
+<p>You notice it most on the second day. In the chat you have to explain the project again, because Claude only knows what you tell it. In Claude Code you open the folder and whatever was saved there is what it knows.</p>
+<h2>How to install Claude Code</h2>
+<p>According to the <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">>official documentation</a>, you can run Claude Code in the desktop app, in the terminal, in editors like VS Code and JetBrains, or in the browser at claude.ai/code. They all share the same engine, so what you set up in one works in the others.</p>
+<p>Before installing anything, check your plan, because you need a paid one. As of December 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener">>Claude's pricing page</a> includes it in Pro, Max, Team and Enterprise, and not in the free plan.</p>
+<h3>From the desktop app (no terminal)</h3>
+<p>If you don't code, start here:</p>
+<ol>
+<li>Download the Claude app for Mac or Windows from <a href="https://claude.ai/download" target="_blank" rel="noopener">>claude.ai/download</a>.</li>
+<li>Sign in with your account.</li>
+<li>Go to the <strong>Code</strong> tab and open your project.</li>
+</ol>
+<h3>From the terminal</h3>
+<p>If you already use the terminal, installing it takes one command. On Mac or Linux:</p>
+<p><code>curl -fsSL https://claude.ai/install.sh | bash</code></p>
+<p>On Windows, from PowerShell:</p>
+<p><code>irm https://claude.ai/install.ps1 | iex</code></p>
+<p>Then go into your project folder and type <code>claude</code>. The first time, it asks you to sign in.</p>
+<h2>First useful requests in Claude Code</h2>
+<p>If the folder already has something in it, I'd start with <strong>"Explain what's in this folder and what each part is for."</strong> It's the quickest way to understand a project you inherited or something another person built.</p>
+<p>To make something new, try <strong>"Build a page with [whatever you want] and show it to me working."</strong> Don't leave out the last part, because asking to see it working is what forces Claude to test it. And if the request is bigger than a page, add <strong>"Before you do anything, tell me your plan."</strong> Fixing the plan costs you one message, while fixing something that's already built can cost you an afternoon.</p>
+<p>Before you publish anything, ask it to <strong>"Check that there are no keys or passwords in the code."</strong></p>
+<p>If you want the full path from an idea to a published app, I wrote it up in <a href="/en/blog/build-an-app-with-ai/">how to build an app with AI without coding</a>.</p>
+<h2>Claude Code best practices</h2>
+<h3>A CLAUDE.md with the project's rules</h3>
+<p>CLAUDE.md is a text file at the root of your project that Claude Code reads at the start of every session. I use it for everything I don't want to repeat, like how things get tested, what it shouldn't touch and which mistakes we already made. The <code>/init</code> command writes a first version from what's in the folder, and then it's up to you to keep it short, which is what the <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">>best practices guide</a> recommends.</p>
+<h3>Plan before building</h3>
+<p>If the request isn't trivial, ask for the plan first and actually read it. If something doesn't make sense, that's the moment to fix it, and once you're happy with it you give the go-ahead.</p>
+<h3>Ask for proof, not promises</h3>
+<p>Claude will tell you it's done, and sometimes it isn't. So ask which command it ran and what came out, or ask to see the screen working. The official documentation recommends the same, and in my projects it's a rule: until there's a test, it doesn't count as done.</p>
+<h3>One task per conversation</h3>
+<p>When you move on to something unrelated, use <code>/clear</code> to start fresh, so the previous topic doesn't get in the way. I'd do the same if you've corrected something twice and it's still wrong: a new conversation with a better request works better than a third correction.</p>
+  <h2>FAQ</h2>
+  <div class="faq"><details><summary>Is Claude Code free?</summary><p>No. According to Claude&#x27;s pricing page as of December 2026, it comes with the Pro, Max, Team and Enterprise plans, and the free plan leaves it out. You can also use it with an Anthropic Console account.</p></details><details><summary>Do I need to use the terminal?</summary><p>No. The Claude desktop app for Mac and Windows has a Code tab with Claude Code inside. The terminal gives you more options, but if you&#x27;re building without coding the app is enough.</p></details><details><summary>What&#x27;s the difference between Claude Code and the Claude chat?</summary><p>The chat answers with what you paste into it. Claude Code works on your project&#x27;s files, runs commands and tests what it builds, and at the start of every session it reads your standing instructions from a CLAUDE.md file.</p></details><details><summary>Is it only for developers?</summary><p>No, you write your requests in plain language. I use it to build software, but also to run a marketing agency, where it helps with reports, drafts and checks on the ad accounts.</p></details></div>
+  <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing agency for ecommerce brands in Argentina. 17 years in digital marketing; I also worked as a senior JavaScript developer and now build the agency's software with Claude. <a href="https://www.linkedin.com/in/gabrieluccello/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+  <div class="cta-post"><h3>Starting out with Claude Code?</h3><p>Tell me what you want to build and in a 60-minute 1:1 session we&#x27;ll set up how you&#x27;re going to use Claude Code for it. You leave with the first steps in order.</p><a class="btn" href="/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-claude-code">See the consulting session <span class="arr">→</span></a></div>
+</article>
+
+<section class="related" style="padding-top:0">
+  <h2>Keep reading</h2>
+  <div class="plist"><a class="pcard" href="/en/blog/what-is-roas/"><div class="kicker">Marketing</div><h3>What is ROAS, how to calculate it and what your break-even ROAS is</h3><p>What ROAS is, the formula to calculate it, how it differs from ROI and MER, and how to work out your break-even ROAS from the margin on each product.</p></a><a class="pcard" href="/en/blog/build-an-app-with-ai/"><div class="kicker">Building with AI</div><h3>How to build an app with AI without coding</h3><p>What you need, how to ask Claude for things and where it breaks. The process I use to build apps, websites and automations without writing code.</p></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/en/">Gabi Uccello<i></i></a>
+      <nav>
+        <a href="/en/consulting/">Consulting</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/tools/">Free tools</a>
+        <a href="https://www.gabiuccello.com/blog/que-es-claude-code/" hreflang="es" lang="es">Español</a>
+        <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Gabi Uccello. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/gu.js"></script>
+</body>
+</html>
