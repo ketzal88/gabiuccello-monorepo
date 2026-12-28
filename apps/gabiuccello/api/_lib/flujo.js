@@ -34,7 +34,7 @@ export const packsDe = rec => (rec.packs?.length ? rec.packs : rec.producto === 
 
 // Pago creado por /api/checkout: qué compró lo dice la metadata, que solo escribe el servidor.
 function compraDelCheckout(s) {
-  if (s.payment_link || s.metadata?.cf !== "1") return null;
+  if (s.payment_link || s.metadata?.cf !== "1" || s.metadata.producto === "sesion") return null;
   const extras = leerExtras(s.metadata.extras);
   return { producto: s.metadata.producto === "pack" ? "pack" : "framework", sesion: extras.includes("sesion"), packs: extras.filter(esPack), detallada: true };
 }
@@ -46,12 +46,14 @@ function compraPorLink(s) {
 }
 
 // Sesión 1:1 comprada suelta. Se registra para no volver a ofrecérsela; no lleva mails ni da acceso al kit.
+const esSesionCliente = s => !s.payment_link && s.metadata?.cf === "1" && s.metadata.producto === "sesion"; // creada por /api/sesion-cliente
 function esSesionSuelta(s) {
   const c = cfg().stripe;
+  if (esSesionCliente(s)) return true;
   return s.payment_link ? c.paymentLinksSesion.includes(s.payment_link) : s.metadata?.cf !== "1" && s.amount_total === c.montoSesionCentavos && s.currency === c.moneda;
 }
 export async function registrarSesionSuelta(s) {
-  if (!s.payment_link || !esSesionSuelta(s) || s.status !== "complete" || s.payment_status !== "paid") return null;
+  if (!(s.payment_link || esSesionCliente(s)) || !esSesionSuelta(s) || s.status !== "complete" || s.payment_status !== "paid") return null;
   return registrar({
     id: `stripe:${s.id}`, medio: "stripe", pago_id: s.id, referencia: null, monto: s.amount_total / 100, moneda: s.currency.toUpperCase(),
     comprado_en: new Date(s.created * 1000).toISOString(), producto: "sesion", sesion: true, packs: [], email: s.customer_details?.email || null, detallada: true,
@@ -303,7 +305,7 @@ export function vistaPublica(rec) {
   };
 }
 
-// Sesión suelta (USD 150): sesion.html confirma el pago contra Stripe y recién ahí muestra la agenda.
+// Sesión suelta (USD 150, o USD 50 con el link de cliente): sesion.html confirma el pago contra Stripe y recién ahí muestra la agenda.
 export async function resolverSesionSuelta(session_id) {
   if (!RE_SESION.test(String(session_id || ""))) return { estado: "no_encontrado" };
   const s = await sesionStripe(session_id);

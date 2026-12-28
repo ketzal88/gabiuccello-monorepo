@@ -482,7 +482,7 @@ test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "900", "1500", "900", "900"]);
   assert.equal(f["line_items[6][quantity]"], undefined);
   assert.equal(f.allow_promotion_codes, "true");
-  assert.equal(f["line_items[3][price_data][product_data][name]"], "Fábrica de videos virales");
+  assert.equal(f["line_items[3][price_data][product]"], "prod_VtWJ7xvCXIEPlI"); // producto fijo: el código CLIENTE30 lo reconoce
   assert.equal(f.success_url, "https://gabiuccello.com/framework/gracias.html?session_id={CHECKOUT_SESSION_ID}");
   assert.equal((await get(`/api/pago?session_id=${f.id}`)).body.pagado, false, "crear el pago no da acceso");
   const s = await pagar(r.body.url);

@@ -71,7 +71,7 @@ export async function correrSeguimiento(ahora = Date.now()) {
     const tipo = pasoDeHoy(p, ahora);
     if (!tipo) continue;
     try { // si falla uno, los demás salen igual y ese se reintenta mañana
-      await mandar(p.kit, tipo, null, { ...armarMail(tipo, p), baja: linkBaja(p) });
+      await mandar(p.kit, tipo, null, { ...armarMail(tipo, { ...p, ahora }), baja: linkBaja(p) });
       res.enviados++;
     } catch (err) {
       log("seguimiento_error", p.id, `${tipo} ${err.message}`);

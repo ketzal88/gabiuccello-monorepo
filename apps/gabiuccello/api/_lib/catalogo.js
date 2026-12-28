@@ -5,6 +5,7 @@ const e = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d :
 
 export const KIT = { id: "code-framework", nombre: "Kit Construí con IA", usd: 50, productoStripe: "prod_Vq8eldTB8zGiwA" };
 
+// El código CLIENTE30 de Stripe vale solo para los productos de los packs: un pack nuevo necesita su producto y un cupón nuevo.
 export const EXTRAS = {
   sesion: {
     nombre: "Sesión 1:1 de 1 hora", usd: 50, activo: true, productoStripe: "prod_VqtdZBsc0MmA5w",
@@ -16,19 +17,19 @@ export const EXTRAS = {
     instalar: "Para instalarlo abrí el README de tu copia del pack: son dos pasos y Claude los puede hacer por vos.",
   },
   video: {
-    nombre: "Fábrica de videos virales", el: "la Fábrica de videos virales", listo: "está lista", usd: 15, activo: false,
+    nombre: "Fábrica de videos virales", el: "la Fábrica de videos virales", listo: "está lista", usd: 15, activo: false, productoStripe: "prod_VtWJ7xvCXIEPlI",
     plantilla: () => e("GITHUB_PLANTILLA_VIDEO", "code-framework-pack-video"), prefijo: () => e("GITHUB_COPIA_PREFIJO_VIDEO", "pack-video"),
     detalle: "Grabás a cámara y tu IA te devuelve el video en vertical, sin silencios y con subtítulos, títulos y sonidos. Corre en tu compu, con Windows 10 u 11.",
     instalar: "Abrí el README de tu copia desde una compu con Windows 10 u 11: ahí están los pasos para instalar Python y el resto. No funciona desde el celular ni desde la web de Claude o ChatGPT.",
   },
   cerebro: {
-    nombre: "Segundo cerebro con Obsidian", el: "el Segundo cerebro con Obsidian", listo: "está listo", usd: 9, activo: true,
+    nombre: "Segundo cerebro con Obsidian", el: "el Segundo cerebro con Obsidian", listo: "está listo", usd: 9, activo: true, productoStripe: "prod_VtWJ8IY7LFMPaL",
     plantilla: () => e("GITHUB_PLANTILLA_CEREBRO", "code-framework-pack-cerebro"), prefijo: () => e("GITHUB_COPIA_PREFIJO_CEREBRO", "pack-cerebro"),
     detalle: "Una carpeta de notas ya ordenada para Obsidian, que tu IA lee antes de contestarte.",
     instalar: "Abrí el README de tu copia: te guía para bajarla a tu compu y guardar tus notas en un repositorio privado de tu cuenta.",
   },
   ecommerce: {
-    nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: true,
+    nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: true, productoStripe: "prod_VtWJriiaFGEPWV",
     plantilla: () => e("GITHUB_PLANTILLA_ECOMMERCE", "code-framework-pack-ecommerce"), prefijo: () => e("GITHUB_COPIA_PREFIJO_ECOMMERCE", "pack-ecommerce"),
     detalle: "12 skills en español para manejar tu tienda online: margen, ofertas, stock, fichas de producto y mensajes a tus clientes.",
     instalar: "Para instalarlo abrí el README de tu copia y seguí los pasos.",

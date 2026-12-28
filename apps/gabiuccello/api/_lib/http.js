@@ -30,3 +30,13 @@ export function soloMetodo(req, res, metodo) {
   send(res, 405, { error: "metodo_no_permitido" });
   return false;
 }
+
+// Página mínima para los links que se abren desde un mail (baja, sesión a precio de cliente).
+export const pagina = (res, status, titulo, cuerpo) => {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Robots-Tag", "noindex");
+  res.end(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title>
+<body style="font:17px/1.5 Arial,sans-serif;color:#0B0D12;max-width:480px;margin:15vh auto;padding:0 20px"><h1 style="font-size:26px">${titulo}</h1>${cuerpo}</body></html>`);
+};

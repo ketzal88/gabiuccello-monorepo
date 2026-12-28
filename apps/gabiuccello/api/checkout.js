@@ -5,7 +5,7 @@ import { crearSesionStripe } from "./_lib/servicios.js";
 import { KIT, EXTRAS, validarExtras, esPack } from "./_lib/catalogo.js";
 import { cfg, log } from "./_lib/config.js";
 
-const linea = p => ({
+export const linea = p => ({
   quantity: 1,
   price_data: {
     currency: "usd", unit_amount: p.usd * 100,

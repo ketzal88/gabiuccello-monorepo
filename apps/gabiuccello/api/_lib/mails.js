@@ -24,6 +24,19 @@ export function firmaBajaValida(id, f) {
 const firma = "Gabi\nKit Construí con IA";
 const trabado = "¿Te trabaste? Copiale a tu IA el error y el paso en el que estás: lo resuelve con vos. También tenés \"Cuando algo no sale\" al final de PEDIDOS.md.";
 
+// Sesión 1:1 a precio de cliente: link firmado que vence a los 7 días, al final del día en Argentina.
+const firmaSesion = (id, v) => crypto.createHmac("sha256", cfg().cronSecret).update(`sesion:${id}:${v}`).digest("hex").slice(0, 32);
+export function ofertaSesionCliente(rec, ahora = Date.now()) {
+  const dia = new Date(ahora + 7 * 86400e3 - 3 * 3600e3).toISOString().slice(0, 10);
+  const vence = Date.parse(`${dia}T23:59:59-03:00`);
+  return { vence, fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/sesion-cliente?c=${encodeURIComponent(rec.id)}&v=${vence}&f=${firmaSesion(rec.id, vence)}` };
+}
+export function firmaSesionValida(id, v, f) {
+  if (!cfg().cronSecret || !id || !/^\d{13}$/.test(v || "")) return false;
+  const a = Buffer.from(firmaSesion(id, v)), b = Buffer.from(String(f || ""));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 export function plantillas(rec) {
   const c = cfg();
   const link = linkGracias(rec);
@@ -41,8 +54,9 @@ export function plantillas(rec) {
   const px = EXTRAS[packs[0]] || EXTRAS.marketing, packRepo = repoDe(packs[0]), packInv = invDe(packs[0]);
   const faltan = PACKS.filter(id => activos().includes(id) && !packs.includes(id));
   const baja = c.cronSecret ? `Si no querés recibir más mails como este, date de baja acá: ${linkBaja(rec)}` : "";
-  const ofertaSesion = sesionUrl
-    ? `Si querés armar el plan de tu proyecto conmigo, sumá una sesión 1:1 de 1 hora (USD 150). Vemos tu idea, la ordenamos y la dejamos arrancada: ${sesionUrl}`
+  const oferta = c.cronSecret && !rec.sesion ? ofertaSesionCliente(rec, rec.ahora) : null;
+  const ofertaSesion = oferta
+    ? `Si querés armar el plan de tu proyecto conmigo, sumá una sesión 1:1 de 1 hora. Vemos tu idea, la ordenamos y la dejamos arrancada.\n\nSuelta sale USD 150. Por haber comprado el kit te queda en USD ${EXTRAS.sesion.usd} hasta el ${oferta.fecha}, con este link: ${oferta.url}`
     : "";
   return {
     bienvenida: {

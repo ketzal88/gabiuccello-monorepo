@@ -7,7 +7,7 @@ import { iniciarMock, envDePrueba } from "./mock-servicios.mjs";
 import { iniciarSitio } from "./servidor-local.mjs";
 import { _resetMemoria, store } from "../api/_lib/store.js";
 import { correrSeguimiento, esHabil } from "../api/_lib/seguimiento.js";
-import { linkBaja } from "../api/_lib/mails.js";
+import { linkBaja, ofertaSesionCliente } from "../api/_lib/mails.js";
 
 const DIA = 86400e3;
 const COMPRA = Date.parse("2027-01-04T15:00:00Z"); // lunes
@@ -50,7 +50,7 @@ test("Recorrido completo de quien compró solo el kit: un mail por fecha, en dí
   assert.deepEqual(s.map(x => x[1]), ["Una semana con el kit", "Los packs que le faltan a tu kit", "¿Qué armaste con el kit?", "Una idea para tu próximo proyecto"]);
   assert.deepEqual(s.map(x => x[0]), [7, 14, 21, 45]);
   for (const [d] of s) assert.ok(esHabil(dia(d)));
-  assert.match(mock.st.mails[0].text, /sesion\.test\/usd150/);
+  assert.match(mock.st.mails[0].text, /te queda en USD 50 hasta el 18\/1, con este link: \S+\/api\/sesion-cliente\?c=/);
   assert.match(mock.st.mails[1].text, /Marketing[\s\S]*Segundo cerebro[\s\S]*Ecommerce/);
   for (const m of mock.st.mails) { assert.match(m.text, /\/api\/baja\?c=/); assert.match(m.headers["List-Unsubscribe"], /^<https:.*\/api\/baja/); }
   assert.doesNotMatch(mock.st.mails[3].text, /con el código/);
@@ -61,7 +61,7 @@ test("Con sesión: no se la ofrece en la semana 1 y al mes ofrece otra", async (
   await compra({ sesion: true, packs: ["marketing", "cerebro", "ecommerce"] });
   const s = await correrHasta(59);
   assert.deepEqual(s.map(x => x[1]), ["Una semana con el kit", "¿Qué armaste con el kit?", "¿Seguimos con tu proyecto?", "Una idea para tu próximo proyecto"]);
-  assert.doesNotMatch(mock.st.mails[0].text, /usd150/);
+  assert.doesNotMatch(mock.st.mails[0].text, /sesion-cliente/);
   assert.match(mock.st.mails[0].text, /agenda\.test/);
   limpio();
 });
@@ -73,7 +73,7 @@ test("No ofrece lo que compró después, aunque sea en otra compra y con el mail
   await compra({ producto: "sesion", sesion: true, creado_en: luego });
   await correrHasta(20);
   assert.equal(mock.st.mails.length, 2);
-  assert.doesNotMatch(mock.st.mails[0].text, /usd150/);
+  assert.doesNotMatch(mock.st.mails[0].text, /sesion-cliente/);
   assert.doesNotMatch(mock.st.mails[1].text, /Pack de Marketing/);
   assert.match(mock.st.mails[1].text, /Pack de Ecommerce/);
 });
@@ -147,4 +147,37 @@ test("Sesión suelta: queda registrada sin mails y no abre el kit", async () => 
   assert.equal(gh.status, 403);
   const ses = await (await fetch(`${sitio.url}/api/pago?tipo=sesion&session_id=${s.id}`)).json();
   assert.equal(ses.pagado, true);
+});
+
+test("Sesión a precio de cliente: cobra USD 50, queda registrada, abre la agenda y no se repite", async () => {
+  const rec = await compra();
+  const ir = u => { const x = new URL(u); return fetch(sitio.url + x.pathname + x.search, { redirect: "manual" }); };
+  const o = ofertaSesionCliente(rec);
+  const r = await ir(o.url);
+  assert.equal(r.status, 303);
+  const f = mock.st.checkouts.at(-1);
+  assert.equal(r.headers.get("location"), `https://checkout.stripe.com/c/pay/${f.id}`);
+  assert.equal(f["line_items[0][price_data][unit_amount]"], "5000");
+  assert.equal(f.customer_email, rec.email);
+  assert.equal(f.allow_promotion_codes, undefined);
+  const s = Object.assign(mock.st.sesiones.get(f.id), { status: "complete", payment_status: "paid", customer_details: { email: rec.email } });
+  const payload = JSON.stringify({ id: "evt_sc", object: "event", type: "checkout.session.completed", data: { object: s } });
+  const firma = new Stripe("sk_test_mock").webhooks.generateTestHeaderString({ payload, secret: "whsec_test_mock" });
+  assert.equal((await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma }, body: payload })).status, 200);
+  assert.equal((await store().get(`stripe:${s.id}`)).producto, "sesion");
+  assert.equal((await (await fetch(`${sitio.url}/api/pago?session_id=${s.id}`)).json()).pagado, false);
+  assert.equal((await (await fetch(`${sitio.url}/api/pago?tipo=sesion&session_id=${s.id}`)).json()).agenda, "https://agenda.test/sesion");
+  const otra = await ir(o.url);
+  assert.equal(otra.status, 200);
+  assert.match(await otra.text(), /Ya tenés tu sesión/);
+});
+
+test("Sesión a precio de cliente: vencida o con el link tocado no cobra USD 50", async () => {
+  const rec = await compra(), antes = mock.st.checkouts.length;
+  const ir = u => { const x = new URL(u); return fetch(sitio.url + x.pathname + x.search, { redirect: "manual" }); };
+  const vencida = await ir(ofertaSesionCliente(rec, Date.now() - 9 * DIA).url);
+  assert.equal(vencida.status, 410);
+  assert.match(await vencida.text(), /USD 150/);
+  assert.equal((await ir(ofertaSesionCliente(rec, Date.now() - 9 * DIA).url.replace(/v=\d/, "v=9"))).status, 400);
+  assert.equal(mock.st.checkouts.length, antes);
 });

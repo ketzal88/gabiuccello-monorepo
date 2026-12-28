@@ -1,19 +1,10 @@
 // /api/baja?c=<id de compra>&f=<firma> · baja de los mails de seguimiento.
 // GET muestra el botón (los antivirus abren los links solos, así que abrir no alcanza). POST da la baja; también lo usa
 // el botón "Cancelar suscripción" de Gmail (List-Unsubscribe-Post).
-import { query, soloMetodo } from "./_lib/http.js";
+import { query, soloMetodo, pagina } from "./_lib/http.js";
 import { store } from "./_lib/store.js";
 import { firmaBajaValida } from "./_lib/mails.js";
 import { log } from "./_lib/config.js";
-
-const pagina = (res, status, titulo, cuerpo) => {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("X-Robots-Tag", "noindex");
-  res.end(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title>
-<body style="font:17px/1.5 Arial,sans-serif;color:#0B0D12;max-width:480px;margin:15vh auto;padding:0 20px"><h1 style="font-size:26px">${titulo}</h1>${cuerpo}</body></html>`);
-};
 
 export default async function handler(req, res) {
   if (req.method !== "POST" && !soloMetodo(req, res, "GET")) return;
