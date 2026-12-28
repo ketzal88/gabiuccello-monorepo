@@ -25,6 +25,7 @@ export default async function handler(req, res) {
   try {
     const s = await crearSesionStripe({
       mode: "payment",
+      allow_promotion_codes: true, // como los links de pago; al apagar PRUEBA95 se puede sacar
       line_items: [...(suelto ? [] : [KIT]), ...extras.map(id => EXTRAS[id])].map(linea),
       metadata: { cf: "1", producto: suelto ? "pack" : "framework", extras: extras.join(",") },
       success_url: `${vuelta}?session_id={CHECKOUT_SESSION_ID}`,

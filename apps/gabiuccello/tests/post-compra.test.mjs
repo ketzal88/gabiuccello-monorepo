@@ -470,6 +470,7 @@ test("Checkout: kit con todos los extras cobra 133, entrega cuatro copias y da l
   const f = mock.st.checkouts[0];
   assert.deepEqual([0, 1, 2, 3, 4].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "900", "1500", "900"]);
   assert.equal(f["line_items[5][quantity]"], undefined);
+  assert.equal(f.allow_promotion_codes, "true");
   assert.equal(f["line_items[3][price_data][product_data][name]"], "Fábrica de videos virales");
   assert.equal(f.success_url, "https://gabiuccello.com/framework/gracias.html?session_id={CHECKOUT_SESSION_ID}");
   assert.equal((await get(`/api/pago?session_id=${f.id}`)).body.pagado, false, "crear el pago no da acceso");
