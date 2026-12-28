@@ -209,7 +209,7 @@ function pintar(d) {
     $("reinvitar").hidden = d.invitacion_estado !== "enviada";
   }
   $("packs").hidden = !d.packs.length;
-  $("packs").replaceChildren(...d.packs.map(p => caja("Sumaste", p.nombre, p.repo_url ? "Tu copia " + p.listo + ". " + p.instalar : "Con el mismo usuario de GitHub creamos también tu copia. " + p.instalar,
+  $("packs").replaceChildren(...d.packs.map(p => caja("Sumaste", p.nombre, p.repo_url ? "Tu copia está lista. " + p.instalar : "Con el mismo usuario de GitHub creamos también tu copia. " + p.instalar,
     p.repo_url && { texto: p.invitaciones_url ? "Aceptar la invitación" : "Abrir mi copia", href: p.invitaciones_url || p.repo_url, linea: true })));
   $("ofertas").hidden = !d.ofertas.length;
   $("ofertas").replaceChildren(...d.ofertas.map(o => {
