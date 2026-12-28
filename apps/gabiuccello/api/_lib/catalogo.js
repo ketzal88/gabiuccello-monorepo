@@ -30,7 +30,7 @@ export const EXTRAS = {
   ecommerce: {
     nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: false,
     plantilla: () => e("GITHUB_PLANTILLA_ECOMMERCE", "code-framework-pack-ecommerce"), prefijo: () => e("GITHUB_COPIA_PREFIJO_ECOMMERCE", "pack-ecommerce"),
-    detalle: "Skills para manejar tu tienda online: fichas de producto, ofertas, stock y mensajes a tus clientes.",
+    detalle: "12 skills en español para manejar tu tienda online: margen, ofertas, stock, fichas de producto y mensajes a tus clientes.",
     instalar: "Para instalarlo abrí el README de tu copia y seguí los pasos.",
   },
 };
