@@ -6,6 +6,8 @@ export async function iniciarMock() {
     sesiones: new Map(),       // Stripe checkout sessions
     pagos: new Map(),          // MP payments
     preferencias: [],
+    checkouts: [],             // POST /checkout/sessions recibidos (form plano)
+    fallarCheckout: false,
     usuarios: new Map(),       // login (minúsculas) -> {login, type}
     colaboradores: new Set(),  // "repo|login" con acceso
     invitaciones: [],          // PUT recibidos
@@ -30,6 +32,19 @@ export async function iniciarMock() {
     st.llamadas.push(`${req.method} ${p}`);
     let m;
     // Stripe
+    if (p === "/stripe/v1/checkout/sessions" && req.method === "POST") {
+      if (st.fallarCheckout) return json(res, 403, { error: { type: "invalid_request_error", code: "more_permissions_required" } });
+      const f = Object.fromEntries(new URLSearchParams(body));
+      const id = `cs_test_creada${String(++n).padStart(12, "0")}`;
+      const montos = Object.keys(f).filter(k => /unit_amount\]$/.test(k)).map(k => Number(f[k]));
+      st.checkouts.push({ id, ...f });
+      st.sesiones.set(id, {
+        id, object: "checkout.session", status: "open", payment_status: "unpaid", payment_link: null, currency: "usd",
+        amount_total: montos.reduce((a, b) => a + b, 0), created: Math.floor(Date.now() / 1000), customer_details: null,
+        metadata: { cf: f["metadata[cf]"], producto: f["metadata[producto]"], extras: f["metadata[extras]"] },
+      });
+      return json(res, 200, { id, url: `https://checkout.stripe.com/c/pay/${id}` });
+    }
     if ((m = p.match(/^\/stripe\/v1\/checkout\/sessions\/([^/]+)\/line_items$/)) && req.method === "GET") {
       const s = st.sesiones.get(decodeURIComponent(m[1]));
       if (!s) return json(res, 404, { error: { type: "invalid_request_error" } });
@@ -142,6 +157,7 @@ export function envDePrueba(url, store = "memory") {
     PACK_URL: "https://pack.test/usd9",
     GITHUB_PLANTILLA_PACK: "pack-marketing-plantilla",
     GITHUB_COPIA_PREFIJO_PACK: "pack-marketing",
+    EXTRAS_ACTIVOS: "sesion,marketing,video,cerebro",
     STRIPE_API_BASE: `${url}/stripe`,
     MP_ACCESS_TOKEN: "TEST-mock",
     MP_WEBHOOK_SECRET: "",

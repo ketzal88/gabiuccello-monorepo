@@ -1,6 +1,8 @@
 // Textos de los mails al comprador. Voseo rioplatense, cortos, sin rayas largas.
 // La instalación es autónoma: ningún mail pide responder ni ofrece ayuda humana para instalar.
 import { cfg } from "./config.js";
+import { EXTRAS, PACKS, activos } from "./catalogo.js";
+import { packsDe, entregasDe } from "./flujo.js";
 
 export function linkGracias(rec) {
   const g = rec.producto === "pack" ? `${cfg().sitio}/framework/pack.html` : cfg().gracias;
@@ -19,13 +21,21 @@ export function plantillas(rec) {
   const sesionUrl = c.sesionUrl || "";
   const repo = rec.copia_repo ? `https://github.com/${rec.copia_repo}` : "";
   const invitaciones = repo ? `${repo}/invitations` : "";
-  const conPack = rec.producto === "pack" || (rec.packs || []).includes("marketing");
-  const packRepo = rec.pack_repo ? `https://github.com/${rec.pack_repo}` : "";
-  const packInv = packRepo && rec.pack_invitacion_estado === "enviada" ? `${packRepo}/invitations` : "";
-  const ofertaPack = !conPack && c.packUrl
-    ? `¿Querés que Claude sepa de marketing? Sumá el Pack de Marketing: 35 skills seleccionadas por mí (precios, mails en frío, prospección, ventas, Google Ads). USD 9: ${c.packUrl}\nAl pagar cargás tu usuario de GitHub y te llega tu copia.`
-    : "";
-  const instalarPack = "Para instalarlo abrí el README de tu copia del pack: son dos pasos y Claude los puede hacer por vos.";
+  const packs = packsDe(rec), entregas = entregasDe(rec);
+  const listar = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}` : xs[0] || "");
+  const repoDe = id => (entregas[id] ? `https://github.com/${entregas[id].repo}` : "");
+  const invDe = id => (entregas[id]?.estado === "enviada" ? `${repoDe(id)}/invitations` : "");
+  const packsListos = packs.filter(repoDe).map(id =>
+    `Tu ${EXTRAS[id].nombre} también ${EXTRAS[id].listo}: ${repoDe(id)}${invDe(id) ? `\nAceptá esa invitación acá: ${invDe(id)}` : ""}\n${EXTRAS[id].instalar}`);
+  // Pack suelto: siempre es uno solo.
+  const px = EXTRAS[packs[0]] || EXTRAS.marketing, packRepo = repoDe(packs[0]), packInv = invDe(packs[0]);
+  const faltan = PACKS.filter(id => activos().includes(id) && !packs.includes(id));
+  const otros = faltan.filter(id => id !== "marketing" || !c.packUrl);
+  const ofertaPack = [
+    faltan.includes("marketing") && c.packUrl
+      ? `¿Querés que Claude sepa de marketing? Sumá el Pack de Marketing: ${EXTRAS.marketing.detalle} USD ${EXTRAS.marketing.usd}: ${c.packUrl}\nAl pagar cargás tu usuario de GitHub y te llega tu copia.` : "",
+    otros.length ? `Desde la página de tu compra podés sumar ${listar(otros.map(id => `${EXTRAS[id].el} (USD ${EXTRAS[id].usd})`))}: ${link}` : "",
+  ].filter(Boolean).join("\n\n");
   const ofertaSesion = sesionUrl
     ? `Si querés armar el plan de tu proyecto conmigo, sumá una sesión 1:1 de 1 hora (USD 150). Vemos tu idea, la ordenamos y la dejamos arrancada: ${sesionUrl}`
     : "";
@@ -43,7 +53,7 @@ export function plantillas(rec) {
           : "2. GitHub te manda un mail con la invitación a tu copia. Aceptala desde ese mail.",
         "3. En tu copia abrí INSTALACION.md y seguí desde el paso 3 (el repositorio ya está creado). Cuando termines, probá el pedido 1 de PEDIDOS.md.",
         agenda ? `Sumaste la sesión 1:1 de 1 hora. Elegí tu horario acá: ${agenda}\nNo hace falta esperarla para instalar: traé tu idea y la convertimos en un plan.` : "",
-        conPack ? `Sumaste el Pack de Marketing. Con el mismo usuario de GitHub creamos también tu copia del pack. ${instalarPack}` : "",
+        packs.length ? `Sumaste ${listar(packs.map(id => EXTRAS[id].el))}. Con el mismo usuario de GitHub ${packs.length > 1 ? "creamos también una copia de cada uno" : "creamos también tu copia"}. ${packs.length > 1 ? "Para instalarlos abrí el README de cada copia." : px.instalar}` : "",
         trabado,
         firma,
       ],
@@ -99,7 +109,7 @@ export function plantillas(rec) {
             "Hola,",
             `Tu cuenta de GitHub ya tiene acceso a tu copia del kit: ${repo}`,
             "Abrí INSTALACION.md y seguí desde el paso 3.",
-            packRepo ? `Tu Pack de Marketing también está listo: ${packRepo}\n${instalarPack}` : "",
+            ...packsListos,
             firma,
           ]
         : [
@@ -107,19 +117,19 @@ export function plantillas(rec) {
             `Listo: creamos tu copia privada del kit y te invitamos: ${repo}`,
             `1. Aceptá la invitación acá: ${invitaciones} (entrá con la cuenta de GitHub que cargaste). Vence en 7 días; si se te pasa, volvé a cargar tu usuario en ${link} y te invitamos de nuevo.`,
             "2. Abrí INSTALACION.md en tu copia y seguí desde el paso 3: el repositorio ya está creado, no hace falta \"Use this template\".",
-            packRepo ? `Tu Pack de Marketing también está listo: ${packRepo}${packInv ? `\nAceptá esa invitación acá: ${packInv}` : ""}\n${instalarPack}` : "",
+            ...packsListos,
             firma,
           ],
     },
     bienvenida_pack: {
-      subject: "Tu Pack de Marketing",
+      subject: `Tu ${px.nombre}`,
       text: [
         "Hola,",
-        "Tu pago quedó confirmado. El Pack de Marketing son 35 skills para Claude Code, seleccionadas por mí.",
+        `Tu pago quedó confirmado. Compraste ${px.el}. ${px.detalle}`,
         packRepo
           ? `Ya creamos tu copia privada del pack: ${packRepo}`
           : `1. Cargá tu usuario de GitHub acá: ${link}\nCon ese usuario creamos tu copia privada del pack al instante.\n2. GitHub te manda un mail con la invitación. Aceptala desde ese mail.`,
-        instalarPack,
+        px.instalar,
         firma,
       ],
     },
@@ -127,18 +137,18 @@ export function plantillas(rec) {
       subject: "Falta tu usuario de GitHub para el pack",
       text: [
         "Hola,",
-        "Todavía no cargaste tu usuario de GitHub, así que no pudimos crear tu copia del Pack de Marketing.",
+        `Todavía no cargaste tu usuario de GitHub, así que no pudimos darte ${px.el}.`,
         `Cargalo acá, es un minuto: ${link}`,
         firma,
       ],
     },
     acceso_pack: {
-      subject: "Tu Pack de Marketing está listo",
+      subject: `Tu ${px.nombre} ${px.listo}`,
       text: [
         "Hola,",
-        `Listo: creamos tu copia privada del Pack de Marketing: ${packRepo}`,
+        `Creamos tu copia privada, ${px.nombre}: ${packRepo}`,
         packInv ? `1. Aceptá la invitación acá: ${packInv} (entrá con la cuenta de GitHub que cargaste). Vence en 7 días; si se te pasa, volvé a cargar tu usuario en ${link}.` : "Tu cuenta de GitHub ya tiene acceso.",
-        instalarPack,
+        px.instalar,
         firma,
       ],
     },

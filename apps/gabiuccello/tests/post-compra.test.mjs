@@ -21,8 +21,9 @@ after(async () => { await sitio.cerrar(); await mock.cerrar(); });
 beforeEach(() => {
   _resetMemoria();
   for (const k of ["sesiones", "pagos", "usuarios", "idem", "filas", "repos", "colaboradores"]) mock.st[k].clear();
-  for (const k of ["preferencias", "invitaciones", "mails", "llamadas", "generados"]) mock.st[k].length = 0;
-  mock.st.fallarGenerate = false;
+  for (const k of ["preferencias", "checkouts", "invitaciones", "mails", "llamadas", "generados"]) mock.st[k].length = 0;
+  mock.st.fallarGenerate = false; mock.st.fallarCheckout = false;
+  process.env.EXTRAS_ACTIVOS = "sesion,marketing,video,cerebro";
   process.env.MP_WEBHOOK_SECRET = "";
 });
 
@@ -382,7 +383,8 @@ test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async 
   assert.deepEqual(rec.packs, []);
   assert.equal(rec.producto, "framework");
   const p = await get(`/api/pago?session_id=${s.id}`);
-  assert.equal(p.body.pack, false);
+  assert.deepEqual(p.body.packs, []);
+  assert.deepEqual(p.body.ofertas.map(o => o.id), ["marketing", "video", "cerebro"]);
   assert.equal(p.body.pack_url, "https://pack.test/usd9");
   const conOferta = mock.st.mails.filter(m => /pack\.test\/usd9/.test(m.text));
   assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido", "Una semana con el kit"].sort());
@@ -399,11 +401,12 @@ test("Pack: framework + pack crea dos copias, invita a las dos y el mail de acce
   assert.ok(mock.st.mails.every(m => !/pack\.test\/usd9/.test(m.text)), "no se le ofrece lo que ya compró");
   const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
   assert.equal(ok.status, 200);
-  assert.equal(ok.body.pack, true);
+  assert.deepEqual(ok.body.packs.map(x => x.id), ["marketing"]);
+  assert.ok(!ok.body.ofertas.some(o => o.id === "marketing"));
   assert.equal(ok.body.pack_url, null);
   assert.equal(ok.body.repo_url, "https://github.com/dueno/code-framework-comprador-dev");
-  assert.equal(ok.body.pack_repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
-  assert.equal(ok.body.pack_invitaciones_url, "https://github.com/dueno/pack-marketing-comprador-dev/invitations");
+  assert.equal(ok.body.packs[0].repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
+  assert.equal(ok.body.packs[0].invitaciones_url, "https://github.com/dueno/pack-marketing-comprador-dev/invitations");
   assert.deepEqual(mock.st.generados.map(g => `${g.plantilla}>${g.name}`), ["dueno/code-framework>code-framework-comprador-dev", "dueno/pack-marketing-plantilla>pack-marketing-comprador-dev"]);
   assert.deepEqual(mock.st.invitaciones.map(i => i.repo).sort(), ["dueno/code-framework-comprador-dev", "dueno/pack-marketing-comprador-dev"]);
   assert.ok(mock.st.invitaciones.every(i => !/plantilla$|\/code-framework$/.test(i.repo)), "nadie se invita a una plantilla");
@@ -426,7 +429,7 @@ test("Pack suelto: registra producto pack, solo la copia del pack y sus propios 
   const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
   assert.equal(ok.status, 200);
   assert.equal(ok.body.producto, "pack");
-  assert.equal(ok.body.pack_repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
+  assert.equal(ok.body.packs[0].repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
   assert.equal(ok.body.repo_url, null);
   assert.deepEqual(mock.st.generados.map(g => g.name), ["pack-marketing-comprador-dev"]);
   assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["dueno/pack-marketing-comprador-dev"]);
@@ -447,7 +450,153 @@ test("Pack: si falla la copia del pack se puede reintentar sin duplicar el frame
   mock.st.fallarGenerate = false;
   const r2 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
   assert.equal(r2.status, 200);
-  assert.equal(r2.body.pack_repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
+  assert.equal(r2.body.packs[0].repo_url, "https://github.com/dueno/pack-marketing-comprador-dev");
   assert.equal(r2.body.repo_url, "https://github.com/dueno/code-framework-comprador-dev");
   assert.equal([...mock.st.repos.keys()].filter(k => k.startsWith("dueno/code-framework-")).length, 1);
+});
+
+// ---------- Checkout por API con extras ----------
+const pagar = async (url, email = "comprador@ejemplo.test") => { // completa en el Stripe simulado la sesión que creó /api/checkout
+  const s = mock.st.sesiones.get(url.split("/").pop());
+  Object.assign(s, { status: "complete", payment_status: "paid", customer_details: { email } });
+  await webhookStripe(s);
+  return s;
+};
+
+test("Checkout: kit con todos los extras cobra 133, entrega cuatro copias y da la agenda", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const r = await post("/api/checkout", { extras: ["cerebro", "sesion", "video", "marketing"], monto: 1 });
+  assert.equal(r.status, 200);
+  const f = mock.st.checkouts[0];
+  assert.deepEqual([0, 1, 2, 3, 4].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "900", "1500", "900"]);
+  assert.equal(f["line_items[5][quantity]"], undefined);
+  assert.equal(f["line_items[3][price_data][product_data][name]"], "Fábrica de videos virales");
+  assert.equal(f.success_url, "https://gabiuccello.com/framework/gracias.html?session_id={CHECKOUT_SESSION_ID}");
+  assert.equal((await get(`/api/pago?session_id=${f.id}`)).body.pagado, false, "crear el pago no da acceso");
+  const s = await pagar(r.body.url);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.monto, 133);
+  assert.equal(rec.sesion, true);
+  assert.deepEqual(rec.packs, ["marketing", "video", "cerebro"]);
+  assert.equal("detallada" in rec, false);
+  const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.agenda, "https://agenda.test/sesion");
+  assert.deepEqual(ok.body.ofertas, []);
+  assert.deepEqual(ok.body.packs.map(p => p.repo_url), ["marketing", "video", "cerebro"].map(x => `https://github.com/dueno/pack-${x}-comprador-dev`));
+  assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["code-framework", "pack-marketing", "pack-video", "pack-cerebro"].map(x => `dueno/${x}-comprador-dev`));
+  const acceso = mock.st.mails.find(m => m.subject === "Tu copia del kit está lista");
+  for (const x of ["pack-marketing", "pack-video", "pack-cerebro"]) assert.match(acceso.text, new RegExp(`${x}-comprador-dev/invitations`));
+  assert.match(mock.st.mails[0].text, /Sumaste el Pack de Marketing, la Fábrica de videos virales y el Segundo cerebro con Obsidian/);
+  sinBasura();
+});
+
+test("Checkout: solo el kit, y los mails ofrecen los packs que faltan", async () => {
+  const s = await pagar((await post("/api/checkout", { extras: [] })).body.url);
+  const rec = await store().get(`stripe:${s.id}`);
+  assert.equal(rec.monto, 50);
+  assert.deepEqual([rec.sesion, rec.packs, rec.producto], [false, [], "framework"]);
+  const dia2 = mock.st.mails.find(m => m.subject === "Tu primer pedido");
+  assert.match(dia2.text, /pack\.test\/usd9/);
+  assert.match(dia2.text, /la Fábrica de videos virales \(USD 15\) y el Segundo cerebro con Obsidian \(USD 9\)/);
+  sinBasura();
+});
+
+test("Checkout: rechaza extras que no existen o que no están a la venta", async () => {
+  for (const b of [{ extras: ["otro"] }, { extras: "marketing" }, { extras: ["__proto__"] }, { pack: "sesion" }, { pack: "otro" }, { pack: null }])
+    assert.equal((await post("/api/checkout", b)).status, 400, JSON.stringify(b));
+  process.env.EXTRAS_ACTIVOS = "sesion,marketing";
+  assert.equal((await post("/api/checkout", { extras: ["video"] })).status, 400);
+  assert.equal((await post("/api/mp-preferencia", { extras: ["video"] })).status, 400);
+  assert.equal(mock.st.checkouts.length + mock.st.preferencias.length, 0);
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  assert.deepEqual((await get(`/api/pago?session_id=${s.id}`)).body.ofertas.map(o => o.id), ["marketing"]);
+  assert.ok(mock.st.mails.every(m => !/Fábrica|Segundo cerebro/.test(m.text)), "los mails no ofrecen lo que no se vende");
+});
+
+test("Checkout: repetir un extra no lo cobra dos veces, y si Stripe falla responde 502", async () => {
+  await post("/api/checkout", { extras: ["marketing", "marketing"] });
+  assert.equal(mock.st.checkouts[0]["line_items[2][quantity]"], undefined);
+  mock.st.fallarCheckout = true;
+  assert.equal((await post("/api/checkout", { extras: [] })).status, 502);
+});
+
+test("Checkout: una sesión de Stripe sin link y sin nuestra marca no da acceso", async () => {
+  for (const metadata of [undefined, { extras: "sesion" }, { cf: "2", extras: "sesion" }]) {
+    const s = { ...nuevaSesion(), payment_link: null, metadata };
+    mock.st.sesiones.set(s.id, s);
+    assert.equal((await webhookStripe(s)).body.ignorado, "otro_producto");
+  }
+});
+
+test("Checkout: pack suelto de video entrega solo esa copia", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const r = await post("/api/checkout", { pack: "video" });
+  assert.match(mock.st.checkouts[0].success_url, /\/framework\/pack\.html\?/);
+  const s = await pagar(r.body.url);
+  assert.equal((await store().get(`stripe:${s.id}`)).monto, 15);
+  assert.equal(mock.st.mails[0].subject, "Tu Fábrica de videos virales");
+  const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(ok.body.repo_url, null);
+  assert.deepEqual(mock.st.generados.map(g => g.name), ["pack-video-comprador-dev"]);
+  assert.ok(mock.st.mails.some(m => m.subject === "Tu Fábrica de videos virales está lista"));
+  sinBasura();
+});
+
+test("Entrega: si falla un pack se entregan los demás y el reintento completa sin duplicar", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = await pagar((await post("/api/checkout", { extras: ["marketing", "video", "cerebro"] })).body.url);
+  mock.st.fallarGenerate = "code-framework-pack-video";
+  const r1 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r1.status, 502);
+  assert.deepEqual(r1.body.packs.map(p => !!p.repo_url), [true, false, true]);
+  mock.st.fallarGenerate = false;
+  const r2 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.deepEqual(r2.body.packs.map(p => !!p.repo_url), [true, true, true]);
+  assert.equal([...mock.st.repos.keys()].length, 4);
+});
+
+test("Entrega: un registro viejo con pack_repo sigue mostrando su copia", async () => {
+  const s = nuevaSesion({ link: "plink_pack" });
+  await webhookStripe(s);
+  await store().patch(`stripe:${s.id}`, { packs_entrega: undefined, pack_repo: "dueno/pack-marketing-viejo", pack_invitacion_estado: "enviada" });
+  const p = (await get(`/api/pago?session_id=${s.id}`)).body.packs[0];
+  assert.equal(p.repo_url, "https://github.com/dueno/pack-marketing-viejo");
+  assert.equal(p.invitaciones_url, "https://github.com/dueno/pack-marketing-viejo/invitations");
+});
+
+test("MP: los extras suman en pesos, viajan en la referencia y un pago menor no da acceso", async () => {
+  await post("/api/mp-preferencia", { extras: ["video", "sesion"] });
+  const pref = mock.st.preferencias[0];
+  assert.deepEqual(pref.items.map(i => i.unit_price), [82500, 82500, 24750]);
+  assert.match(pref.external_reference, /^cf\.[a-f0-9]{24}\.e-sesion-video$/);
+  const corto = pagoMp("approved", { monto: 82500, ref: pref.external_reference });
+  assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(corto.id) } })).body.ignorado, "monto_invalido");
+  const p = pagoMp("approved", { monto: 189750, ref: pref.external_reference });
+  await post("/api/mp-webhook", { type: "payment", data: { id: String(p.id) } });
+  const rec = await store().get(`mp:${p.id}`);
+  assert.equal(rec.sesion, true);
+  assert.deepEqual(rec.packs, ["video"]);
+});
+
+test("Landing: extras, precios y activos coinciden con el catálogo del servidor", async () => {
+  delete process.env.EXTRAS_ACTIVOS;
+  const { EXTRAS, activos, KIT } = await import("../api/_lib/catalogo.js");
+  const { cfg } = await import("../api/_lib/config.js");
+  const html = await fs.readFile(new URL("../framework/index.html", import.meta.url), "utf8");
+  const CONFIG = new Function(`return ${html.match(/const CONFIG = (\{[\s\S]*?\n\});/)[1].replace(/\\r/g, "")}`)();
+  assert.equal(CONFIG.kit, KIT.usd);
+  assert.equal(CONFIG.kitArs, cfg().mp.monto);
+  assert.equal(CONFIG.arsPorUsd, cfg().mp.arsPorUsd);
+  assert.deepEqual(CONFIG.extras.map(x => [x.id, x.usd]), Object.entries(EXTRAS).map(([id, x]) => [id, x.usd]));
+  assert.deepEqual(CONFIG.extras.filter(x => x.activo).map(x => x.id), activos());
+});
+
+test("Landing: las preguntas visibles son las mismas que las de Google (JSON-LD)", async () => {
+  const html = await fs.readFile(new URL("../framework/index.html", import.meta.url), "utf8");
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld["@graph"].find(x => x["@type"] === "FAQPage").mainEntity.map(q => [q.name, q.acceptedAnswer.text]);
+  const visibles = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(m => [m[1], m[2]]);
+  assert.deepEqual(faq, visibles);
 });

@@ -433,6 +433,7 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 /* oferta */
 .offer{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .offer>*{min-width:0}
+@media(min-width:961px){.offer .card{grid-column:2;grid-row:1/3}.offer{grid-template-rows:auto 1fr;row-gap:0}}
 .card{position:relative;border-radius:22px;padding:30px;background:#fff;box-shadow:0 40px 80px -40px rgba(37,70,245,.55)}
 .card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),var(--line) 0 65%,var(--accent) 82%,#FF8A45 90%,var(--line) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
 .works{text-align:center}
@@ -442,27 +443,37 @@ section{padding:110px 0;position:relative;overflow-x:clip}
 .works .cl+.cl{margin-left:8px}
 @media(max-width:560px){.works .cl{font-size:17px;padding:8px 16px 8px 10px}.works .cl img{width:22px;height:22px}}
 .works p{font-size:12.5px;color:var(--mute);margin-top:10px}
-.pr{text-align:center;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.pr{text-align:center}
+.pr .pn{font:700 17px "Inter Tight";color:var(--ink);margin:0 0 8px}
+.works{margin-top:20px}
 .pr .big{font:800 64px/1 "Inter Tight";letter-spacing:-.045em;margin:0}
 .pr p{color:var(--mute);font-size:14px;margin-top:6px}
-.opts{display:flex;flex-direction:column;gap:10px;margin:22px 0 4px}
+.incl{list-style:none;background:var(--ink);color:#F4CF7A;border-radius:16px;padding:16px 18px;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.incl li{display:flex;gap:10px;font:600 14.5px/1.35 Inter}
+.incl li:before{content:"✓";font-weight:800}
+.incl li span{flex:1}
+.incl li s{color:#B9A67A;font-weight:500;white-space:nowrap}
+.opts{border:0;display:flex;flex-direction:column;gap:10px;margin:24px 0 0;min-width:0}
+.opts legend{font:700 17px "Inter Tight";letter-spacing:-.01em;margin-bottom:10px}
 .opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.opt input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.opt input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
 .opt span{flex:1;min-width:0}
 .opt b{display:block;font:700 15.5px "Inter Tight";letter-spacing:-.01em}
-.opt small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.opt em{font:800 18px "Inter Tight";font-style:normal;white-space:nowrap}
-.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,70,245,.1)}
-.combo{position:relative;border:2px solid var(--accent);border-radius:18px;padding:18px 10px 10px;margin-top:22px;background:var(--soft);box-shadow:0 0 0 6px rgba(37,70,245,.08),0 20px 40px -20px rgba(37,70,245,.6)}
-.combo .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:#fff;font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
-.items{list-style:none;border-radius:12px;overflow:hidden}
-.items li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;border-top:1px solid rgba(255,255,255,.18)}
-.items li span{flex:1}
-.items li em{font-style:normal;font:500 12px Inter;opacity:.8;white-space:nowrap}
-.items li s{opacity:.75;font-weight:500;white-space:nowrap}
-.items li.main{background:#fff;color:var(--ink);font:700 17px "Inter Tight";letter-spacing:-.01em;border:0;padding:14px 12px}
-.items li.main em{font:800 20px "Inter Tight";opacity:1;color:var(--ink)}
-.items li.gift-row{background:var(--signal)}
+.opt small{display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-top:2px}
+.opt em{font:800 17px "Inter Tight";font-style:normal;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 4px rgba(37,70,245,.1)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.suma{list-style:none;margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.suma li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--mute)}
+.suma li:last-child{color:var(--ink);font-weight:700;font-size:16px}
+.aviso{margin-top:12px;border-radius:12px;padding:11px 14px;background:#FFF1EA;color:#8A2E08;font-size:14px}
+.trae{margin-top:30px}
+.trae h3{font-size:20px;margin:30px 0 4px}
+.trae article{border-top:1px solid var(--line);padding:16px 0}
+.trae article h4{display:flex;justify-content:space-between;gap:14px;font:700 17px "Inter Tight";letter-spacing:-.01em}
+.trae article h4 em{font-style:normal;color:var(--accent);white-space:nowrap}
+.trae article p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:960px){.offer .trae{margin-top:0}}
 .card .btn{width:100%;justify-content:center;margin-top:12px}
 .card .btn.shine{padding:18px 24px;font-size:17px}
 .after{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
@@ -577,9 +588,9 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 @media(max-width:560px){.nm-l{display:none}.nm-s{display:inline}}
 @media(max-width:560px){.browser{height:480px}}
 [data-checkout-ars]{white-space:nowrap}
-@media(max-width:560px){#oferta .btn{font-size:15px;padding-left:16px;padding-right:16px}}
+@media(max-width:560px){#oferta .btn{font-size:15px;padding-left:16px;padding-right:16px}.card{padding:24px 18px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.gabiuccello.com/framework/#page", "url": "https://www.gabiuccello.com/framework/", "name": "Kit Construí con IA · Hacé tu app o tu web sin programar", "inLanguage": "es-AR", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Fundador de Worker", "description": "Especialista en marketing digital y software con IA. 17 años en marketing digital, programador senior en JavaScript y fundador de la agencia Worker.", "worksFor": {"@id": "https://worker.ar/#org"}, "knowsAbout": ["Marketing digital", "Marketing para ecommerce", "Meta Ads", "Google Ads", "TikTok Ads", "Email marketing", "CRO", "Automatización con IA", "Desarrollo de software con IA", "Claude", "JavaScript"], "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "dateModified": "2026-12-21"}, {"@type": "Product", "@id": "https://www.gabiuccello.com/framework/#producto", "name": "Kit Construí con IA", "description": "Kit para construir con IA apps, webs, automatizaciones y software sin saber programar. Incluye el proyecto en GitHub, la guía de instalación paso a paso y 10 pedidos de ejemplo. Se instala solo, sin ayuda de nadie.", "url": "https://www.gabiuccello.com/framework/", "image": "https://www.gabiuccello.com/assets/og.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"}, "offers": [{"@type": "Offer", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "price": "82500", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "name": "Kit Construí con IA + sesión 1:1 de 1 hora", "price": "100", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Kit Construí con IA", "item": "https://www.gabiuccello.com/framework/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/framework/#faq", "mainEntity": [{"@type": "Question", "name": "¿Tengo que saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Le escribís a Claude o a ChatGPT desde su app, sin terminal."}}, {"@type": "Question", "name": "¿Qué necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Claude con plan Pro o superior, o ChatGPT con un plan que incluya Codex. Además, una cuenta gratis de GitHub y una compu con Mac o Windows."}}, {"@type": "Question", "name": "¿Qué pasa después de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Cargás tu usuario de GitHub y te llega tu copia privada del proyecto al instante. Si sumaste la sesión, reservás el horario en la misma página."}}, {"@type": "Question", "name": "¿Necesito ayuda para instalarlo?", "acceptedAnswer": {"@type": "Answer", "text": "No. La guía te lleva paso a paso y tu IA hace el resto. La sesión es opcional: sirve para armar el plan de tu proyecto y avanzar más rápido."}}, {"@type": "Question", "name": "¿Funciona con ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Codex, la herramienta de ChatGPT para construir. Las reglas y los pedidos son los mismos que en Claude; algunos controles se activan a mano. Lo que construís también puede usar ChatGPT, Grok o Gemini adentro."}}, {"@type": "Question", "name": "¿Tiene mensualidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un pago único."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.gabiuccello.com/framework/#page", "url": "https://www.gabiuccello.com/framework/", "name": "Kit Construí con IA · Hacé tu app o tu web sin programar", "inLanguage": "es-AR", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": {"@type": "Person", "@id": "https://www.gabiuccello.com/#gabi", "name": "Gabi Uccello", "alternateName": "Gabriel Uccello", "url": "https://www.gabiuccello.com/", "image": "https://www.gabiuccello.com/assets/gabi.jpg", "jobTitle": "Fundador de Worker", "description": "Especialista en marketing digital y software con IA. 17 años en marketing digital, programador senior en JavaScript y fundador de la agencia Worker.", "worksFor": {"@id": "https://worker.ar/#org"}, "knowsAbout": ["Marketing digital", "Marketing para ecommerce", "Meta Ads", "Google Ads", "TikTok Ads", "Email marketing", "CRO", "Automatización con IA", "Desarrollo de software con IA", "Claude", "JavaScript"], "sameAs": ["https://www.linkedin.com/in/gabrieluccello/", "https://www.instagram.com/gabiuccello/", "https://www.youtube.com/@gabiuccello", "https://beastmachine.space/es/"]}, "dateModified": "2026-12-28"}, {"@type": "Product", "@id": "https://www.gabiuccello.com/framework/#producto", "name": "Kit Construí con IA", "description": "Kit para construir con IA apps, webs, automatizaciones y software sin saber programar. Incluye el proyecto en GitHub, la guía de instalación paso a paso 10 pedidos de ejemplo y skills de venta y de diseño. Se instala solo, sin ayuda de nadie.", "url": "https://www.gabiuccello.com/framework/", "image": "https://www.gabiuccello.com/assets/og.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"}, "offers": [{"@type": "Offer", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "price": "82500", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}, {"@type": "Offer", "name": "Kit Construí con IA + sesión 1:1 de 1 hora", "price": "100", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.gabiuccello.com/framework/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.gabiuccello.com/"}, {"@type": "ListItem", "position": 2, "name": "Kit Construí con IA", "item": "https://www.gabiuccello.com/framework/"}]}, {"@type": "FAQPage", "@id": "https://www.gabiuccello.com/framework/#faq", "mainEntity": [{"@type": "Question", "name": "¿Tengo que saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Le escribís a Claude o a ChatGPT desde su app, sin terminal."}}, {"@type": "Question", "name": "¿Qué necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Claude con plan Pro o superior, o ChatGPT con un plan que incluya Codex. Además, una cuenta gratis de GitHub y una compu con Mac o Windows."}}, {"@type": "Question", "name": "¿Qué pasa después de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Cargás tu usuario de GitHub y te llega tu copia privada del proyecto al instante. Si sumaste la sesión, reservás el horario en la misma página."}}, {"@type": "Question", "name": "¿Necesito ayuda para instalarlo?", "acceptedAnswer": {"@type": "Answer", "text": "No. La guía te lleva paso a paso y tu IA hace el resto. La sesión es opcional: sirve para armar el plan de tu proyecto y avanzar más rápido."}}, {"@type": "Question", "name": "¿Qué es una skill?", "acceptedAnswer": {"@type": "Answer", "text": "Un manual que tu IA abre sola cuando tu pedido lo necesita. Le pedís un mail en frío y usa la skill de mails en frío, sin que tengas que nombrarla."}}, {"@type": "Question", "name": "¿Puedo sumar los packs después?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, al mismo precio, desde la página de tu compra."}}, {"@type": "Question", "name": "¿Puedo sumar la sesión después?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, pero suelta vale USD 150. A USD 50 solo se suma al comprar el kit."}}, {"@type": "Question", "name": "¿Funciona con ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Codex, la herramienta de ChatGPT para construir. Las reglas y los pedidos son los mismos que en Claude; algunos controles se activan a mano. Lo que construís también puede usar ChatGPT, Grok o Gemini adentro."}}, {"@type": "Question", "name": "¿Tiene mensualidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un pago único."}}]}]}</script>
 </head>
 <body>
 
@@ -604,7 +615,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
           <div class="solo"><span>Solo por</span><b>USD 50</b><em>pago único</em></div>
           <div class="gift" data-gift>
             <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
-            <p><b>Sumá una sesión 1:1 de 1 hora por USD 50</b><small>Suelta vale USD 150. Solo a ese precio si la sumás al comprar.</small></p>
+            <p><b>Trae skills de venta y de diseño</b><small>Al comprar podés sumar packs desde USD 9 y una sesión 1:1 conmigo.</small></p>
           </div>
         </div>
         <div class="ctas fade-up" style="animation-delay:1s">
@@ -778,22 +789,35 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 
 <section id="oferta" style="background:var(--surface)">
   <div class="wrap offer">
-    <div class="rv">
+    <div class="rv of-t">
       <span class="kicker">Todo en un pago</span>
       <h2>Lo que te llevás.</h2>
-      <p class="lead">Lo instalás solo con la guía. Si querés avanzar más rápido, sumá una sesión 1:1 conmigo para armar el plan de tu proyecto.</p>
+      <p class="lead">El kit alcanza para construir tu proyecto de punta a punta. Los packs son para lo que viene después, cuando hay que venderlo y mostrarlo.</p>
     </div>
     <div class="card rv rv-d1">
-      <div class="works"><small>Funciona con</small><span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">Claude</span> <span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/codex-color.svg" alt="">ChatGPT (Codex)</span><p>Con Claude, todos los controles corren solos. Con Codex, las reglas y los pedidos son los mismos, y algunos controles se activan a mano. La suscripción a Claude (plan Pro o superior) o a ChatGPT no está incluida.</p></div>
-      <div class="pr"><div class="big" id="precio">USD 100</div><p>Pago único, sin mensualidades</p></div>
-      <div class="opts" role="radiogroup" aria-label="Elegí tu opción">
-        <label class="opt"><input type="radio" name="plan" value="combo" checked><span><b>Kit + sesión 1:1 de 1 hora</b><small>La sesión suelta vale <s>USD 150</s>. Sumándola ahora, USD 50.</small></span><em>USD 100</em></label>
-        <label class="opt"><input type="radio" name="plan" value="solo"><span><b>Solo el kit</b><small>Lo instalás solo con la guía.</small></span><em>USD 50</em></label>
-      </div>
-      <div class="combo"><span class="tag">✓ Esto es lo que te llevás</span><ul class="items" id="items"></ul></div>
-      <a class="btn shine" href="#" data-checkout><span>Pagar con tarjeta · <span data-monto>USD 100</span></span> <span class="arr">→</span></a>
-      <a class="btn line" href="#" data-checkout-ars>Mercado Pago · $82.500 (sin sesión)</a>
-      <ul class="after"><li>Cargás tu usuario de GitHub y tu copia llega al instante</li><li>Lo instalás solo con la guía, sin esperar a nadie</li><li data-solo-combo>Con la sesión, reservás tu horario apenas pagás</li></ul>
+      <div class="pr"><p class="pn">Kit Construí con IA</p><div class="big" id="precio" aria-live="polite">USD 100</div><p>Pago único, sin mensualidades</p></div>
+      <ul class="incl" aria-label="Incluido en el kit">
+        <li><span>Skills de venta incluidas</span></li>
+        <li><span>Skills de diseño incluidas</span></li>
+        <li><span>Guía de instalación y 10 pedidos de ejemplo</span><s>USD 15</s></li>
+        <li><span>Actualizaciones por 6 meses</span><s>USD 20</s></li>
+      </ul>
+      <div class="works"><small>Funciona con</small><span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">Claude</span> <span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/openai.svg" alt="">ChatGPT</span><p>La suscripción a Claude o ChatGPT no está incluida.</p></div>
+      <fieldset class="opts"><legend>Sumale a tu kit</legend><div id="extras" class="opts" style="margin:0"></div></fieldset>
+      <ul class="suma" id="suma"></ul>
+      <a class="btn shine" href="#oferta" role="button" data-checkout><span>Pagar con tarjeta · <span data-monto>USD 100</span></span> <span class="arr">→</span></a>
+      <a class="btn line" href="#oferta" role="button" data-checkout-ars><span>Mercado Pago · <span data-monto-ars>$165.000</span></span></a>
+      <p class="aviso" id="aviso" role="alert" hidden></p>
+      <ul class="after"><li>Cargás tu usuario de GitHub y tu copia llega al instante</li><li>Lo instalás solo con la guía, sin esperar a nadie</li><li data-con-sesion>Con la sesión, reservás tu horario apenas pagás</li></ul>
+    </div>
+    <div class="trae rv">
+      <h3>En el kit</h3>
+      <article><h4>El proyecto con las reglas ya armadas</h4><p>Es tu copia privada en GitHub. Tu IA lee las reglas antes de tocar nada y los controles frenan los errores más comunes.</p></article>
+      <article><h4>Skills de venta</h4><p>Una skill es un manual que tu IA abre cuando el pedido lo necesita. Con estas te ayuda a elegir a quién venderle, escribir el mail en frío y contestar objeciones.</p></article>
+      <article><h4>Skills de diseño</h4><p>Le enseñan a tu IA a elegir tipografía, colores y movimiento, para que tu página no salga igual a todas las que hace la IA.</p></article>
+      <article><h4>Guía y 10 pedidos de ejemplo</h4><p>La guía te lleva por la instalación, y los pedidos los copiás y los cambiás por lo tuyo.</p></article>
+      <h3>Para sumar</h3>
+      <div id="extras-detalle"></div>
     </div>
   </div>
 </section>
@@ -805,6 +829,8 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
     <details><summary>¿Qué necesito?</summary><p>Claude con plan Pro o superior, o ChatGPT con un plan que incluya Codex. Además, una cuenta gratis de GitHub y una compu con Mac o Windows.</p></details>
     <details><summary>¿Qué pasa después de pagar?</summary><p>Cargás tu usuario de GitHub y te llega tu copia privada del proyecto al instante. Si sumaste la sesión, reservás el horario en la misma página.</p></details>
     <details><summary>¿Necesito ayuda para instalarlo?</summary><p>No. La guía te lleva paso a paso y tu IA hace el resto. La sesión es opcional: sirve para armar el plan de tu proyecto y avanzar más rápido.</p></details>
+    <details><summary>¿Qué es una skill?</summary><p>Un manual que tu IA abre sola cuando tu pedido lo necesita. Le pedís un mail en frío y usa la skill de mails en frío, sin que tengas que nombrarla.</p></details>
+    <details><summary>¿Puedo sumar los packs después?</summary><p>Sí, al mismo precio, desde la página de tu compra.</p></details>
     <details><summary>¿Puedo sumar la sesión después?</summary><p>Sí, pero suelta vale USD 150. A USD 50 solo se suma al comprar el kit.</p></details>
     <details><summary>¿Funciona con ChatGPT?</summary><p>Sí, con Codex, la herramienta de ChatGPT para construir. Las reglas y los pedidos son los mismos que en Claude; algunos controles se activan a mano. Lo que construís también puede usar ChatGPT, Grok o Gemini adentro.</p></details>
     <details><summary>¿Tiene mensualidad?</summary><p>No. Es un pago único.</p></details>
@@ -825,9 +851,10 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 
 <script>
 const CONFIG = {
-  checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",       // Stripe Beast Machine: solo framework, USD 50 (2026-12-19)
-  checkoutCombo: "https://buy.stripe.com/4gM9AS4YV9kM9RA2767IY07",  // Stripe: framework USD 50 + sesión 1 h promo USD 50 = USD 100 (2026-12-21)
-  checkoutArs: "/api/mp-preferencia",                                  // Mercado Pago Checkout Pro creado por API (solo framework)
+  checkoutApi: "/api/checkout",                                        // Stripe Checkout con los extras elegidos
+  checkout: "https://buy.stripe.com/14A9AS0IFgNe4xgfXW7IY04",       // Respaldo si la API falla. Solo el kit, USD 50 (2026-12-19)
+  checkoutCombo: "https://buy.stripe.com/4gM9AS4YV9kM9RA2767IY07",  // Respaldo: kit USD 50 + sesión 1 h promo USD 50 = USD 100 (2026-12-21)
+  checkoutArs: "/api/mp-preferencia",                                  // Mercado Pago Checkout Pro creado por API, con los extras elegidos
   checkoutArsRespaldo: "https://mpago.la/138WCtx",                     // $82.500 (verificado 2026-12-19). Solo si la API falla: entrega manual
   // Testimonios (grabaciones del lun 21/12 y mié 23/12, quizás un tercero). Cada uno con video cargado aparece solo.
   testimonios: [
@@ -835,12 +862,22 @@ const CONFIG = {
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" },
     { video: "", poster: "", frase: "", quien: "", rol: "", resultado: "", dur: "" }
   ],
-  items: [
-    ["Kit Construí con IA completo", ""],
-    ["Guía de instalación y 10 pedidos de ejemplo", "USD 15"],
-    ["Actualizaciones por 6 meses", "USD 20"]
-  ],
-  sesion: ["Sesión 1:1 de 1 hora", "USD 150", "USD 50"]
+  // Precios en dólares y qué está a la venta. Tienen que coincidir con api/_lib/catalogo.js (lo controla un test).
+  kit: 50, kitArs: 82500, arsPorUsd: 1650,
+  extras: [
+    { id: "sesion", usd: 50, activo: true, elegido: true, nombre: "Sesión 1:1 de 1 hora conmigo",
+      corto: "Armamos el plan de tu proyecto. Suelta vale USD 150.",
+      detalle: "Me contás qué querés construir y salís con el plan armado y los primeros pasos. A este precio solo se suma al comprar el kit." },
+    { id: "marketing", usd: 9, activo: true, nombre: "Pack de Marketing",
+      corto: "30 skills más, para precios, referidos y Google Ads.",
+      detalle: "30 skills que elegí yo y que se suman a las de venta. Te ayudan a poner precios, armar un programa de referidos, retener clientes y revisar tus campañas de Google Ads." },
+    { id: "video", usd: 15, activo: false, nombre: "Fábrica de videos virales",
+      corto: "Grabás a cámara y tu IA te lo edita en vertical.",
+      detalle: "Tu IA te ayuda con el gancho y el guion. Después grabás, y ella corta los silencios y pone los subtítulos en tu compu." },
+    { id: "cerebro", usd: 9, activo: false, nombre: "Segundo cerebro con Obsidian",
+      corto: "Tu IA lee tus notas antes de responderte.",
+      detalle: "Una carpeta de notas ya ordenada, con tus clientes, proyectos y decisiones. Tu IA la lee antes de contestar y anota lo que resolvieron." }
+  ]
 };
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LH = n => `https://unpkg.com/@lobehub/icons-static-svg@1/icons/${n}.svg`;
@@ -854,34 +891,52 @@ const ICON = {
   youtube: SI("youtube"), instagram: SI("instagram")
 };
 
-// Opción elegida: combo (framework + sesión) o solo framework. El precio, la lista y el botón siguen a la opción.
+// Extras: las casillas, el detalle, la cuenta y los botones salen de CONFIG.extras. El servidor vuelve a calcular el monto.
+const $id = x => document.getElementById(x);
+const elegidos = () => CONFIG.extras.filter(x => x.activo && $id("x-" + x.id)?.checked);
+const pesos = n => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
 const pintarOferta = () => {
-  const combo = (document.querySelector('input[name="plan"]:checked') || {}).value !== "solo";
-  const [sn, sv, sp] = CONFIG.sesion;
-  document.getElementById("items").innerHTML = CONFIG.items.map(([n,v], k) => k === 0 ? `<li class="main"><span>${n}</span><em>USD 50</em></li>` : `<li><span>+ ${n}</span>${v ? `<s>${v}</s>` : `<em>Incluido</em>`}</li>`).join("")
-    + (combo ? `<li class="gift-row"><span>+ ${sn}</span><s>${sv}</s>&nbsp;<em>${sp}</em></li>` : "");
-  document.getElementById("precio").textContent = combo ? "USD 100" : "USD 50";
-  document.querySelectorAll("[data-monto]").forEach(e => e.textContent = combo ? "USD 100" : "USD 50");
-  document.querySelectorAll("[data-checkout]").forEach(a => a.href = combo ? CONFIG.checkoutCombo : CONFIG.checkout);
-  document.querySelectorAll("[data-solo-combo]").forEach(e => e.hidden = !combo);
+  const xs = elegidos(), suma = xs.reduce((t, x) => t + x.usd, 0), total = "USD " + (CONFIG.kit + suma);
+  $id("precio").textContent = total;
+  document.querySelectorAll("[data-monto]").forEach(e => e.textContent = total);
+  document.querySelectorAll("[data-monto-ars]").forEach(e => e.textContent = pesos(CONFIG.kitArs + suma * CONFIG.arsPorUsd));
+  document.querySelectorAll("[data-con-sesion]").forEach(e => e.hidden = !xs.some(x => x.id === "sesion"));
+  $id("suma").innerHTML = [["Kit Construí con IA", CONFIG.kit], ...xs.map(x => [x.nombre, x.usd])].map(([n, p]) => `<li><span>${n}</span><span>USD ${p}</span></li>`).join("") + `<li><span>Total</span><span>${total}</span></li>`;
+  $id("aviso").hidden = true;
 };
-document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener("change", pintarOferta));
-pintarOferta();
-document.querySelectorAll("[data-checkout-ars]").forEach(a => {
-  a.href = CONFIG.checkoutArsRespaldo;
-  a.addEventListener("click", async e => {
-    e.preventDefault();
-    if (a.dataset.cargando) return;
-    a.dataset.cargando = "1"; a.style.opacity = ".6";
-    try {
-      const r = await fetch(CONFIG.checkoutArs, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) });
-      const d = await r.json();
-      if (!r.ok || !d.url) throw new Error("sin url");
-      location.href = d.url;
-    } catch { location.href = CONFIG.checkoutArsRespaldo; }
-    finally { delete a.dataset.cargando; a.style.opacity = ""; }
-  });
-});
+const armarExtras = () => {
+  const xs = CONFIG.extras.filter(x => x.activo);
+  $id("extras").innerHTML = xs.map(x => `<label class="opt"><input type="checkbox" id="x-${x.id}"${x.elegido ? " checked" : ""}><span><b>${x.nombre}</b><small>${x.corto}</small></span><em>+ USD ${x.usd}</em></label>`).join("");
+  $id("extras-detalle").innerHTML = xs.map(x => `<article><h4>${x.nombre} <em>+ USD ${x.usd}</em></h4><p>${x.detalle}</p></article>`).join("");
+  pintarOferta();
+};
+$id("extras").addEventListener("change", pintarOferta);
+armarExtras();
+const avisar = t => { $id("aviso").textContent = t; $id("aviso").hidden = false; };
+// Pide el link de pago al servidor. Si no contesta, los links fijos solo sirven para lo que cobran: el kit, o el kit con la sesión.
+const pagar = (sel, api, evento, respaldo, falla) => document.querySelectorAll(sel).forEach(a => a.addEventListener("click", async e => {
+  e.preventDefault();
+  if (a.dataset.cargando) return;
+  a.dataset.cargando = "1"; a.style.opacity = ".6";
+  const extras = elegidos().map(x => x.id);
+  evento(extras);
+  try {
+    const r = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ extras }) });
+    const d = await r.json();
+    if (!r.ok || !d.url) throw new Error("sin url");
+    location.href = d.url;
+  } catch {
+    const link = respaldo(extras);
+    if (link) location.href = link; else avisar(falla);
+  } finally { delete a.dataset.cargando; a.style.opacity = ""; }
+}));
+const totalUsd = () => CONFIG.kit + elegidos().reduce((t, x) => t + x.usd, 0);
+pagar("[data-checkout]", CONFIG.checkoutApi, xs => window.guCheckout?.(totalUsd(), "USD", xs),
+  xs => !xs.length ? CONFIG.checkout : xs.join() === "sesion" ? CONFIG.checkoutCombo : "",
+  "No pudimos abrir el pago con los packs. Probá de nuevo en un minuto, o sacalos y sumalos después al mismo precio desde la página de tu compra.");
+pagar("[data-checkout-ars]", CONFIG.checkoutArs, xs => window.guCheckout?.(CONFIG.kitArs + (totalUsd() - CONFIG.kit) * CONFIG.arsPorUsd, "ARS", xs),
+  xs => !xs.length ? CONFIG.checkoutArsRespaldo : "",
+  "Mercado Pago no respondió. Probá de nuevo en un minuto o pagá con tarjeta.");
 
 // título: palabras que entran de a una
 (() => {
@@ -897,7 +952,7 @@ document.querySelectorAll("[data-checkout-ars]").forEach(a => {
 
 // nav con vidrio al bajar + barra fija en celular
 const nb = document.getElementById("navbar"), st = document.getElementById("sticky");
-addEventListener("scroll", () => { nb.classList.toggle("scrolled", scrollY > 10); st.classList.toggle("show", scrollY > 600); }, { passive: true });
+addEventListener("scroll", () => { nb.classList.toggle("scrolled", scrollY > 10); const o = $id("oferta").getBoundingClientRect(); st.classList.toggle("show", scrollY > 600 && !(o.top < innerHeight * .6 && o.bottom > 0)); }, { passive: true });
 
 // logos
 const ROWS = [

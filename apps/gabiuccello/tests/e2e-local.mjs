@@ -114,11 +114,11 @@ ok(r.status === 200 && mock.st.filas.get(`stripe:${sid3}`)?.producto === "pack",
 dom = await render(`${sitio.url}/framework/pack.html?session_id=${sid3}`);
 if (dom) ok(visible(dom, "ok") && visible(dom, "gh-form") && !visible(dom, "sinpago"), "pack.html en Chrome headless: pago confirmado y formulario de GitHub");
 g = await post("/api/github-usuario", { session_id: sid3, github: "comprador-dev" });
-ok(g.status === 200 && g.body.pack_repo_url === "https://github.com/dueno/pack-marketing-comprador-dev", `GitHub en pack suelto -> ${g.status} ${g.body.pack_repo_url}`);
+ok(g.status === 200 && g.body.packs[0].repo_url === "https://github.com/dueno/pack-marketing-comprador-dev", `GitHub en pack suelto -> ${g.status} ${g.body.packs[0].repo_url}`);
 dom = await render(`${sitio.url}/framework/pack.html?session_id=${sid3}`);
 if (dom) ok(visible(dom, "ok") && !visible(dom, "gh-form") && /Tu copia está lista/.test(dom), "pack.html después de cargar GitHub: copia lista");
 dom = await render(`${sitio.url}/framework/gracias.html?payment_id=${pid}&external_reference=${ref}`);
-if (dom) ok(visible(dom, "pack-oferta") && !visible(dom, "pack-ok") && /pack\.test\/usd9/.test(dom), "gracias.html sin pack: ofrece el pack de USD 9");
+if (dom) ok(visible(dom, "ofertas") && !visible(dom, "packs") && /Sumarlo por USD 9/.test(dom), "gracias.html sin pack: ofrece el pack de USD 9");
 
 console.log(`\nLlamadas a servicios simulados: ${mock.st.llamadas.length} · invitaciones GitHub: ${mock.st.invitaciones.length} · mails: ${mock.st.mails.length} (${mock.st.mails.filter(m => m.cancelado).length} cancelado)`);
 console.log(fallas ? `\n${fallas} FALLA(S)` : "\nTodo OK");

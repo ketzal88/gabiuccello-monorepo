@@ -39,6 +39,7 @@ export function cfg() {
       token: e("MP_ACCESS_TOKEN", ""),
       webhookSecret: e("MP_WEBHOOK_SECRET", ""),
       monto: Number(e("MP_MONTO_ARS", "82500")),
+      arsPorUsd: Number(e("MP_ARS_POR_USD", "1650")), // para los extras; el kit usa MP_MONTO_ARS
       titulo: e("MP_TITULO", "Kit Construí con IA"),
       api: e("MP_API_BASE", "https://api.mercadopago.com"),
     },
@@ -47,9 +48,7 @@ export function cfg() {
       owner,      // cuenta personal de Gabriel: dueña de la plantilla y de cada copia
       plantilla,  // repo marcado como "template repository"; nunca se invita a nadie acá
       prefijo: e("GITHUB_COPIA_PREFIJO", "code-framework"), // copia por comprador: <prefijo>-<usuario>
-      // Pack de Marketing: otra plantilla privada; cada comprador recibe su copia <prefijoPack>-<usuario>.
-      plantillaPack: e("GITHUB_PLANTILLA_PACK", "code-framework-pack-marketing"),
-      prefijoPack: e("GITHUB_COPIA_PREFIJO_PACK", "pack-marketing"),
+      // Los packs tienen su propia plantilla y prefijo en catalogo.js.
       api: e("GITHUB_API_BASE", "https://api.github.com"),
     },
     resend: {

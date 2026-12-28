@@ -31,6 +31,26 @@ export async function sesionStripe(id) {
   return r.body;
 }
 
+// Stripe recibe form-urlencoded con claves anidadas: line_items[0][price_data][currency]=usd
+function aForm(v, clave = "", out = new URLSearchParams()) {
+  for (const [k, x] of Object.entries(v)) {
+    const c = clave ? `${clave}[${k}]` : k;
+    if (x && typeof x === "object") aForm(x, c, out); else out.append(c, String(x));
+  }
+  return out;
+}
+
+export async function crearSesionStripe(datos) {
+  const c = cfg().stripe;
+  const r = await pedir(`${c.api}/v1/checkout/sessions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.secret}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: aForm(datos).toString(),
+  });
+  if (!r.ok || !r.body?.url) throw new Error(`stripe crear sesion ${r.status} ${r.body?.error?.code || r.body?.error?.type || ""}`);
+  return r.body;
+}
+
 // Precios comprados en la sesión (para saber si sumó el pack). La sesión del webhook no trae line_items.
 export async function preciosSesionStripe(id) {
   const c = cfg().stripe;

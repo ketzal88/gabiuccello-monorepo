@@ -90,8 +90,8 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
   </div>
   <div id="ok" hidden>
     <span class="ok">● Pago confirmado</span>
-    <h1>Tu Pack de Marketing está en camino.</h1>
-    <p class="lead" id="ok-lead">35 skills de marketing para Claude Code. Cargá tu usuario de GitHub y te damos tu copia.</p>
+    <h1 id="pack-t">Tu pack está en camino.</h1>
+    <p class="lead" id="ok-lead">Cargá tu usuario de GitHub y te damos tu copia.</p>
     <div class="steps">
       <div class="s s1">
         <span class="n">01</span>
@@ -114,7 +114,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
       <div class="s s3">
         <span class="n">03</span>
         <h3>Instalalo en tu proyecto</h3>
-        <p>Abrí el <b>README</b> de tu copia del pack: son dos pasos y Claude los puede hacer por vos.</p>
+        <p id="pack-instalar">Abrí el <b>README</b> de tu copia del pack y seguí los pasos.</p>
       </div>
     </div>
   </div>
@@ -137,20 +137,26 @@ function sinPago(motivo) {
 }
 function pintar(d) {
   $("cargando").hidden = true; $("ok").hidden = false;
+  const k = (d.packs || [])[0] || {}; // el pack suelto es siempre uno
+  if (k.nombre) {
+    $("pack-t").textContent = "Compraste: " + k.nombre + ".";
+    $("ok-lead").textContent = k.detalle + " Cargá tu usuario de GitHub y te damos tu copia.";
+    $("pack-instalar").textContent = k.instalar;
+  }
   $("em").hidden = !!d.email;
   if (d.email) { $("mail-dest").hidden = false; $("mail-dest").textContent = "Los pasos también te llegan a " + d.email + "."; }
-  if (d.pack_repo_url && d.github_usuario) {
+  if (k.repo_url && d.github_usuario) {
     $("gh-form").hidden = true;
     $("gh-t").textContent = "Tu copia está lista";
-    $("gh-msg").textContent = d.pack_invitaciones_url
+    $("gh-msg").textContent = k.invitaciones_url
       ? "Creamos tu copia del pack e invitamos a " + d.github_usuario + ". Revisá tu mail de GitHub."
       : "Tu cuenta " + d.github_usuario + " ya tiene acceso a tu copia del pack.";
     $("ok-lead").textContent = "Seguí con el paso 2.";
     $("gh").value = d.github_usuario;
-    $("reinvitar").hidden = !d.pack_invitaciones_url;
+    $("reinvitar").hidden = !k.invitaciones_url;
     const a = document.createElement("a"); a.className = "lk"; a.target = "_blank"; a.rel = "noopener";
-    a.href = d.pack_invitaciones_url || d.pack_repo_url; a.textContent = d.pack_invitaciones_url ? "este link" : "tu copia";
-    $("inv-link").textContent = d.pack_invitaciones_url ? " o desde " : " o entrá directo a "; $("inv-link").appendChild(a);
+    a.href = k.invitaciones_url || k.repo_url; a.textContent = k.invitaciones_url ? "este link" : "tu copia";
+    $("inv-link").textContent = k.invitaciones_url ? " o desde " : " o entrá directo a "; $("inv-link").appendChild(a);
   }
 }
 const ERRORES = {

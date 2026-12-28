@@ -51,7 +51,7 @@ test("GA: fuera del dominio no mide", () => {
 
 test("GA: compra una sola vez, con id cifrado, y las de prueba no cuentan", async () => {
   const p = abrir("https://www.gabiuccello.com/framework/gracias.html");
-  const d = { valor: 100, moneda: "USD", producto: "framework", sesion: true, pack: false };
+  const d = { valor: 100, moneda: "USD", producto: "framework", sesion: true, packs: [{ id: "video" }] };
   p.w.guCompra("cs_test_1", d);
   p.w.guCompra("cs_live_1", d); await new Promise(r => setTimeout(r, 50));
   p.w.guCompra("cs_live_1", d); await new Promise(r => setTimeout(r, 50));
@@ -60,7 +60,7 @@ test("GA: compra una sola vez, con id cifrado, y las de prueba no cuentan", asyn
   assert.equal(c[0][0], "purchase");
   assert.match(c[0][1].transaction_id, /^[0-9a-f]{20}$/);
   assert.equal(c[0][1].value, 100);
-  assert.deepEqual(c[0][1].items.map(i => i.item_id), ["code-framework", "sesion-1a1"]);
+  assert.deepEqual(c[0][1].items.map(i => i.item_id), ["code-framework", "sesion-1a1", "pack-video"]);
 });
 
 test("GA: los links de pago del sitio tienen precio cargado", () => {
@@ -72,6 +72,14 @@ test("GA: los links de pago del sitio tienen precio cargado", () => {
     assert.equal(p.eventos()[0][0], "begin_checkout");
     assert.ok(p.eventos()[0][1].value > 0, l);
   }
+});
+
+test("GA: el checkout por API avisa valor e items", () => {
+  const p = abrir("https://www.gabiuccello.com/framework/");
+  p.w.guCheckout(74, "USD", ["marketing", "video"]);
+  p.w.guCheckout(15, "USD", ["video"], true);
+  assert.deepEqual(p.eventos().map(e => [e[0], e[1].value, e[1].items.map(i => i.item_id)]),
+    [["begin_checkout", 74, ["code-framework", "pack-marketing", "pack-video"]], ["begin_checkout", 15, ["pack-video"]]]);
 });
 
 test("GA: agendar cuenta en consultoría y no en el post-compra", () => {

@@ -3,11 +3,12 @@ import { cfg, log } from "./config.js";
 import { store } from "./store.js";
 import { sesionStripe, preciosSesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
 import { armarMail } from "./mails.js";
+import { EXTRAS, PACKS, activos, esPack, leerExtras } from "./catalogo.js";
 
 const H = 3600e3;
 export const RE_SESION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 export const RE_PAGO_MP = /^\d{1,20}$/;
-export const RE_REF_MP = /^cf\.[a-f0-9]{24}(\.v\d{13})?$/;
+export const RE_REF_MP = /^cf\.[a-f0-9]{24}(\.v\d{13})?(\.e(-[a-z]+)+)?$/; // .e-sesion-video = extras comprados
 export const RE_GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 export const RE_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
@@ -28,11 +29,25 @@ export function tipoStripe(s) {
   return null;
 }
 
-export const tienePack = rec => rec.producto === "pack" || (rec.packs || []).includes("marketing");
+// Los registros viejos del pack suelto pueden no traer la lista.
+export const packsDe = rec => (rec.packs?.length ? rec.packs : rec.producto === "pack" ? ["marketing"] : []);
+
+// Pago creado por /api/checkout: qué compró lo dice la metadata, que solo escribe el servidor.
+function compraDelCheckout(s) {
+  if (s.payment_link || s.metadata?.cf !== "1") return null;
+  const extras = leerExtras(s.metadata.extras);
+  return { producto: s.metadata.producto === "pack" ? "pack" : "framework", sesion: extras.includes("sesion"), packs: extras.filter(esPack), detallada: true };
+}
+
+function compraPorLink(s) {
+  const tipo = tipoStripe(s);
+  if (!tipo) return null;
+  return { producto: tipo === "pack" ? "pack" : "framework", sesion: tipo === "combo", packs: tipo === "pack" ? ["marketing"] : [] };
+}
 
 export function clasificarStripe(s) {
-  const tipo = tipoStripe(s);
-  if (!tipo) return { estado: "otro_producto" };
+  const que = compraDelCheckout(s) || compraPorLink(s);
+  if (!que) return { estado: "otro_producto" };
   if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
   return {
     estado: "pagado",
@@ -44,9 +59,7 @@ export function clasificarStripe(s) {
       monto: s.amount_total / 100,
       moneda: "USD",
       comprado_en: new Date(s.created * 1000).toISOString(),
-      sesion: tipo === "combo",
-      producto: tipo === "pack" ? "pack" : "framework",
-      packs: tipo === "pack" ? ["marketing"] : [],
+      ...que,
       email: s.customer_details?.email || null,
     },
   };
@@ -54,8 +67,10 @@ export function clasificarStripe(s) {
 
 export function clasificarMp(p) {
   const c = cfg().mp;
+  const extras = leerExtras(String(p.external_reference || "").split(".e-")[1]);
+  const minimo = c.monto + extras.reduce((t, id) => t + EXTRAS[id].usd * c.arsPorUsd, 0);
   if (!RE_REF_MP.test(p.external_reference || "")) return { estado: "otro_producto" };
-  if (p.currency_id !== "ARS" || Number(p.transaction_amount) < c.monto) return { estado: "monto_invalido" };
+  if (p.currency_id !== "ARS" || Number(p.transaction_amount) < minimo) return { estado: "monto_invalido" };
   if (p.status === "pending" || p.status === "in_process" || p.status === "authorized") return { estado: "pendiente" };
   if (p.status !== "approved") return { estado: "no_pagado" };
   return {
@@ -68,19 +83,19 @@ export function clasificarMp(p) {
       monto: Number(p.transaction_amount),
       moneda: "ARS",
       comprado_en: p.date_created || p.date_approved || new Date().toISOString(),
-      sesion: false, // en pesos solo se vende el framework
+      sesion: extras.includes("sesion"),
       producto: "framework",
-      packs: [],
+      packs: extras.filter(esPack),
       email: p.payer?.email || null,
     },
   };
 }
 
 // ---------- registro + mails ----------
-export async function registrar(compra) {
+export async function registrar({ detallada, ...compra }) {
   const ahora = new Date().toISOString();
-  // framework o combo por Stripe: el pack opcional solo aparece en los line_items de la sesión
-  if (compra.medio === "stripe" && compra.producto !== "pack") {
+  // framework o combo por link de pago: el pack opcional solo aparece en los line_items de la sesión
+  if (compra.medio === "stripe" && !detallada && compra.producto !== "pack") {
     const precios = await preciosSesionStripe(compra.pago_id);
     if (precios.some(p => cfg().stripe.precioPack.includes(p))) compra = { ...compra, packs: ["marketing"] };
   }
@@ -93,13 +108,14 @@ export async function registrar(compra) {
     copia_repo: null,
     pack_repo: null,
     pack_invitacion_estado: null,
+    packs_entrega: {},
     invitacion_estado: "pendiente",
     invitacion_en: null,
     mails: {},
     creado_en: ahora,
     actualizado_en: ahora,
   });
-  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `sesion=${!!rec.sesion} pack=${tienePack(rec)}`);
+  log(creado ? "compra_registrada" : "compra_repetida", rec.id, `sesion=${!!rec.sesion} packs=${packsDe(rec).join("+") || "no"}`);
   return asegurarMails(rec);
 }
 
@@ -168,7 +184,13 @@ export async function resolverCompra({ session_id, payment_id, external_referenc
 
 // ---------- entrega ----------
 export const nombreCopia = login => `${cfg().github.prefijo}-${login.toLowerCase()}`;
-export const nombreCopiaPack = login => `${cfg().github.prefijoPack}-${login.toLowerCase()}`;
+export const nombreCopiaPack = (id, login) => `${EXTRAS[id].prefijo()}-${login.toLowerCase()}`;
+
+// Copias de packs ya entregadas: { marketing: { repo, estado } }. pack_repo es de los registros anteriores a los varios packs.
+export const entregasDe = rec => ({
+  ...(rec.pack_repo ? { marketing: { repo: rec.pack_repo, estado: rec.pack_invitacion_estado } } : {}),
+  ...(rec.packs_entrega || {}),
+});
 
 // Copia privada del comprador: la reusa si ya existe (y viene de la plantilla), si no la genera.
 async function asegurarCopia(nombre, plantilla, descripcion) {
@@ -205,29 +227,32 @@ export async function cargarGithub(rec, loginPedido) {
   if (!u || u.type !== "User") return { error: "usuario_no_existe" };
 
   const g = cfg().github;
-  const esPack = rec.producto === "pack";
-  if (!esPack) {
+  const suelto = rec.producto === "pack";
+  if (!suelto) {
     const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Kit Construí con IA", "github");
     if (fw.error) return fw;
     rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: fw.repo.full_name, invitacion_estado: fw.estado, invitacion_en: new Date().toISOString() });
   }
-  if (tienePack(rec)) {
-    const pk = await entregar(rec, u.login, nombreCopiaPack(u.login), g.plantillaPack, "Pack de Marketing para el Kit Construí con IA", "pack");
-    if (pk.error) return { ...pk, rec }; // el framework ya quedó entregado; el reintento solo rehace el pack
+  // Si falla un pack se entregan igual los demás; el reintento reusa las copias que ya existen.
+  let falla = null;
+  for (const id of packsDe(rec)) {
+    const pk = await entregar(rec, u.login, nombreCopiaPack(id, u.login), EXTRAS[id].plantilla(), `${EXTRAS[id].nombre} para el Kit Construí con IA`, `pack_${id}`);
+    if (pk.error) { falla ||= pk; continue; }
     rec = await store().patch(rec.id, {
-      github_usuario: u.login, pack_repo: pk.repo.full_name, pack_invitacion_estado: pk.estado,
-      ...(esPack ? { invitacion_estado: pk.estado, invitacion_en: new Date().toISOString() } : {}),
+      github_usuario: u.login, packs_entrega: { ...entregasDe(rec), [id]: { repo: pk.repo.full_name, estado: pk.estado } },
+      ...(suelto ? { invitacion_estado: pk.estado, invitacion_en: new Date().toISOString() } : {}),
     });
   }
+  if (falla) return { ...falla, rec };
 
   // ya no hace falta el recordatorio de 24 h
-  const rg = rec.mails?.[esPack ? "recordatorio_pack" : "recordatorio_github"];
+  const rg = rec.mails?.[suelto ? "recordatorio_pack" : "recordatorio_github"];
   if (rg?.programado && Date.parse(rg.programado) > Date.now() && !rg.cancelado) {
     const ok = await cancelarMail(rg.id);
-    rec = await store().patch(rec.id, { mails: { ...rec.mails, [esPack ? "recordatorio_pack" : "recordatorio_github"]: { ...rg, cancelado: ok } } });
+    rec = await store().patch(rec.id, { mails: { ...rec.mails, [suelto ? "recordatorio_pack" : "recordatorio_github"]: { ...rg, cancelado: ok } } });
   }
   // si la bienvenida todavía no salió (MP sin mail), la bienvenida ya incluye el acceso
-  if (esPack) {
+  if (suelto) {
     if (rec.email && rec.mails?.bienvenida_pack && !rec.mails?.acceso_pack) rec = await mandar(rec, "acceso_pack");
   } else if (rec.email && rec.mails?.bienvenida && !rec.mails?.acceso) rec = await mandar(rec, "acceso");
   return { rec };
@@ -241,7 +266,8 @@ export async function cargarEmail(rec, email) {
 
 // Lo que ve el comprador en gracias.html (solo si está pago).
 export function vistaPublica(rec) {
-  const c = cfg();
+  const c = cfg(), packs = packsDe(rec), entregas = entregasDe(rec);
+  const invitaciones = id => (entregas[id]?.estado === "enviada" ? `https://github.com/${entregas[id].repo}/invitations` : null);
   return {
     pagado: true,
     medio: rec.medio,
@@ -256,10 +282,13 @@ export function vistaPublica(rec) {
     invitaciones_url: rec.copia_repo && rec.invitacion_estado === "enviada" ? `https://github.com/${rec.copia_repo}/invitations` : null,
     sesion_url: rec.sesion ? null : c.sesionUrl || null,
     producto: rec.producto || "framework",
-    pack: tienePack(rec),
-    pack_repo_url: rec.pack_repo ? `https://github.com/${rec.pack_repo}` : null,
-    pack_invitaciones_url: rec.pack_repo && rec.pack_invitacion_estado === "enviada" ? `https://github.com/${rec.pack_repo}/invitations` : null,
-    pack_url: tienePack(rec) ? null : c.packUrl || null,
+    packs: packs.map(id => ({
+      id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle, instalar: EXTRAS[id].instalar, listo: EXTRAS[id].listo,
+      repo_url: entregas[id] ? `https://github.com/${entregas[id].repo}` : null, invitaciones_url: invitaciones(id),
+    })),
+    // Packs que le faltan: se compran sueltos por /api/checkout. pack_url es el link fijo de Marketing, por si la API falla.
+    ofertas: PACKS.filter(id => activos().includes(id) && !packs.includes(id)).map(id => ({ id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle })),
+    pack_url: packs.includes("marketing") ? null : c.packUrl || null,
   };
 }
 

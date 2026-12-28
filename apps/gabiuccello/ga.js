@@ -6,7 +6,7 @@
   var PROPIO = /(^|\.)gabiuccello\.com$/;
   var ruta = location.pathname;
 
-  window.guEvento = window.guCompra = function () {};
+  window.guEvento = window.guCompra = window.guCheckout = function () {};
   if (!PROPIO.test(location.hostname)) return; // localhost y previews de Vercel no miden
 
   // Solo pasan los parámetros de campaña: las URL del post-compra llevan session_id y payment_id, que abren la compra.
@@ -54,8 +54,13 @@
   var FRAMEWORK = { item_id: "code-framework", item_name: "Code Framework" };
   var SESION = { item_id: "sesion-1a1", item_name: "Sesión 1:1 de 1 hora" };
   var PACK = { item_id: "pack-marketing", item_name: "Pack de Marketing" };
+  var PACKS = {
+    marketing: PACK,
+    video: { item_id: "pack-video", item_name: "Fábrica de videos virales" },
+    cerebro: { item_id: "pack-cerebro", item_name: "Segundo cerebro con Obsidian" }
+  };
 
-  // Compra confirmada por /api/pago. d: { valor, moneda, producto, sesion, pack }. El id va con hash y no se repite al reabrir el link.
+  // Compra confirmada por /api/pago. d: { valor, moneda, producto, sesion, packs: [{ id }] }. El id va con hash y no se repite al reabrir el link.
   window.guCompra = function (pago, d) {
     if (!pago || /^cs_test_/.test(pago) || !d || !(d.valor > 0) || !window.crypto || !crypto.subtle) return;
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(pago)).then(function (b) {
@@ -64,9 +69,18 @@
         if (localStorage.getItem("gu_compra_" + id)) return;
         localStorage.setItem("gu_compra_" + id, "1");
       } catch (e) { /* GA4 también descarta el transaction_id repetido */ }
-      var items = d.producto === "sesion" ? [SESION] : d.producto === "pack" ? [PACK]
-        : [FRAMEWORK].concat(d.sesion ? [SESION] : [], d.pack ? [PACK] : []);
+      var packs = (d.packs || []).map(function (p) { return PACKS[p.id]; }).filter(Boolean);
+      var items = d.producto === "sesion" ? [SESION] : d.producto === "pack" ? packs
+        : [FRAMEWORK].concat(d.sesion ? [SESION] : [], packs);
       evento("purchase", { transaction_id: id, value: d.valor, currency: d.moneda, items: items });
+    });
+  };
+
+  // Pagos creados por API (kit con extras o pack suelto): no pasan por un link, los avisa la página.
+  window.guCheckout = function (valor, moneda, extras, sinKit) {
+    evento("begin_checkout", {
+      value: valor, currency: moneda,
+      items: (sinKit ? [] : [FRAMEWORK]).concat(extras.map(function (x) { return x === "sesion" ? SESION : PACKS[x]; }).filter(Boolean))
     });
   };
 
@@ -75,6 +89,7 @@
     "14A9AS0IFgNe4xgfXW7IY04": [50, "USD", [FRAMEWORK]],
     "4gM9AS4YV9kM9RA2767IY07": [100, "USD", [FRAMEWORK, SESION]],
     "28E6oG0IFfJad3M4fe7IY08": [150, "USD", [SESION]],
+    "fZudR862ZeF64xg2767IY0a": [9, "USD", [PACK]],
     "138WCtx": [82500, "ARS", [FRAMEWORK]]
   };
 
@@ -83,7 +98,7 @@
     if (!a) return;
     var h = a.hostname;
     if (h === "buy.stripe.com" || h === "mpago.la") {
-      var p = a.id === "pack-comprar" ? [9, "USD", [PACK]] : PAGOS[a.pathname.split("/").pop()];
+      var p = PAGOS[a.pathname.split("/").pop()];
       evento("begin_checkout", p ? { value: p[0], currency: p[1], items: p[2] } : {});
     } else if (h === "calendar.app.google" && grupo() !== "framework") {
       evento("agendar", { pagina: ruta }); // en framework agenda quien ya pagó
