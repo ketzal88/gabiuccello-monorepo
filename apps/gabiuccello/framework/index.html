@@ -795,7 +795,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
       <p class="lead">El kit alcanza para construir tu proyecto de punta a punta. Los packs son para lo que viene después, cuando hay que venderlo y mostrarlo.</p>
     </div>
     <div class="card rv rv-d1">
-      <div class="pr"><p class="pn">Kit Construí con IA</p><div class="big" id="precio" aria-live="polite">USD 100</div><p>Pago único, sin mensualidades</p></div>
+      <div class="pr"><p class="pn">Kit Construí con IA</p><div class="big" id="precio" aria-live="polite">USD 50</div><p>Pago único, sin mensualidades</p></div>
       <ul class="incl" aria-label="Incluido en el kit">
         <li><span>Skills de venta incluidas</span></li>
         <li><span>Skills de diseño incluidas</span></li>
@@ -805,8 +805,8 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
       <div class="works"><small>Funciona con</small><span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/claude-color.svg" alt="">Claude</span> <span class="cl"><img src="https://unpkg.com/@lobehub/icons-static-svg@1/icons/openai.svg" alt="">ChatGPT</span><p>La suscripción a Claude o ChatGPT no está incluida.</p></div>
       <fieldset class="opts"><legend>Sumale a tu kit</legend><div id="extras" class="opts" style="margin:0"></div></fieldset>
       <ul class="suma" id="suma"></ul>
-      <a class="btn shine" href="#oferta" role="button" data-checkout><span>Pagar con tarjeta · <span data-monto>USD 100</span></span> <span class="arr">→</span></a>
-      <a class="btn line" href="#oferta" role="button" data-checkout-ars><span>Mercado Pago · <span data-monto-ars>$165.000</span></span></a>
+      <a class="btn shine" href="#oferta" role="button" data-checkout><span>Pagar con tarjeta · <span data-monto>USD 50</span></span> <span class="arr">→</span></a>
+      <a class="btn line" href="#oferta" role="button" data-checkout-ars><span>Mercado Pago · <span data-monto-ars>$82.500</span></span></a>
       <p class="aviso" id="aviso" role="alert" hidden></p>
       <ul class="after"><li>Cargás tu usuario de GitHub y tu copia llega al instante</li><li>Lo instalás solo con la guía, sin esperar a nadie</li><li data-con-sesion>Con la sesión, reservás tu horario apenas pagás</li></ul>
     </div>
@@ -865,7 +865,7 @@ const CONFIG = {
   // Precios en dólares y qué está a la venta. Tienen que coincidir con api/_lib/catalogo.js (lo controla un test).
   kit: 50, kitArs: 82500, arsPorUsd: 1650,
   extras: [
-    { id: "sesion", usd: 50, activo: true, elegido: true, nombre: "Sesión 1:1 de 1 hora conmigo",
+    { id: "sesion", usd: 50, activo: true, nombre: "Sesión 1:1 de 1 hora conmigo",
       corto: "Armamos el plan de tu proyecto. Suelta vale USD 150.",
       detalle: "Me contás qué querés construir y salís con el plan armado y los primeros pasos. A este precio solo se suma al comprar el kit." },
     { id: "marketing", usd: 9, activo: true, nombre: "Pack de Marketing",
@@ -874,10 +874,10 @@ const CONFIG = {
     { id: "video", usd: 15, activo: false, nombre: "Fábrica de videos virales",
       corto: "Grabás a cámara y tu IA te lo edita en tu compu.",
       detalle: "Tu IA te ayuda con el gancho y el guion. Después grabás, y ella corta los silencios y suma subtítulos, títulos y sonidos. La música la ponés vos al publicar. Necesitás una compu con Windows 10 u 11, o una Mac con macOS 14 o más nuevo, y 5 GB libres. No funciona desde el celular." },
-    { id: "cerebro", usd: 9, activo: false, nombre: "Segundo cerebro con Obsidian",
+    { id: "cerebro", usd: 9, activo: true, nombre: "Segundo cerebro con Obsidian",
       corto: "Tu IA lee tus notas antes de responderte.",
       detalle: "Una carpeta de notas ya ordenada para tus proyectos, clientes y decisiones. Le preguntás a tu IA en qué quedó algo y contesta con lo que está anotado. Necesitás Obsidian, que es gratis." },
-    { id: "ecommerce", usd: 9, activo: false, nombre: "Pack de Ecommerce",
+    { id: "ecommerce", usd: 9, activo: true, nombre: "Pack de Ecommerce",
       corto: "12 skills en español para manejar tu tienda online.",
       detalle: "Le pasás los datos de tu tienda y tu IA te dice qué margen deja cada producto, qué oferta aguanta y qué stock reponer. También escribe fichas y mensajes para tus clientes. Sirve para Tiendanube, Shopify, WooCommerce y Mercado Libre, y los cambios los cargás vos." }
   ]

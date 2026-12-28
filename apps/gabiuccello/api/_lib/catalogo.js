@@ -22,13 +22,13 @@ export const EXTRAS = {
     instalar: "Abrí el README de tu copia desde una compu con Windows o Mac: ahí están los pasos para instalar Python y el resto. No funciona desde el celular ni desde la web de Claude o ChatGPT.",
   },
   cerebro: {
-    nombre: "Segundo cerebro con Obsidian", el: "el Segundo cerebro con Obsidian", listo: "está listo", usd: 9, activo: false,
+    nombre: "Segundo cerebro con Obsidian", el: "el Segundo cerebro con Obsidian", listo: "está listo", usd: 9, activo: true,
     plantilla: () => e("GITHUB_PLANTILLA_CEREBRO", "code-framework-pack-cerebro"), prefijo: () => e("GITHUB_COPIA_PREFIJO_CEREBRO", "pack-cerebro"),
     detalle: "Una carpeta de notas ya ordenada para Obsidian, que tu IA lee antes de contestarte.",
     instalar: "Abrí el README de tu copia: te guía para bajarla a tu compu y guardar tus notas en un repositorio privado de tu cuenta.",
   },
   ecommerce: {
-    nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: false,
+    nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: true,
     plantilla: () => e("GITHUB_PLANTILLA_ECOMMERCE", "code-framework-pack-ecommerce"), prefijo: () => e("GITHUB_COPIA_PREFIJO_ECOMMERCE", "pack-ecommerce"),
     detalle: "12 skills en español para manejar tu tienda online: margen, ofertas, stock, fichas de producto y mensajes a tus clientes.",
     instalar: "Para instalarlo abrí el README de tu copia y seguí los pasos.",
