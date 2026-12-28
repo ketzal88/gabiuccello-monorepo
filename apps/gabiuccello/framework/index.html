@@ -511,6 +511,7 @@ footer{padding:28px 0 100px;font-size:13px;color:var(--mute);text-align:center}
 .roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .roster span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font:500 13px Inter;transition:all .3s var(--ease)}
 .roster span i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px Inter;font-style:normal;background:var(--c)}
+.roster span em{font:600 10px Inter;font-style:normal;color:var(--mute);background:var(--surface);border-radius:999px;padding:2px 7px}
 .roster span.talk{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent);transform:translateY(-2px)}
 .live{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font:500 12px "JetBrains Mono";color:var(--ok);text-transform:uppercase;letter-spacing:.08em}
 .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping3 1.6s infinite}
@@ -873,7 +874,7 @@ const CONFIG = {
       detalle: "30 skills que elegí yo y que se suman a las de venta. Te ayudan a poner precios, armar un programa de referidos, retener clientes y revisar tus campañas de Google Ads." },
     { id: "video", usd: 15, activo: false, nombre: "Fábrica de videos virales",
       corto: "Grabás a cámara y tu IA te lo edita en tu compu.",
-      detalle: "Tu IA te ayuda con el gancho y el guion. Después grabás, y ella corta los silencios y suma subtítulos, títulos y sonidos. La música la ponés vos al publicar. Necesitás una compu con Windows 10 u 11, o una Mac con macOS 14 o más nuevo, y 5 GB libres. No funciona desde el celular." },
+      detalle: "Tu IA te ayuda con el gancho y el guion. Después grabás, y ella corta los silencios y suma subtítulos, títulos y sonidos. La música la ponés vos al publicar. Necesitás una compu con Windows 10 u 11 y 5 GB libres. Por ahora no está para Mac. Tampoco funciona desde el celular." },
     { id: "cerebro", usd: 9, activo: true, nombre: "Segundo cerebro con Obsidian",
       corto: "Tu IA lee tus notas antes de responderte.",
       detalle: "Una carpeta de notas ya ordenada para tus proyectos, clientes y decisiones. Le preguntás a tu IA en qué quedó algo y contesta con lo que está anotado. Necesitás Obsidian, que es gratis." },
@@ -1003,10 +1004,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 (() => {
   const T = {
     cto: ["CTO", "#2546F5", "CT"], dis: ["Diseño", "#C026D3", "DI"], dev: ["Desarrollo", "#0F7A47", "DE"],
-    mkt: ["Marketing", "#C2410C", "MK"], qa: ["Revisión", "#0891B2", "QA"]
+    mkt: ["Marketing", "#C2410C", "MK"], ven: ["Ventas", "#B45309", "VE"], qa: ["Revisión", "#0E7490", "QA"],
+    eco: ["Ecommerce", "#6D28D9", "EC", "ecommerce"], vid: ["Editor de video", "#BE123C", "VI", "video"], cer: ["Memoria", "#475569", "ME", "cerebro"]
   };
+  // el cuarto dato es el extra que lo trae: si está a la venta dice "extra", si no "pronto"
+  const marca = x => x ? `<em>${CONFIG.extras.find(e => e.id === x)?.activo ? "extra" : "pronto"}</em>` : "";
   const roster = document.getElementById("roster"), avs = document.getElementById("avs"), box = document.getElementById("msgs");
-  roster.innerHTML = Object.entries(T).map(([k,[n,c,a]]) => `<span data-k="${k}" style="--c:${c}"><i>${a}</i>${n}</span>`).join("");
+  roster.innerHTML = Object.entries(T).map(([k,[n,c,a,x]]) => `<span data-k="${k}" style="--c:${c}"><i>${a}</i>${n}${marca(x)}</span>`).join("");
   avs.innerHTML = Object.values(T).map(([,c]) => `<i style="--c:${c}"></i>`).join("");
   const CHATS = [
     [["cto","Pedido nuevo: una web de turnos para un consultorio. Me divido el trabajo con ustedes."],
@@ -1024,7 +1028,22 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
      ["qa","Hay una clave a la vista en el código.","bad"],
      ["dev","La saqué y quedó guardada aparte."],
      ["qa","Revisado de nuevo: sin claves, todo pasa ✓","ok"],
-     ["cto","Se lo muestro."]]
+     ["cto","Se lo muestro."]],
+    [["cto","La tienda quiere hacer una promo de fin de semana. ¿La armamos?"],
+     ["cer","En las notas quedó anotado el costo de cada producto."],
+     ["eco","Con esos costos, el 2x1 deja pérdida. Propongo 15% en el segundo.","bad"],
+     ["ven","Armo la oferta y las respuestas a las dudas de siempre."],
+     ["mkt","Escribo el mail y los mensajes para clientes."],
+     ["dis","Hago el banner para la tienda."],
+     ["qa","Precios y fechas coinciden en todos lados ✓","ok"],
+     ["cto","Lista para que la apruebes."]],
+    [["cto","Hay un video grabado con el celular. Lo quieren para Instagram."],
+     ["mkt","Propongo tres primeras frases para elegir."],
+     ["vid","Corto los silencios y sumo subtítulos y títulos."],
+     ["qa","Un subtítulo tapa la cara en el segundo 8.","bad"],
+     ["vid","Lo bajé. Va la versión nueva."],
+     ["qa","Se lee bien y no tapa nada ✓","ok"],
+     ["cto","Listo para que lo mires con sonido."]]
   ];
   const roles = [...roster.children];
   const wait = ms => new Promise(r => setTimeout(r, ms));

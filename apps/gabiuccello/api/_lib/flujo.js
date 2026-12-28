@@ -48,7 +48,9 @@ function compraPorLink(s) {
 export function clasificarStripe(s) {
   const que = compraDelCheckout(s) || compraPorLink(s);
   if (!que) return { estado: "otro_producto" };
-  if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
+  // Con un cupón del 100% Stripe no cobra y marca "no_payment_required". Vale solo en sesiones creadas por /api/checkout.
+  const saldado = s.payment_status === "paid" || (s.payment_status === "no_payment_required" && que.detallada);
+  if (s.status !== "complete" || !saldado) return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
   return {
     estado: "pagado",
     compra: {

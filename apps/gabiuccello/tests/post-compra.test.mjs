@@ -463,6 +463,22 @@ const pagar = async (url, email = "comprador@ejemplo.test") => { // completa en 
   return s;
 };
 
+test("Checkout: un cupón del 100% entrega igual, y solo en sesiones creadas por el servidor", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const r = await post("/api/checkout", { extras: ["cerebro"] });
+  const s = mock.st.sesiones.get(r.body.url.split("/").pop());
+  Object.assign(s, { payment_status: "no_payment_required", amount_total: 0, customer_details: { email: "comprador@ejemplo.test" } });
+  await webhookStripe(s);
+  assert.equal(await store().get(`stripe:${s.id}`), null, "abierta no entrega");
+  s.status = "complete";
+  await webhookStripe(s);
+  assert.equal((await store().get(`stripe:${s.id}`)).monto, 0);
+  assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" })).body.packs[0].repo_url, "https://github.com/dueno/pack-cerebro-comprador-dev");
+  const link = nuevaSesion();
+  link.payment_status = "no_payment_required";
+  assert.equal((await webhookStripe(link)).body.ignorado, "pendiente");
+});
+
 test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la agenda", async () => {
   mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
   const r = await post("/api/checkout", { extras: ["ecommerce", "cerebro", "sesion", "video", "marketing"], monto: 1 });

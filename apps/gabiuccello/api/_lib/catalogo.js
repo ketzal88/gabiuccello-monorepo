@@ -18,8 +18,8 @@ export const EXTRAS = {
   video: {
     nombre: "Fábrica de videos virales", el: "la Fábrica de videos virales", listo: "está lista", usd: 15, activo: false,
     plantilla: () => e("GITHUB_PLANTILLA_VIDEO", "code-framework-pack-video"), prefijo: () => e("GITHUB_COPIA_PREFIJO_VIDEO", "pack-video"),
-    detalle: "Grabás a cámara y tu IA te devuelve el video en vertical, sin silencios y con subtítulos, títulos y sonidos. Corre en tu compu, con Windows o Mac.",
-    instalar: "Abrí el README de tu copia desde una compu con Windows o Mac: ahí están los pasos para instalar Python y el resto. No funciona desde el celular ni desde la web de Claude o ChatGPT.",
+    detalle: "Grabás a cámara y tu IA te devuelve el video en vertical, sin silencios y con subtítulos, títulos y sonidos. Corre en tu compu, con Windows 10 u 11.",
+    instalar: "Abrí el README de tu copia desde una compu con Windows 10 u 11: ahí están los pasos para instalar Python y el resto. No funciona desde el celular ni desde la web de Claude o ChatGPT.",
   },
   cerebro: {
     nombre: "Segundo cerebro con Obsidian", el: "el Segundo cerebro con Obsidian", listo: "está listo", usd: 9, activo: true,
