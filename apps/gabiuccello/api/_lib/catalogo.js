@@ -27,6 +27,12 @@ export const EXTRAS = {
     detalle: "Tus notas, clientes y decisiones en un solo lugar, para que tu IA las lea antes de responderte.",
     instalar: "Para instalarlo abrí el README de tu copia y seguí los pasos.",
   },
+  ecommerce: {
+    nombre: "Pack de Ecommerce", el: "el Pack de Ecommerce", listo: "está listo", usd: 9, activo: false,
+    plantilla: () => e("GITHUB_PLANTILLA_ECOMMERCE", "code-framework-pack-ecommerce"), prefijo: () => e("GITHUB_COPIA_PREFIJO_ECOMMERCE", "pack-ecommerce"),
+    detalle: "Skills para manejar tu tienda online: fichas de producto, ofertas, stock y mensajes a tus clientes.",
+    instalar: "Para instalarlo abrí el README de tu copia y seguí los pasos.",
+  },
 };
 
 export const IDS = Object.keys(EXTRAS);
@@ -48,6 +54,9 @@ export function validarExtras(pedido) {
 }
 
 // Lo ya cobrado se entrega aunque el extra se haya apagado después: acá solo se filtra lo que no existe.
-export const leerExtras = txt => { const p = String(txt || "").split(/[,-]/); return IDS.filter(id => p.includes(id)); };
+export const leerExtras = txt => { const p = String(txt || "").split(/[,-]/); return IDS.filter(id => p.includes(id) || p.includes(corto(id))); };
+
+// La referencia de Mercado Pago admite 64 caracteres: ahí cada extra viaja con sus dos primeras letras (se, ma, vi, ce, ec).
+export const corto = id => id.slice(0, 2);
 
 export const totalUsd = extras => KIT.usd + extras.reduce((s, id) => s + EXTRAS[id].usd, 0);

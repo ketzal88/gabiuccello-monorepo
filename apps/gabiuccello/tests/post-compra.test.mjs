@@ -23,7 +23,7 @@ beforeEach(() => {
   for (const k of ["sesiones", "pagos", "usuarios", "idem", "filas", "repos", "colaboradores"]) mock.st[k].clear();
   for (const k of ["preferencias", "checkouts", "invitaciones", "mails", "llamadas", "generados"]) mock.st[k].length = 0;
   mock.st.fallarGenerate = false; mock.st.fallarCheckout = false;
-  process.env.EXTRAS_ACTIVOS = "sesion,marketing,video,cerebro";
+  process.env.EXTRAS_ACTIVOS = "sesion,marketing,video,cerebro,ecommerce";
   process.env.MP_WEBHOOK_SECRET = "";
 });
 
@@ -384,7 +384,7 @@ test("Pack: framework sin pack ofrece el pack en página y en dia2/dia7", async 
   assert.equal(rec.producto, "framework");
   const p = await get(`/api/pago?session_id=${s.id}`);
   assert.deepEqual(p.body.packs, []);
-  assert.deepEqual(p.body.ofertas.map(o => o.id), ["marketing", "video", "cerebro"]);
+  assert.deepEqual(p.body.ofertas.map(o => o.id), ["marketing", "video", "cerebro", "ecommerce"]);
   assert.equal(p.body.pack_url, "https://pack.test/usd9");
   const conOferta = mock.st.mails.filter(m => /pack\.test\/usd9/.test(m.text));
   assert.deepEqual(conOferta.map(m => m.subject).sort(), ["Tu primer pedido", "Una semana con el kit"].sort());
@@ -463,32 +463,32 @@ const pagar = async (url, email = "comprador@ejemplo.test") => { // completa en 
   return s;
 };
 
-test("Checkout: kit con todos los extras cobra 133, entrega cuatro copias y da la agenda", async () => {
+test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la agenda", async () => {
   mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
-  const r = await post("/api/checkout", { extras: ["cerebro", "sesion", "video", "marketing"], monto: 1 });
+  const r = await post("/api/checkout", { extras: ["ecommerce", "cerebro", "sesion", "video", "marketing"], monto: 1 });
   assert.equal(r.status, 200);
   const f = mock.st.checkouts[0];
-  assert.deepEqual([0, 1, 2, 3, 4].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "900", "1500", "900"]);
-  assert.equal(f["line_items[5][quantity]"], undefined);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "900", "1500", "900", "900"]);
+  assert.equal(f["line_items[6][quantity]"], undefined);
   assert.equal(f.allow_promotion_codes, "true");
   assert.equal(f["line_items[3][price_data][product_data][name]"], "Fábrica de videos virales");
   assert.equal(f.success_url, "https://gabiuccello.com/framework/gracias.html?session_id={CHECKOUT_SESSION_ID}");
   assert.equal((await get(`/api/pago?session_id=${f.id}`)).body.pagado, false, "crear el pago no da acceso");
   const s = await pagar(r.body.url);
   const rec = await store().get(`stripe:${s.id}`);
-  assert.equal(rec.monto, 133);
+  assert.equal(rec.monto, 142);
   assert.equal(rec.sesion, true);
-  assert.deepEqual(rec.packs, ["marketing", "video", "cerebro"]);
+  assert.deepEqual(rec.packs, ["marketing", "video", "cerebro", "ecommerce"]);
   assert.equal("detallada" in rec, false);
   const ok = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
   assert.equal(ok.status, 200);
   assert.equal(ok.body.agenda, "https://agenda.test/sesion");
   assert.deepEqual(ok.body.ofertas, []);
-  assert.deepEqual(ok.body.packs.map(p => p.repo_url), ["marketing", "video", "cerebro"].map(x => `https://github.com/dueno/pack-${x}-comprador-dev`));
-  assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["code-framework", "pack-marketing", "pack-video", "pack-cerebro"].map(x => `dueno/${x}-comprador-dev`));
+  assert.deepEqual(ok.body.packs.map(p => p.repo_url), ["marketing", "video", "cerebro", "ecommerce"].map(x => `https://github.com/dueno/pack-${x}-comprador-dev`));
+  assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["code-framework", "pack-marketing", "pack-video", "pack-cerebro", "pack-ecommerce"].map(x => `dueno/${x}-comprador-dev`));
   const acceso = mock.st.mails.find(m => m.subject === "Tu copia del kit está lista");
-  for (const x of ["pack-marketing", "pack-video", "pack-cerebro"]) assert.match(acceso.text, new RegExp(`${x}-comprador-dev/invitations`));
-  assert.match(mock.st.mails[0].text, /Sumaste el Pack de Marketing, la Fábrica de videos virales y el Segundo cerebro con Obsidian/);
+  for (const x of ["pack-marketing", "pack-video", "pack-cerebro", "pack-ecommerce"]) assert.match(acceso.text, new RegExp(`${x}-comprador-dev/invitations`));
+  assert.match(mock.st.mails[0].text, /Sumaste el Pack de Marketing, la Fábrica de videos virales, el Segundo cerebro con Obsidian y el Pack de Ecommerce/);
   sinBasura();
 });
 
@@ -499,7 +499,7 @@ test("Checkout: solo el kit, y los mails ofrecen los packs que faltan", async ()
   assert.deepEqual([rec.sesion, rec.packs, rec.producto], [false, [], "framework"]);
   const dia2 = mock.st.mails.find(m => m.subject === "Tu primer pedido");
   assert.match(dia2.text, /pack\.test\/usd9/);
-  assert.match(dia2.text, /la Fábrica de videos virales \(USD 15\) y el Segundo cerebro con Obsidian \(USD 9\)/);
+  assert.match(dia2.text, /la Fábrica de videos virales \(USD 15\), el Segundo cerebro con Obsidian \(USD 9\) y el Pack de Ecommerce \(USD 9\)/);
   sinBasura();
 });
 
@@ -571,7 +571,7 @@ test("MP: los extras suman en pesos, viajan en la referencia y un pago menor no 
   await post("/api/mp-preferencia", { extras: ["video", "sesion"] });
   const pref = mock.st.preferencias[0];
   assert.deepEqual(pref.items.map(i => i.unit_price), [82500, 82500, 24750]);
-  assert.match(pref.external_reference, /^cf\.[a-f0-9]{24}\.e-sesion-video$/);
+  assert.match(pref.external_reference, /^cf\.[a-f0-9]{24}\.e-se-vi$/);
   const corto = pagoMp("approved", { monto: 82500, ref: pref.external_reference });
   assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(corto.id) } })).body.ignorado, "monto_invalido");
   const p = pagoMp("approved", { monto: 189750, ref: pref.external_reference });
@@ -579,6 +579,12 @@ test("MP: los extras suman en pesos, viajan en la referencia y un pago menor no 
   const rec = await store().get(`mp:${p.id}`);
   assert.equal(rec.sesion, true);
   assert.deepEqual(rec.packs, ["video"]);
+  const { IDS, corto: abreviar, leerExtras } = await import("../api/_lib/catalogo.js");
+  await post("/api/mp-preferencia", { extras: IDS });
+  const todos = mock.st.preferencias.at(-1).external_reference;
+  assert.ok(todos.length <= 64, todos);
+  assert.equal(new Set(IDS.map(abreviar)).size, IDS.length, "dos extras no pueden compartir abreviatura");
+  assert.deepEqual(leerExtras(todos.split(".e-")[1]), IDS);
 });
 
 test("Landing: extras, precios y activos coinciden con el catálogo del servidor", async () => {

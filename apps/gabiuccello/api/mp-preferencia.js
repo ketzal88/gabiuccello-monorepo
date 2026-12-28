@@ -3,7 +3,7 @@
 import crypto from "node:crypto";
 import { jsonBody, send, soloMetodo } from "./_lib/http.js";
 import { crearPreferenciaMp } from "./_lib/servicios.js";
-import { EXTRAS, validarExtras } from "./_lib/catalogo.js";
+import { EXTRAS, validarExtras, corto } from "./_lib/catalogo.js";
 import { cfg, log } from "./_lib/config.js";
 
 export default async function handler(req, res) {
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   const extras = validarExtras((await jsonBody(req))?.extras);
   if (!extras) return send(res, 400, { error: "extra_invalido" });
   const token = crypto.randomBytes(12).toString("hex");
-  const ref = `cf.${token}${extras.length ? `.e-${extras.join("-")}` : ""}`; // los extras viajan en la referencia y el pago se valida contra su precio
+  const ref = `cf.${token}${extras.length ? `.e-${extras.map(corto).join("-")}` : ""}`; // los extras viajan en la referencia y el pago se valida contra su precio
   try {
     const pref = await crearPreferenciaMp({
       items: [{ id: "code-framework", title: c.mp.titulo, quantity: 1, unit_price: c.mp.monto, currency_id: "ARS" },

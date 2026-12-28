@@ -8,7 +8,7 @@ import { EXTRAS, PACKS, activos, esPack, leerExtras } from "./catalogo.js";
 const H = 3600e3;
 export const RE_SESION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 export const RE_PAGO_MP = /^\d{1,20}$/;
-export const RE_REF_MP = /^cf\.[a-f0-9]{24}(\.v\d{13})?(\.e(-[a-z]+)+)?$/; // .e-sesion-video = extras comprados
+export const RE_REF_MP = /^cf\.[a-f0-9]{24}(\.v\d{13})?(\.e(-[a-z]+)+)?$/; // .e-se-vi = extras comprados
 export const RE_GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 export const RE_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 

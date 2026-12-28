@@ -57,7 +57,8 @@
   var PACKS = {
     marketing: PACK,
     video: { item_id: "pack-video", item_name: "Fábrica de videos virales" },
-    cerebro: { item_id: "pack-cerebro", item_name: "Segundo cerebro con Obsidian" }
+    cerebro: { item_id: "pack-cerebro", item_name: "Segundo cerebro con Obsidian" },
+    ecommerce: { item_id: "pack-ecommerce", item_name: "Pack de Ecommerce" }
   };
 
   // Compra confirmada por /api/pago. d: { valor, moneda, producto, sesion, packs: [{ id }] }. El id va con hash y no se repite al reabrir el link.

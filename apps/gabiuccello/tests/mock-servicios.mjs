@@ -157,7 +157,7 @@ export function envDePrueba(url, store = "memory") {
     PACK_URL: "https://pack.test/usd9",
     GITHUB_PLANTILLA_PACK: "pack-marketing-plantilla",
     GITHUB_COPIA_PREFIJO_PACK: "pack-marketing",
-    EXTRAS_ACTIVOS: "sesion,marketing,video,cerebro",
+    EXTRAS_ACTIVOS: "sesion,marketing,video,cerebro,ecommerce",
     STRIPE_API_BASE: `${url}/stripe`,
     MP_ACCESS_TOKEN: "TEST-mock",
     MP_WEBHOOK_SECRET: "",
