@@ -29,7 +29,7 @@ export default async function handler(req, res) {
       line_items: [linea(EXTRAS.sesion)],
       metadata: { cf: "1", producto: "sesion", extras: "sesion" },
       success_url: `${c.sitio}/framework/sesion.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${c.sitio}/framework/`,
+      cancel_url: `${c.sitio}/kit-construi-con-ia/`,
     });
     log("sesion_cliente", id, s.id);
     res.statusCode = 303;

@@ -28,7 +28,7 @@
     "titulo": "Kit Construí con IA: el sistema que uso para construir con Claude",
     "texto": "Es un proyecto que instalás solo y que ya trae armadas las reglas, los controles y la memoria de errores que cuento en este artículo. Es un pago único de USD 50.",
     "boton": "Ver el kit",
-    "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=crear-app-con-claude"
+    "url": "/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=crear-app-con-claude"
   }
 }
 ---

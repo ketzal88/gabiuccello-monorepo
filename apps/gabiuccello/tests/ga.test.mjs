@@ -33,9 +33,9 @@ test("GA: el id de pago no sale en la URL ni en el referrer", () => {
 });
 
 test("GA: los UTM de afuera quedan y los internos no pisan el canal", () => {
-  const url = "https://www.gabiuccello.com/framework/?utm_source=blog&gclid=1";
+  const url = "https://www.gabiuccello.com/kit-construi-con-ia/?utm_source=blog&gclid=1";
   assert.equal(abrir(url, "https://www.instagram.com/").config().page_location, url);
-  assert.equal(abrir(url, "https://www.gabiuccello.com/blog/").config().page_location, "https://www.gabiuccello.com/framework/?gclid=1");
+  assert.equal(abrir(url, "https://www.gabiuccello.com/blog/").config().page_location, "https://www.gabiuccello.com/kit-construi-con-ia/?gclid=1");
 });
 
 test("GA: volver de Stripe o Mercado Pago no cuenta como referencia", () => {
@@ -44,7 +44,7 @@ test("GA: volver de Stripe o Mercado Pago no cuenta como referencia", () => {
 });
 
 test("GA: fuera del dominio no mide", () => {
-  const p = abrir("http://localhost:3000/framework/");
+  const p = abrir("http://localhost:3000/kit-construi-con-ia/");
   assert.equal(p.w.dataLayer, undefined);
   p.w.guEvento("x"); p.w.guCompra("cs_live_x", { valor: 50 });
 });
@@ -64,18 +64,18 @@ test("GA: compra una sola vez, con id cifrado, y las de prueba no cuentan", asyn
 });
 
 test("GA: los links de pago del sitio tienen precio cargado", () => {
-  const html = ["framework/index.html", "framework/gracias.html"].map(f => fs.readFileSync(path.join(RAIZ, f), "utf8")).join("");
+  const html = ["kit-construi-con-ia/index.html", "framework/gracias.html"].map(f => fs.readFileSync(path.join(RAIZ, f), "utf8")).join("");
   const links = [...new Set(html.match(/https:\/\/(?:buy\.stripe\.com|mpago\.la)\/\w+/g))];
   assert.equal(links.length, 4);
   for (const l of links) {
-    const p = abrir("https://www.gabiuccello.com/framework/"); p.click(l);
+    const p = abrir("https://www.gabiuccello.com/kit-construi-con-ia/"); p.click(l);
     assert.equal(p.eventos()[0][0], "begin_checkout");
     assert.ok(p.eventos()[0][1].value > 0, l);
   }
 });
 
 test("GA: el checkout por API avisa valor e items", () => {
-  const p = abrir("https://www.gabiuccello.com/framework/");
+  const p = abrir("https://www.gabiuccello.com/kit-construi-con-ia/");
   p.w.guCheckout(74, "USD", ["marketing", "video"]);
   p.w.guCheckout(15, "USD", ["video"], true);
   assert.deepEqual(p.eventos().map(e => [e[0], e[1].value, e[1].items.map(i => i.item_id)]),

@@ -1,6 +1,6 @@
 // Lo que se vende con el Kit Construí con IA: lista cerrada. Los precios salen de acá, nunca del navegador.
 // Para sacar un extra a la venta: subir su plantilla a GitHub, poner activo: true acá y en CONFIG.extras de
-// framework/index.html (un test controla que coincidan).
+// kit-construi-con-ia/index.html (un test controla que coincidan).
 const e = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 
 export const KIT = { id: "code-framework", nombre: "Kit Construí con IA", usd: 50, productoStripe: "prod_Vq8eldTB8zGiwA" };

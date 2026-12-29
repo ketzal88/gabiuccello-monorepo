@@ -28,7 +28,7 @@
     "titulo": "¿Querés construir con Claude sin saber programar?",
     "texto": "El Kit Construí con IA es lo que uso yo para construir apps, webs y automatizaciones con Claude. Trae una guía paso a paso para que lo instales solo. Cuesta USD 50 y es un pago único.",
     "boton": "Ver el kit",
-    "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=claude-vs-chatgpt"
+    "url": "/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=claude-vs-chatgpt"
   }
 }
 ---

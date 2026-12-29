@@ -85,7 +85,7 @@
     });
   };
 
-  // Precios de los links de pago de framework/index.html y gracias.html. Si cambian allá, cambian acá.
+  // Precios de los links de pago de kit-construi-con-ia/index.html y gracias.html. Si cambian allá, cambian acá.
   var PAGOS = {
     "14A9AS0IFgNe4xgfXW7IY04": [50, "USD", [FRAMEWORK]],
     "4gM9AS4YV9kM9RA2767IY07": [100, "USD", [FRAMEWORK, SESION]],

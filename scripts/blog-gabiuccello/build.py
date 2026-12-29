@@ -26,7 +26,7 @@ BASE = "https://www.gabiuccello.com"
 PAGINAS_FIJAS = [  # (url, lastmod, url en inglés o None) del sitemap que no son del blog
     ("/", "2026-12-23", "/en/"),
     ("/consultoria.html", "2026-12-23", "/en/consulting/"),
-    ("/framework/", "2026-12-21", None),
+    ("/kit-construi-con-ia/", "2026-12-29", None),
     ("/herramientas/", "2026-12-23", "/en/tools/"),
     ("/herramientas/generador-de-utm/", "2026-12-23", "/en/tools/utm-builder/"),
     ("/herramientas/link-de-whatsapp/", "2026-12-23", "/en/tools/whatsapp-link-generator/"),
@@ -66,10 +66,10 @@ IDIOMAS = {
         "bio": ('Fundador de <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, agencia de marketing '
                 'digital para ecommerce. 17 años en marketing digital; también fui programador senior en JavaScript y hoy '
                 f'construyo el software de la agencia con Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
-        "links": ('<a href="/consultoria.html">Consultoría</a>\n        <a href="/framework/">Kit Construí con IA</a>\n'
+        "links": ('<a href="/consultoria.html">Consultoría</a>\n        <a href="/kit-construi-con-ia/">Kit Construí con IA</a>\n'
                   '        <a href="https://libro.gabiuccello.com" target="_blank" rel="noopener">7 Pasos (Libro)</a>'),
         "despues_blog": '\n        <a href="/herramientas/">Herramientas</a>',
-        "boton": '<a class="btn sm" href="/framework/">Quiero el kit</a>',
+        "boton": '<a class="btn sm" href="/kit-construi-con-ia/">Quiero el kit</a>',
         "copy": "© 2026 Gabi Uccello. Todos los derechos reservados.",
         "indice_title": "Blog de Gabi Uccello: IA, marketing y construir sin código",
         "indice_desc": ("Cómo uso Claude para construir software, operar una agencia de marketing y armar una tienda "

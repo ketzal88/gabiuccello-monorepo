@@ -28,7 +28,7 @@
     "titulo": "Construí tu tienda (o tu app) con el mismo sistema",
     "texto": "El Kit Construí con IA trae las reglas y los controles que usé en esta tienda, para que Claude pruebe antes de entregar, frene si algo te hace perder plata y no deje claves a la vista.",
     "boton": "Ver el kit",
-    "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=tienda-online-con-claude"
+    "url": "/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=tienda-online-con-claude"
   }
 }
 ---

@@ -28,7 +28,7 @@
     "titulo": "Construí con Claude con los controles ya armados",
     "texto": "El Kit Construí con IA trae las reglas, los controles automáticos y la memoria de errores que uso yo para construir apps, webs y automatizaciones sin programar. Lo pagás una sola vez y sale USD 50.",
     "boton": "Ver el kit",
-    "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=claude-code-vs-codex"
+    "url": "/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=claude-code-vs-codex"
   }
 }
 ---

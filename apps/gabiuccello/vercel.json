@@ -8,6 +8,31 @@
   ],
   "redirects": [
     {
+      "source": "/framework",
+      "destination": "/kit-construi-con-ia/",
+      "permanent": true
+    },
+    {
+      "source": "/framework/",
+      "destination": "/kit-construi-con-ia/",
+      "permanent": true
+    },
+    {
+      "source": "/framework/index.html",
+      "destination": "/kit-construi-con-ia/",
+      "permanent": true
+    },
+    {
+      "source": "/kit",
+      "destination": "/kit-construi-con-ia/",
+      "permanent": true
+    },
+    {
+      "source": "/kit/",
+      "destination": "/kit-construi-con-ia/",
+      "permanent": true
+    },
+    {
       "source": "/en/private",
       "destination": "/en/owners/",
       "permanent": true

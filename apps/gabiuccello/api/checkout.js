@@ -29,7 +29,7 @@ export default async function handler(req, res) {
       line_items: [...(suelto ? [] : [KIT]), ...extras.map(id => EXTRAS[id])].map(linea),
       metadata: { cf: "1", producto: suelto ? "pack" : "framework", extras: extras.join(",") },
       success_url: `${vuelta}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${c.sitio}/framework/#oferta`,
+      cancel_url: `${c.sitio}/kit-construi-con-ia/#oferta`,
     });
     log("stripe_checkout", s.id, extras.join(","));
     return send(res, 200, { url: s.url });

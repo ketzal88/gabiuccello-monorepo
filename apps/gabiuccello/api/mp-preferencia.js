@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     const pref = await crearPreferenciaMp({
       items: [{ id: "code-framework", title: c.mp.titulo, quantity: 1, unit_price: c.mp.monto, currency_id: "ARS" },
         ...extras.map(id => ({ id, title: EXTRAS[id].nombre, quantity: 1, unit_price: EXTRAS[id].usd * c.mp.arsPorUsd, currency_id: "ARS" }))],
-      back_urls: { success: c.gracias, pending: c.gracias, failure: `${c.sitio}/framework/#oferta` },
+      back_urls: { success: c.gracias, pending: c.gracias, failure: `${c.sitio}/kit-construi-con-ia/#oferta` },
       auto_return: "approved",
       notification_url: `${c.sitio}/api/mp-webhook`,
       external_reference: ref,

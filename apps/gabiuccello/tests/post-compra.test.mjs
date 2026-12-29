@@ -622,7 +622,7 @@ test("Landing: extras, precios y activos coinciden con el catálogo del servidor
   delete process.env.EXTRAS_ACTIVOS;
   const { EXTRAS, activos, KIT } = await import("../api/_lib/catalogo.js");
   const { cfg } = await import("../api/_lib/config.js");
-  const html = await fs.readFile(new URL("../framework/index.html", import.meta.url), "utf8");
+  const html = await fs.readFile(new URL("../kit-construi-con-ia/index.html", import.meta.url), "utf8");
   const CONFIG = new Function(`return ${html.match(/const CONFIG = (\{[\s\S]*?\n\});/)[1].replace(/\\r/g, "")}`)();
   assert.equal(CONFIG.kit, KIT.usd);
   assert.equal(CONFIG.kitArs, cfg().mp.monto);
@@ -632,7 +632,7 @@ test("Landing: extras, precios y activos coinciden con el catálogo del servidor
 });
 
 test("Landing: las preguntas visibles son las mismas que las de Google (JSON-LD)", async () => {
-  const html = await fs.readFile(new URL("../framework/index.html", import.meta.url), "utf8");
+  const html = await fs.readFile(new URL("../kit-construi-con-ia/index.html", import.meta.url), "utf8");
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const faq = ld["@graph"].find(x => x["@type"] === "FAQPage").mainEntity.map(q => [q.name, q.acceptedAnswer.text]);
   const visibles = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(m => [m[1], m[2]]);

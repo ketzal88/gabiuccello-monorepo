@@ -28,7 +28,7 @@
     "titulo": "¿Querés hacer vibe coding con reglas?",
     "texto": "El Kit Construí con IA ya trae escritas las reglas que cuento acá, así Claude prueba antes de entregarte algo, no sube tus claves y no repite errores que ya corrigió. Cuesta USD 50 y se paga una sola vez.",
     "boton": "Ver el kit",
-    "url": "/framework/?utm_source=blog&utm_medium=articulo&utm_campaign=que-es-vibe-coding"
+    "url": "/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=que-es-vibe-coding"
   }
 }
 ---
