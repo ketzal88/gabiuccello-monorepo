@@ -17,7 +17,7 @@ export const EXTRAS = {
     instalar: "Para instalarlo abrí el README de tu copia del pack: son dos pasos y Claude los puede hacer por vos.",
   },
   video: {
-    nombre: "Fábrica de videos virales", el: "la Fábrica de videos virales", listo: "está lista", usd: 15, activo: false, productoStripe: "prod_VtWJ7xvCXIEPlI",
+    nombre: "Fábrica de videos virales", el: "la Fábrica de videos virales", listo: "está lista", usd: 15, activo: true, productoStripe: "prod_VtWJ7xvCXIEPlI",
     plantilla: () => e("GITHUB_PLANTILLA_VIDEO", "code-framework-pack-video"), prefijo: () => e("GITHUB_COPIA_PREFIJO_VIDEO", "pack-video"),
     detalle: "Grabás a cámara y tu IA te devuelve el video en vertical, sin silencios y con subtítulos, títulos y sonidos. Corre en tu compu, con Windows 10 u 11.",
     instalar: "Abrí el README de tu copia desde una compu con Windows 10 u 11: ahí están los pasos para instalar Python y el resto. No funciona desde el celular ni desde la web de Claude o ChatGPT.",
