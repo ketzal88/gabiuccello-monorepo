@@ -50,7 +50,7 @@ export function cfg() {
     },
     github: {
       token: e("GITHUB_TOKEN", ""),
-      owner,      // cuenta personal de Gabriel: dueña de la plantilla y de cada copia
+      owner,      // organización dueña de la plantilla y de cada copia de entrega (solo lectura para el comprador)
       plantilla,  // repo marcado como "template repository"; nunca se invita a nadie acá
       prefijo: e("GITHUB_COPIA_PREFIJO", "code-framework"), // copia por comprador: <prefijo>-<usuario>
       // Los packs tienen su propia plantilla y prefijo en catalogo.js.

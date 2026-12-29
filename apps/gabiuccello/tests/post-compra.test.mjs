@@ -249,6 +249,23 @@ test("GitHub: usuario inexistente no crea copia ni invita", async () => {
   assert.equal((await store().get(`stripe:${s.id}`)).invitacion_estado, "pendiente");
 });
 
+const CREAR = "https://github.com/new?template_owner=dueno&template_name=code-framework-comprador-dev&owner=@me&name=mi-proyecto&visibility=private";
+
+test("GitHub: si no se puede marcar la copia como plantilla no invita, y el reintento la completa", async () => {
+  mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
+  const s = nuevaSesion();
+  await webhookStripe(s);
+  mock.st.fallarPatch = true;
+  const r = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  mock.st.fallarPatch = false;
+  assert.equal(r.status, 502);
+  assert.equal(mock.st.invitaciones.length, 0);
+  const r2 = await post("/api/github-usuario", { session_id: s.id, github: "comprador-dev" });
+  assert.equal(r2.status, 200);
+  assert.equal(mock.st.generados.length, 1, "reusa la copia");
+  assert.equal(mock.st.repos.get("dueno/code-framework-comprador-dev").is_template, true);
+});
+
 test("GitHub: copia nueva privada desde la plantilla, invita solo a la copia y cancela el recordatorio", async () => {
   mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
   const s = nuevaSesion();
@@ -262,16 +279,19 @@ test("GitHub: copia nueva privada desde la plantilla, invita solo a la copia y c
   assert.equal(ok.body.invitaciones_url, "https://github.com/dueno/code-framework-comprador-dev/invitations");
   assert.equal(mock.st.generados.length, 1);
   assert.deepEqual(mock.st.generados[0], { plantilla: "dueno/code-framework", owner: "dueno", name: "code-framework-comprador-dev", description: "Kit Construí con IA", private: true, include_all_branches: false });
-  assert.deepEqual(mock.st.invitaciones, [{ repo: "dueno/code-framework-comprador-dev", login: "comprador-dev", conBody: false }]);
+  assert.deepEqual(mock.st.invitaciones, [{ repo: "dueno/code-framework-comprador-dev", login: "comprador-dev", permiso: "pull" }]);
+  assert.equal(mock.st.repos.get("dueno/code-framework-comprador-dev").is_template, true, "la copia queda como plantilla");
+  assert.equal(ok.body.crear_url, CREAR);
   nuncaALaPlantilla();
   const rec = await store().get(`stripe:${s.id}`);
   assert.equal(rec.copia_repo, "dueno/code-framework-comprador-dev");
 
   const recordatorio = mock.st.mails.find(m => m.subject === "Falta tu usuario de GitHub");
   assert.equal(recordatorio.cancelado, true);
-  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia del kit está lista");
+  const acceso = mock.st.mails.filter(m => m.subject === "Tu kit está listo");
   assert.equal(acceso.length, 1);
   assert.match(acceso[0].text, /github\.com\/dueno\/code-framework-comprador-dev\/invitations/);
+  assert.ok(acceso[0].text.includes(CREAR), "el mail lleva el link para crear el proyecto propio");
 
   // otro usuario para la misma compra: no
   assert.equal((await post("/api/github-usuario", { session_id: s.id, github: "otro" })).status, 409);
@@ -290,9 +310,11 @@ test("GitHub: reintento y copia ya existente se reusan y se reinvita, sin genera
   assert.equal(r2.status, 200);
   assert.equal(mock.st.generados.length, 0);
   assert.equal(mock.st.invitaciones.length, 2, "cada reintento reinvita");
+  assert.ok(mock.st.invitaciones.every(i => i.permiso === "pull"), "siempre solo lectura");
+  assert.equal(mock.st.repos.get("dueno/code-framework-comprador-dev").is_template, true, "la copia vieja también queda como plantilla");
   assert.equal(r2.body.invitacion_estado, "ya_tenia_acceso");
   nuncaALaPlantilla();
-  assert.equal(mock.st.mails.filter(m => m.subject === "Tu copia del kit está lista").length, 1, "el mail de acceso sale una vez");
+  assert.equal(mock.st.mails.filter(m => m.subject === "Tu kit está listo").length, 1, "el mail de acceso sale una vez");
 });
 
 test("GitHub: repo con ese nombre que no viene de la plantilla da conflicto y no invita", async () => {
@@ -405,7 +427,7 @@ test("Pack: framework + pack crea dos copias, invita a las dos y el mail de acce
   assert.deepEqual(mock.st.generados.map(g => `${g.plantilla}>${g.name}`), ["dueno/code-framework>code-framework-comprador-dev", "dueno/pack-marketing-plantilla>pack-marketing-comprador-dev"]);
   assert.deepEqual(mock.st.invitaciones.map(i => i.repo).sort(), ["dueno/code-framework-comprador-dev", "dueno/pack-marketing-comprador-dev"]);
   assert.ok(mock.st.invitaciones.every(i => !/plantilla$|\/code-framework$/.test(i.repo)), "nadie se invita a una plantilla");
-  const acceso = mock.st.mails.filter(m => m.subject === "Tu copia del kit está lista");
+  const acceso = mock.st.mails.filter(m => m.subject === "Tu kit está listo");
   assert.equal(acceso.length, 1);
   assert.match(acceso[0].text, /pack-marketing-comprador-dev/);
   assert.equal(mock.st.mails.filter(m => m.subject === "Tu Pack de Marketing está listo").length, 0);
@@ -497,7 +519,8 @@ test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la
   assert.deepEqual(ok.body.ofertas, []);
   assert.deepEqual(ok.body.packs.map(p => p.repo_url), ["marketing", "video", "cerebro", "ecommerce"].map(x => `https://github.com/dueno/pack-${x}-comprador-dev`));
   assert.deepEqual(mock.st.invitaciones.map(i => i.repo), ["code-framework", "pack-marketing", "pack-video", "pack-cerebro", "pack-ecommerce"].map(x => `dueno/${x}-comprador-dev`));
-  const acceso = mock.st.mails.find(m => m.subject === "Tu copia del kit está lista");
+  assert.ok(mock.st.invitaciones.every(i => i.permiso === "pull"), "kit y packs en solo lectura");
+  const acceso = mock.st.mails.find(m => m.subject === "Tu kit está listo");
   for (const x of ["pack-marketing", "pack-video", "pack-cerebro", "pack-ecommerce"]) assert.match(acceso.text, new RegExp(`${x}-comprador-dev/invitations`));
   assert.match(mock.st.mails[0].text, /Sumaste el Pack de Marketing, la Fábrica de videos virales, el Segundo cerebro con Obsidian y el Pack de Ecommerce/);
   sinBasura();

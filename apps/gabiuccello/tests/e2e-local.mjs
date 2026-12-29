@@ -57,7 +57,7 @@ const fila = mock.st.filas.get(`stripe:${sid}`);
 const { email, ...sinPersonales } = fila;
 console.log(" fila en cf_compras (sin el mail):", JSON.stringify({ ...sinPersonales, github_usuario: fila.github_usuario ? "(cargado)" : null, mails: Object.keys(fila.mails) }));
 let dom = await render(`${sitio.url}/framework/gracias.html?session_id=${sid}`);
-if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-sesion") && !visible(dom, "pro") && !visible(dom, "sinpago") && /Tu copia está lista/.test(dom), "gracias.html en Chrome headless: pago confirmado, agenda visible, sin oferta de sesión, copia lista");
+if (dom) ok(visible(dom, "ok") && visible(dom, "paso3-sesion") && !visible(dom, "pro") && !visible(dom, "sinpago") && /Tu kit está listo/.test(dom), "gracias.html en Chrome headless: pago confirmado, agenda visible, sin oferta de sesión, copia lista");
 else console.log("     (Chrome headless no disponible: render sin probar)");
 
 console.log("\n== 2. Mercado Pago: Checkout Pro, framework solo ==");

@@ -73,6 +73,14 @@ export async function iniciarMock() {
       const r = st.repos.get(`${m[1]}/${m[2]}`.toLowerCase());
       return r ? json(res, 200, r) : json(res, 404, { message: "Not Found" });
     }
+    if ((m = p.match(/^\/gh\/repos\/([^/]+)\/([^/]+)$/)) && req.method === "PATCH") {
+      if (req.headers.authorization !== "Bearer gh_test") return json(res, 401, {});
+      const r = st.repos.get(`${m[1]}/${m[2]}`.toLowerCase());
+      if (!r) return json(res, 404, { message: "Not Found" });
+      if (st.fallarPatch) return json(res, 500, { message: "Server Error" });
+      Object.assign(r, JSON.parse(body));
+      return json(res, 200, r);
+    }
     if ((m = p.match(/^\/gh\/repos\/([^/]+)\/([^/]+)\/generate$/)) && req.method === "POST") {
       if (req.headers.authorization !== "Bearer gh_test") return json(res, 401, {});
       const b = JSON.parse(body);
@@ -88,7 +96,7 @@ export async function iniciarMock() {
       if (req.headers.authorization !== "Bearer gh_test") return json(res, 401, {});
       const login = decodeURIComponent(m[3]).toLowerCase();
       const repo = `${m[1]}/${m[2]}`;
-      st.invitaciones.push({ repo, login, conBody: body.length > 0 });
+      st.invitaciones.push({ repo, login, permiso: body ? JSON.parse(body).permission : undefined });
       if (st.colaboradores.has(`${repo}|${login}`)) return json(res, 204);
       st.colaboradores.add(`${repo}|${login}`);
       return json(res, 201, { id: st.invitaciones.length });

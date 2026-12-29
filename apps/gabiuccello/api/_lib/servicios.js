@@ -121,7 +121,7 @@ export async function repoGithub(nombre) {
   return r.body;
 }
 
-// Copia privada desde la plantilla, en la cuenta de Gabriel. 422 puede ser "ya existe" (carrera): se busca y se reusa.
+// Copia de entrega: privada, desde la plantilla, en la organización que entrega el kit. 422 puede ser "ya existe" (carrera): se busca y se reusa.
 export async function generarCopia(nombre, descripcion, plantilla = cfg().github.plantilla) {
   const g = cfg().github;
   const r = await pedir(`${g.api}/repos/${g.owner}/${encodeURIComponent(plantilla)}/generate`, {
@@ -137,12 +137,25 @@ export async function generarCopia(nombre, descripcion, plantilla = cfg().github
   throw new Error(`github generate ${r.status}`);
 }
 
-// Colaborador en SU copia (repo personal: GitHub da escritura). 201 = invitación creada o reenviada, 204 = ya tenía acceso.
+// La copia queda marcada como plantilla: así el comprador crea desde ella SU proyecto, en su cuenta.
+export async function marcarPlantilla(repo) {
+  const g = cfg().github;
+  const r = await pedir(`${g.api}/repos/${g.owner}/${encodeURIComponent(repo)}`, {
+    method: "PATCH",
+    headers: { ...ghHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ is_template: true }),
+  });
+  if (!r.ok) throw new Error(`github plantilla ${r.status}`);
+}
+
+// Acceso de SOLO LECTURA a la copia de entrega: lo que produce el comprador va a su cuenta, nunca a la nuestra.
+// Sin "permission", GitHub da escritura. Si ya tenía acceso, este llamado le cambia el permiso a lectura. 201 = invitación creada o reenviada, 204 = ya tenía acceso.
 export async function invitarGithub(repo, login) {
   const g = cfg().github;
   const r = await pedir(`${g.api}/repos/${g.owner}/${encodeURIComponent(repo)}/collaborators/${encodeURIComponent(login)}`, {
     method: "PUT",
-    headers: ghHeaders(),
+    headers: { ...ghHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ permission: "pull" }),
   });
   if (r.status === 201) return "enviada";
   if (r.status === 204) return "ya_tenia_acceso";

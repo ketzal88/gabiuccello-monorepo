@@ -3,7 +3,7 @@
 import crypto from "node:crypto";
 import { cfg } from "./config.js";
 import { EXTRAS, PACKS, activos } from "./catalogo.js";
-import { packsDe, entregasDe } from "./flujo.js";
+import { packsDe, entregasDe, linkCrearProyecto } from "./flujo.js";
 
 export function linkGracias(rec) {
   const g = rec.producto === "pack" ? `${cfg().sitio}/framework/pack.html` : cfg().gracias;
@@ -44,6 +44,7 @@ export function plantillas(rec) {
   const sesionUrl = c.sesionUrl || "";
   const repo = rec.copia_repo ? `https://github.com/${rec.copia_repo}` : "";
   const invitaciones = repo ? `${repo}/invitations` : "";
+  const crear = `Creá tu proyecto en tu cuenta de GitHub: ${linkCrearProyecto(rec.copia_repo)}\nElegí el nombre, dejá "Private" y tocá "Create repository". Ahí vas a trabajar siempre, y lo que construyas queda en tu cuenta.`;
   const packs = packsDe(rec), entregas = entregasDe(rec);
   const listar = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}` : xs[0] || "");
   const repoDe = id => (entregas[id] ? `https://github.com/${entregas[id].repo}` : "");
@@ -65,12 +66,15 @@ export function plantillas(rec) {
         "Hola,",
         "Tu pago quedó confirmado. El kit se instala solo, con la guía, sin esperar a nadie:",
         repo
-          ? `1. Ya cargaste tu usuario de GitHub (${rec.github_usuario}) y creamos tu copia privada: ${repo}`
-          : `1. Cargá tu usuario de GitHub acá: ${link}\nSi no tenés cuenta, creala gratis en https://github.com/signup y volvé a este link. Con tu usuario creamos tu copia privada del kit al instante.`,
+          ? `1. Ya cargaste tu usuario de GitHub (${rec.github_usuario}) y creamos tu copia de entrega: ${repo}`
+          : `1. Cargá tu usuario de GitHub acá: ${link}\nSi no tenés cuenta, creala gratis en https://github.com/signup y volvé a este link. Con tu usuario te damos acceso al kit al instante.`,
         repo
-          ? `2. Aceptá la invitación a tu copia: ${invitaciones} (con tu sesión de GitHub iniciada).`
-          : "2. GitHub te manda un mail con la invitación a tu copia. Aceptala desde ese mail.",
-        "3. En tu copia abrí INSTALACION.md y seguí desde el paso 3 (el repositorio ya está creado). Cuando termines, probá el pedido 1 de PEDIDOS.md.",
+          ? `2. Aceptá la invitación: ${invitaciones} (con tu sesión de GitHub iniciada).`
+          : "2. GitHub te manda un mail con la invitación. Aceptala desde ese mail.",
+        repo
+          ? `3. ${crear}`
+          : "3. Creá tu proyecto en tu cuenta de GitHub, con el botón \"Crear mi proyecto\" de esa misma página. Lo que construyas queda en tu cuenta.",
+        "4. En tu proyecto abrí INSTALACION.md y seguí desde el paso 3. Cuando termines, probá el pedido 1 de PEDIDOS.md.",
         agenda ? `Sumaste la sesión 1:1 de 1 hora. Elegí tu horario acá: ${agenda}\nNo hace falta esperarla para instalar: traé tu idea y la convertimos en un plan.` : "",
         packs.length ? `Sumaste ${listar(packs.map(id => EXTRAS[id].el))}. Con el mismo usuario de GitHub ${packs.length > 1 ? "creamos también una copia de cada uno" : "creamos también tu copia"}. ${packs.length > 1 ? "Para instalarlos abrí el README de cada copia." : px.instalar}` : "",
         trabado,
@@ -81,9 +85,9 @@ export function plantillas(rec) {
       subject: "Falta tu usuario de GitHub",
       text: [
         "Hola,",
-        "Todavía no cargaste tu usuario de GitHub, así que no pudimos crear tu copia del kit.",
+        "Todavía no cargaste tu usuario de GitHub, así que no pudimos darte acceso al kit.",
         `Cargalo acá, es un minuto: ${link}`,
-        "¿No tenés cuenta? Creala gratis en https://github.com/signup y volvé al link. La copia se crea sola apenas lo cargás.",
+        "¿No tenés cuenta? Creala gratis en https://github.com/signup y volvé al link. El acceso te llega apenas lo cargás.",
         firma,
       ],
     },
@@ -92,7 +96,7 @@ export function plantillas(rec) {
       text: [
         "Hola,",
         "Si todavía no arrancaste, hoy hacé solo esto:",
-        "1. Abrí tu copia del kit: en la app de Claude, desde Code; en ChatGPT, desde Codex.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
+        "1. Abrí tu proyecto, el que creaste en tu cuenta de GitHub: en la app de Claude, desde Code; en ChatGPT, desde Codex.\n2. Copiá el pedido 1 de PEDIDOS.md (landing de una página), cambiá lo que está entre corchetes y mandalo.\n3. Pedile \"decime cómo la veo\" y revisala antes de pedir cambios.",
         `Si todavía no tenés acceso, cargá tu usuario de GitHub acá: ${link}`,
         agenda ? `¿Ya elegiste el horario de tu sesión de 1 hora? Si no, reservalo acá: ${agenda}` : "",
         trabado,
@@ -101,11 +105,11 @@ export function plantillas(rec) {
     },
     // ---- seguimiento (cron) ----
     recordatorio_github_2: {
-      subject: "Tu kit todavía no está creado",
+      subject: "Todavía no tenés acceso al kit",
       text: [
         "Hola,",
-        "Compraste el kit hace unos días y todavía no tenés tu copia, porque falta tu usuario de GitHub.",
-        `Cargalo acá y se crea en el momento: ${link}`,
+        "Compraste el kit hace unos días y todavía no tenés acceso, porque falta tu usuario de GitHub.",
+        `Cargalo acá y te llega en el momento: ${link}`,
         "GitHub es el lugar donde se guarda lo que construye tu IA. La cuenta es gratis y se crea en https://github.com/signup",
         firma,
         baja,
@@ -163,7 +167,7 @@ export function plantillas(rec) {
         "Hola,",
         "Si lo primero que armaste ya está andando, probaría con algo que hoy hacés a mano todas las semanas.",
         "En PEDIDOS.md, el pedido 4 es para automatizar una planilla y el 6 para una tarea que se repite. El 6 te muestra primero un plan, así que podés ver qué haría antes de que escriba código.",
-        "Pedile que lo haga en una carpeta nueva de tu copia, para no mezclarlo con lo anterior.",
+        "Pedile que lo haga en una carpeta nueva de tu proyecto, para no mezclarlo con lo anterior.",
         faltan.length && c.clienteCodigo && c.clienteBeneficio
           ? `Por ser cliente tenés ${c.clienteBeneficio} en ${faltan.length > 1 ? "los packs que te faltan" : EXTRAS[faltan[0]].el} con el código ${c.clienteCodigo}. Lo ponés al pagar, desde la página de tu compra: ${link}` : "",
         firma,
@@ -171,20 +175,22 @@ export function plantillas(rec) {
       ],
     },
     acceso: {
-      subject: "Tu copia del kit está lista",
+      subject: "Tu kit está listo",
       text: rec.invitacion_estado === "ya_tenia_acceso"
         ? [
             "Hola,",
-            `Tu cuenta de GitHub ya tiene acceso a tu copia del kit: ${repo}`,
-            "Abrí INSTALACION.md y seguí desde el paso 3.",
+            `Tu cuenta de GitHub ya tiene acceso al kit: ${repo}`,
+            `1. ${crear}\nSi ya lo creaste, salteá este paso.`,
+            "2. En tu proyecto abrí INSTALACION.md y seguí desde el paso 3.",
             ...packsListos,
             firma,
           ]
         : [
             "Hola,",
-            `Listo: creamos tu copia privada del kit y te invitamos: ${repo}`,
+            `Listo: creamos tu copia de entrega del kit y te invitamos: ${repo}`,
             `1. Aceptá la invitación acá: ${invitaciones} (entrá con la cuenta de GitHub que cargaste). Vence en 7 días; si se te pasa, volvé a cargar tu usuario en ${link} y te invitamos de nuevo.`,
-            "2. Abrí INSTALACION.md en tu copia y seguí desde el paso 3: el repositorio ya está creado, no hace falta \"Use this template\".",
+            `2. ${crear}`,
+            "3. En tu proyecto abrí INSTALACION.md y seguí desde el paso 3.",
             ...packsListos,
             firma,
           ],

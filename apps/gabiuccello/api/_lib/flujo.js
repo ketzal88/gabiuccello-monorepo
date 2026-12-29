@@ -1,7 +1,7 @@
 // Lógica del post-compra: clasificar el pago, registrar (idempotente), programar mails y entregar el acceso.
 import { cfg, log } from "./config.js";
 import { store } from "./store.js";
-import { sesionStripe, preciosSesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
+import { sesionStripe, preciosSesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, marcarPlantilla, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
 import { armarMail } from "./mails.js";
 import { EXTRAS, PACKS, activos, esPack, leerExtras } from "./catalogo.js";
 
@@ -216,11 +216,19 @@ async function asegurarCopia(nombre, plantilla, descripcion) {
   return deLaPlantilla(repo) || !repo.template_repository ? { repo, nueva: true } : { conflicto: true };
 }
 
-// Crea o reusa la copia e invita. Devuelve { repo, estado } o { error }.
-async function entregar(rec, login, nombre, plantilla, descripcion, etiqueta) {
+// Página de GitHub que crea el proyecto del comprador en SU cuenta, a partir de la copia de entrega.
+export function linkCrearProyecto(fullName) {
+  const [dueno, repo] = String(fullName || "").split("/");
+  if (!repo) return null;
+  return `https://github.com/new?template_owner=${encodeURIComponent(dueno)}&template_name=${encodeURIComponent(repo)}&owner=@me&name=mi-proyecto&visibility=private`;
+}
+
+// Crea o reusa la copia e invita (solo lectura). Devuelve { repo, estado } o { error }.
+async function entregar(rec, login, nombre, plantilla, descripcion, etiqueta, esKit = false) {
   let copia;
   try {
     copia = await asegurarCopia(nombre, plantilla, descripcion);
+    if (esKit && !copia.conflicto && !copia.repo.is_template) await marcarPlantilla(copia.repo.name);
   } catch (err) {
     log(`${etiqueta}_copia_error`, rec.id, err.message);
     return { error: "copia_fallo" };
@@ -242,7 +250,7 @@ export async function cargarGithub(rec, loginPedido) {
   const g = cfg().github;
   const suelto = rec.producto === "pack";
   if (!suelto) {
-    const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Kit Construí con IA", "github");
+    const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Kit Construí con IA", "github", true);
     if (fw.error) return fw;
     rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: fw.repo.full_name, invitacion_estado: fw.estado, invitacion_en: new Date().toISOString() });
   }
@@ -292,6 +300,7 @@ export function vistaPublica(rec) {
     github_usuario: rec.github_usuario,
     invitacion_estado: rec.invitacion_estado,
     repo_url: rec.copia_repo ? `https://github.com/${rec.copia_repo}` : null,
+    crear_url: linkCrearProyecto(rec.copia_repo),
     invitaciones_url: rec.copia_repo && rec.invitacion_estado === "enviada" ? `https://github.com/${rec.copia_repo}/invitations` : null,
     sesion_url: rec.sesion ? null : c.sesionUrl || null,
     producto: rec.producto || "framework",

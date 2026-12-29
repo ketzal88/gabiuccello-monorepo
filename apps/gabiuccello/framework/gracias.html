@@ -106,7 +106,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
         <span class="n">01</span>
         <h3 id="gh-t">Cargá tu usuario de GitHub</h3>
         <form class="form" id="gh-form" novalidate>
-          <p>Con ese usuario creamos tu copia privada del kit. ¿No tenés? <a href="https://github.com/signup" target="_blank" rel="noopener">Crealo gratis</a> y volvé acá.</p>
+          <p>Con ese usuario te damos acceso al kit. ¿No tenés? <a href="https://github.com/signup" target="_blank" rel="noopener">Crealo gratis</a> y volvé acá.</p>
           <input id="gh" name="github" placeholder="tu-usuario" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="39">
           <input id="em" name="email" type="email" placeholder="tu mail" autocomplete="email" hidden>
           <button class="btn lt" type="submit" id="gh-btn">Darme acceso</button>
@@ -117,8 +117,10 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
       </div>
       <div class="s s2">
         <span class="n">02</span>
-        <h3>Aceptá la invitación</h3>
-        <p>GitHub te manda un mail con la invitación a tu copia. Aceptala desde ahí<span id="inv-link"></span>. Después abrí <b>INSTALACION.md</b> y seguí desde el paso 3.</p>
+        <h3>Creá tu proyecto</h3>
+        <p>GitHub te manda un mail con la invitación al kit. Aceptala desde ahí<span id="inv-link"></span>. Después creá tu proyecto: queda privado y en tu cuenta de GitHub, con todo lo que construyas.</p>
+        <a class="btn" href="#" id="crear" target="_blank" rel="noopener" hidden>Crear mi proyecto</a>
+        <p>En tu proyecto abrí <b>INSTALACION.md</b> y seguí desde el paso 3.</p>
       </div>
       <div class="s s3" id="paso3-sesion" hidden>
         <span class="n">03</span>
@@ -200,14 +202,16 @@ function pintar(d) {
   if (d.email) { $("mail-dest").hidden = false; $("mail-dest").textContent = "Los pasos también te llegan a " + d.email + "."; }
   if (d.invitacion_estado && d.invitacion_estado !== "pendiente") {
     $("gh-form").hidden = true;
-    $("gh-t").textContent = "Tu copia está lista";
+    $("gh-t").textContent = "Tu kit está listo";
     $("gh-msg").textContent = d.invitacion_estado === "enviada"
-      ? "Creamos tu copia y invitamos a " + d.github_usuario + ". Revisá tu mail de GitHub."
-      : "Tu cuenta " + d.github_usuario + " ya tiene acceso a tu copia.";
+      ? "Invitamos a " + d.github_usuario + ". Revisá tu mail de GitHub."
+      : "Tu cuenta " + d.github_usuario + " ya tiene acceso al kit.";
     $("ok-lead").textContent = "Seguí con el paso 2.";
     $("gh").value = d.github_usuario;
     $("reinvitar").hidden = d.invitacion_estado !== "enviada";
   }
+  $("crear").hidden = !d.crear_url;
+  if (d.crear_url) $("crear").href = d.crear_url;
   $("packs").hidden = !d.packs.length;
   $("packs").replaceChildren(...d.packs.map(p => caja("Sumaste", p.nombre, p.repo_url ? "Tu copia está lista. " + p.instalar : "Con el mismo usuario de GitHub creamos también tu copia. " + p.instalar,
     p.repo_url && { texto: p.invitaciones_url ? "Aceptar la invitación" : "Abrir mi copia", href: p.invitaciones_url || p.repo_url, linea: true })));
@@ -221,7 +225,7 @@ function pintar(d) {
     const a = document.createElement("a"); a.className = "lk"; a.href = d.invitaciones_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "este link";
     $("inv-link").textContent = " o desde "; $("inv-link").appendChild(a);
   } else if (d.repo_url) {
-    const a = document.createElement("a"); a.className = "lk"; a.href = d.repo_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "tu copia";
+    const a = document.createElement("a"); a.className = "lk"; a.href = d.repo_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "la copia de entrega";
     $("inv-link").textContent = " o entrá directo a "; $("inv-link").appendChild(a);
   }
 }

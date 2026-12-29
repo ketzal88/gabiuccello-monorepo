@@ -81,7 +81,7 @@ test("No ofrece lo que compró después, aunque sea en otra compra y con el mail
 test("Sin usuario de GitHub: solo el recordatorio, sin ofertas ni reseña", async () => {
   await compra({ github_usuario: null, copia_repo: null });
   const s = await correrHasta(59);
-  assert.deepEqual(s.map(x => x[1]), ["Tu kit todavía no está creado"]);
+  assert.deepEqual(s.map(x => x[1]), ["Todavía no tenés acceso al kit"]);
   assert.doesNotMatch(mock.st.mails[0].text, /USD/);
   limpio();
 });
