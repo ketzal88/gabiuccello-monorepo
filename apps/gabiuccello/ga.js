@@ -1,5 +1,5 @@
 // GA4 de gabiuccello.com. Misma propiedad que libro.gabiuccello.com (apps/7-pasos).
-// Eventos propios: begin_checkout, purchase, generate_lead, agendar, contacto_dm.
+// Eventos propios: begin_checkout, purchase, generate_lead, agendar, contacto_dm, clic_links.
 (function () {
   "use strict";
   var ID = "G-702RSH626P";
@@ -27,9 +27,9 @@
 
   function grupo() {
     var r = ruta.replace(/^\/en(?=\/|$)/, "");
-    var m = /^\/(blog|herramientas|tools|framework|agentes|consultoria|consulting|curso|course|propuestas|materia|taller-ia)(?=[\/.]|$)/.exec(r);
+    var m = /^\/(kit-construi-con-ia|blog|herramientas|tools|framework|agentes|consultoria|consulting|curso|course|propuestas|materia|taller-ia|links)(?=[\/.]|$)/.exec(r);
     if (!m) return "home";
-    return { tools: "herramientas", consulting: "consultoria", course: "curso" }[m[1]] || m[1];
+    return { "kit-construi-con-ia": "framework", tools: "herramientas", consulting: "consultoria", course: "curso" }[m[1]] || m[1];
   }
 
   window.dataLayer = window.dataLayer || [];

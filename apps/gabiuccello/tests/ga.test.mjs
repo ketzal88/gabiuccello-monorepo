@@ -95,3 +95,20 @@ test("GA: todas las páginas cargan ga.js", () => {
     .filter(f => !fs.readFileSync(path.join(RAIZ, f), "utf8").includes('src="/ga.js"'));
   assert.deepEqual(faltan, []);
 });
+
+test("GA: el kit sigue en el grupo framework y la página de links tiene el suyo", () => {
+  const grupo = r => abrir("https://www.gabiuccello.com" + r).config().content_group;
+  assert.equal(grupo("/kit-construi-con-ia/"), "framework");
+  assert.equal(grupo("/framework/gracias.html"), "framework");
+  assert.equal(grupo("/links/"), "links");
+  assert.equal(grupo("/"), "home");
+});
+
+test("Links: /ig, /li y /yt llevan a /links/ con el origen de cada red", () => {
+  const { redirects } = JSON.parse(fs.readFileSync(path.join(RAIZ, "vercel.json"), "utf8"));
+  for (const [corto, red] of [["/ig", "instagram"], ["/li", "linkedin"], ["/yt", "youtube"]]) {
+    const d = new URL(redirects.find(r => r.source === corto).destination, "https://www.gabiuccello.com");
+    assert.equal(d.pathname, "/links/");
+    assert.equal(d.searchParams.get("utm_source"), red);
+  }
+});

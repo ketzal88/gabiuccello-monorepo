@@ -8,6 +8,21 @@
   ],
   "redirects": [
     {
+      "source": "/ig",
+      "destination": "/links/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/li",
+      "destination": "/links/?utm_source=linkedin&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/links/?utm_source=youtube&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
       "source": "/framework",
       "destination": "/kit-construi-con-ia/",
       "permanent": true
