@@ -31,7 +31,7 @@ LD = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": TITULO, "inLanguage": "en", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": GABI, "dateModified": "2026-12-30"},
     {"@type": "Product", "@id": URL + "#product", "name": "Build with AI Kit",
      "description": "A vibe coding kit to build apps, websites, automations and software with AI without knowing how to code. Includes the project on GitHub, a step-by-step installation guide, 10 sample requests, and sales and design skills. You install it yourself.",
-     "url": URL, "image": "https://www.gabiuccello.com/assets/og-en.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"},
+     "url": URL, "image": "https://www.gabiuccello.com/assets/og-kit-en.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"},
      "offers": [{**OFERTA, "price": "50"}, {**OFERTA, "name": "Build with AI Kit + 1-hour 1:1 session", "price": "100"}]},
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gabiuccello.com/en/"},
@@ -74,7 +74,7 @@ LANDING = [
     ('rel="canonical" href="https://www.gabiuccello.com/kit-construi-con-ia/"', f'rel="canonical" href="{URL}"'),
     ('property="og:url" content="https://www.gabiuccello.com/kit-construi-con-ia/"', f'property="og:url" content="{URL}"'),
     ('content="es_AR"', 'content="en_US"'),
-    ("https://www.gabiuccello.com/assets/og.jpg", "https://www.gabiuccello.com/assets/og-en.jpg"),
+    ("https://www.gabiuccello.com/assets/og.jpg", "https://www.gabiuccello.com/assets/og-kit-en.jpg"),
     ("Kit Construí con IA, de Gabi Uccello", "Build with AI Kit, by Gabi Uccello"),
     # portada
     ('class="logo" href="https://gabiuccello.com"', 'class="logo" href="/en/"'),
