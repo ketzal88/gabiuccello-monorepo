@@ -1,0 +1,12 @@
+/* Páginas de regalo (/agentes/google-ads/ y /agentes/tienda/): se suma a gu.css, blog.css y herramientas.css. */
+.regalo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;padding-top:48px;padding-bottom:72px}
+.regalo h1{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.035em}
+.regalo img{width:100%;height:auto;border-radius:var(--r-lg);border:1px solid var(--line)}
+.regalo .caja{background:var(--dk);color:#F2F4F7;border-radius:var(--r-lg);padding:26px;margin-top:28px}
+.regalo label{font-weight:600;font-size:18px}
+.regalo .hp{position:absolute;left:-9999px}
+.regalo .estado{font-size:15px;margin-top:12px}
+.regalo .estado:empty,.regalo [hidden]{display:none}
+.regalo .nota{font-size:15px;color:var(--mute);margin-top:18px;max-width:54ch}
+@media (max-width:900px){.regalo{grid-template-columns:1fr;gap:32px;padding-top:28px}.regalo img{max-width:460px}}
+@media (max-width:640px){.regalo .caja{padding:20px}.regalo .btn{width:100%}}

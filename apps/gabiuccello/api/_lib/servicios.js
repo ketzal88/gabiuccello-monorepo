@@ -2,7 +2,7 @@
 // para poder probar contra servicios simulados.
 import crypto from "node:crypto";
 import Stripe from "stripe";
-import { cfg } from "./config.js";
+import { cfg, log } from "./config.js";
 
 async function pedir(url, opts = {}) {
   const r = await fetch(url, opts);
@@ -188,8 +188,20 @@ export async function crearContacto(email) {
     headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  if (r.status === 409 || r.status === 422) log("contacto_no_creado", r.status, r.body?.name || "");
   if (r.ok || r.status === 409 || r.status === 422) return true;
   throw new Error(`resend contacto ${r.status}`);
+}
+
+// Guarda de qué página vino el mail en la propiedad "origen" (creada a mano en Resend > Audience > Properties).
+export async function marcarOrigen(email, origen) {
+  const c = cfg().resend;
+  const r = await pedir(`${c.api}/contacts/${encodeURIComponent(email)}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ properties: { origen } }),
+  });
+  if (!r.ok) throw new Error(`resend origen ${r.status}`);
 }
 
 export async function cancelarMail(id) {

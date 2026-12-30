@@ -45,6 +45,18 @@ test("suscribir: con RESEND_SEGMENT_ID manda el segmento", async () => {
   assert.deepEqual(mock.st.contactos[0].segments, [{ id: "seg_123" }]);
 });
 
+test("suscribir: guarda el origen, también si el contacto ya existía, y si eso falla el alta vale", async () => {
+  await post({ email: "origen@ejemplo.test", herramienta: "linkedin-tienda" });
+  assert.deepEqual(mock.st.contactos[0].properties, { origen: "linkedin-tienda" });
+  await post({ email: "origen@ejemplo.test", herramienta: "linkedin-google-ads" });
+  assert.deepEqual(mock.st.contactos[0].properties, { origen: "linkedin-google-ads" });
+  mock.st.fallarOrigen = 422;
+  const r = await post({ email: "sin-origen@ejemplo.test", herramienta: "linkedin-tienda" });
+  mock.st.fallarOrigen = 0;
+  assert.equal(r.status, 200);
+  assert.equal(mock.st.contactos.length, 2);
+});
+
 test("suscribir: honeypot lleno responde ok y no guarda", async () => {
   const r = await post({ email: "bot@ejemplo.test", website: "http://spam.test", herramienta: "generador-de-qr" });
   assert.equal(r.status, 200);

@@ -118,6 +118,12 @@ export async function iniciarMock() {
       st.contactos.push(b);
       return json(res, 201, { object: "contact", id: `contacto-${++n}` });
     }
+    if ((m = p.match(/^\/resend\/contacts\/([^/]+)$/)) && req.method === "PATCH") {
+      const c = st.contactos.find(x => x.email === decodeURIComponent(m[1]));
+      if (!c || st.fallarOrigen) return json(res, st.fallarOrigen || 404, { message: "error" });
+      Object.assign(c, JSON.parse(body));
+      return json(res, 200, { object: "contact" });
+    }
     if ((m = p.match(/^\/resend\/emails\/([^/]+)\/cancel$/)) && req.method === "POST") {
       const mail = st.mails.find(x => x.id === m[1]);
       if (!mail || !mail.scheduled_at) return json(res, 422, {});

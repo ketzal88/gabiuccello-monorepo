@@ -251,7 +251,7 @@
     });
   }
 
-  window.GU = { copiar: copiar, qr: qr, descargar: descargar, en: EN, acceso: acceso, liberado: liberado };
+  window.GU = { copiar: copiar, qr: qr, descargar: descargar, en: EN, acceso: acceso, liberado: liberado, liberar: liberar };
   document.querySelectorAll(".tool").forEach(iniciarTool);
   document.querySelectorAll(".ia[data-herramienta]").forEach(iniciarIA);
 })();

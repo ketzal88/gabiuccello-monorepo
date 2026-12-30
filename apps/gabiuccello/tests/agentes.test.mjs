@@ -60,3 +60,16 @@ test("mail de la primera vez: agentes y herramientas pasan por GU.acceso y ningu
     assert.doesNotMatch(await fs.readFile(path.join(SITIO, p), "utf8"), /sin registro|sin dejar (el|tu) mail|no sign-up|without signing up/i, p);
   }
 });
+
+test("regalos de LinkedIn: formulario, PDF, imagen y fuera de buscadores", async () => {
+  const mapa = await fs.readFile(path.join(SITIO, "sitemap.xml"), "utf8");
+  for (const [slug, archivo] of [["google-ads", "google-ads-8-agentes"], ["tienda", "tienda-8-agentes"]]) {
+    const h = await fs.readFile(path.join(SITIO, "agentes", slug, "index.html"), "utf8");
+    const pdf = `/agentes/${slug}/${archivo}.pdf`;
+    assert.ok(h.includes(`data-regalo="linkedin-${slug}" data-pdf="${pdf}"`), slug);
+    assert.ok(h.includes('content="noindex, follow"') && h.includes("Te sumo a mi lista de correo"), slug);
+    assert.equal((await fs.readFile(path.join(SITIO, pdf))).subarray(0, 5).toString(), "%PDF-");
+    await fs.access(path.join(SITIO, "agentes", slug, `${archivo}.jpg`));
+    assert.ok(!mapa.includes(`/agentes/${slug}/`), slug);
+  }
+});
