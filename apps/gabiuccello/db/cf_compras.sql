@@ -24,6 +24,7 @@ alter table public.cf_compras add column if not exists copia_repo text; -- por s
 alter table public.cf_compras add column if not exists sesion boolean not null default false; -- oferta 2026-12-21
 alter table public.cf_compras add column if not exists producto text not null default 'framework'; -- 'framework' o 'pack' (pack suelto), 2026-12-21
 alter table public.cf_compras add column if not exists packs jsonb not null default '[]'::jsonb;  -- packs sumados al framework: ["marketing"]
+alter table public.cf_compras add column if not exists idioma text;  -- 'en' = compró el kit en inglés, 2026-12-30
 alter table public.cf_compras add column if not exists pack_repo text;                            -- "<owner>/pack-marketing-<usuario>"
 alter table public.cf_compras add column if not exists pack_invitacion_estado text;
 alter table public.cf_compras add column if not exists packs_entrega jsonb not null default '{}'::jsonb;  -- { video: { repo, estado } }, 2026-12-28

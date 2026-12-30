@@ -2,7 +2,7 @@
 {
   "slug": "what-is-vibe-coding",
   "par": "que-es-vibe-coding",
-  "fecha": "2026-12-21",
+  "fecha": "2026-12-21", "modificado": "2026-12-30", "banner": "pedidos",
   "orden": 1,
   "minutos": 6,
   "tema": "Building with AI",
@@ -24,7 +24,7 @@
     ["Is it good for real projects or only for experiments?", "Karpathy was talking about throwaway weekend projects. I use it for software people use every day, like this website, the app for my book and my agency's internal system, but with rules for testing, for keys and for remembering past mistakes."],
     ["Which tool should I use?", "I use Claude Code from the Claude desktop app, which requires a paid plan. You can do the same with ChatGPT through Codex, and both the requests and the rules carry over."]
   ],
-  "cta": {"titulo": "Want to try vibe coding with rules?", "texto": "Bring the idea you want to build to a 60-minute 1:1 session and I'll show you how I would start it with Claude, rules included.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-vibe-coding"}
+  "cta": {"titulo": "Start vibe coding with the rules already set up", "texto": "The Build with AI Kit is the project I use to build with Claude: rules, checks and a memory of past mistakes, with a step-by-step guide. USD 50, one-time payment.", "boton": "See the kit", "url": "/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=what-is-vibe-coding", "segundo": {"boton": "Or book a 1:1 consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-vibe-coding"}}
 }
 ---
 ## What vibe coding is, in one definition
@@ -90,7 +90,7 @@ I worked as a senior JavaScript developer before founding Worker, a digital mark
 
 With those rules in place, Claude also stops when something doesn't add up. While it was loading promotions for an online store, it warned me, without my asking, that two discounts were stacking: up to 32% off in the worst case. We caught it before launch instead of finding out with the first sale.
 
-Those rules are the core of how I build the agency's own systems, like Worker Brain. If you want to do it yourself, the full step by step is in [how to build an app with AI without coding](/en/blog/build-an-app-with-ai/), and in [Claude Code for marketing](/en/blog/claude-code-for-marketing/) I explain how I run Worker with the same setup.
+Those rules are the core of how I build the agency's own systems, like Worker Brain. They come ready to use in the [Build with AI Kit](/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=what-is-vibe-coding&utm_content=mention). If you want to do it yourself, the full step by step is in [how to build an app with AI without coding](/en/blog/build-an-app-with-ai/), and in [Claude Code for marketing](/en/blog/claude-code-for-marketing/) I explain how I run Worker with the same setup.
 
 ## What you need to start vibe coding
 

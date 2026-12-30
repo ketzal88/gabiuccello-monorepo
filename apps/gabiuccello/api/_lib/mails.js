@@ -3,10 +3,11 @@
 import crypto from "node:crypto";
 import { cfg } from "./config.js";
 import { EXTRAS, PACKS, activos } from "./catalogo.js";
+import { plantillasEn } from "./mails-en.js";
 import { packsDe, entregasDe, linkCrearProyecto } from "./flujo.js";
 
 export function linkGracias(rec) {
-  const g = rec.producto === "pack" ? `${cfg().sitio}/framework/pack.html` : cfg().gracias;
+  const g = rec.producto === "pack" ? `${cfg().sitio}/framework/pack.html` : rec.idioma === "en" ? cfg().graciasEn : cfg().gracias;
   return rec.medio === "stripe"
     ? `${g}?session_id=${encodeURIComponent(rec.pago_id)}`
     : `${g}?payment_id=${encodeURIComponent(rec.pago_id)}&external_reference=${encodeURIComponent(rec.referencia)}`;
@@ -29,12 +30,27 @@ const firmaSesion = (id, v) => crypto.createHmac("sha256", cfg().cronSecret).upd
 export function ofertaSesionCliente(rec, ahora = Date.now()) {
   const dia = new Date(ahora + 7 * 86400e3 - 3 * 3600e3).toISOString().slice(0, 10);
   const vence = Date.parse(`${dia}T23:59:59-03:00`);
-  return { vence, fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/sesion-cliente?c=${encodeURIComponent(rec.id)}&v=${vence}&f=${firmaSesion(rec.id, vence)}` };
+  const fechaEn = new Date(`${dia}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+  return { vence, fechaEn, fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/sesion-cliente?c=${encodeURIComponent(rec.id)}&v=${vence}&f=${firmaSesion(rec.id, vence)}` };
 }
 export function firmaSesionValida(id, v, f) {
   if (!cfg().cronSecret || !id || !/^\d{13}$/.test(v || "")) return false;
   const a = Buffer.from(firmaSesion(id, v)), b = Buffer.from(String(f || ""));
   return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// Compra del kit en inglés: mismos momentos, otros textos (mails-en.js) y sin packs.
+function mailsEn(rec) {
+  const c = cfg();
+  return plantillasEn(rec, {
+    link: linkGracias(rec),
+    crear: linkCrearProyecto(rec.copia_repo, "en"),
+    agenda: rec.sesion ? c.agendaUrl || "" : "",
+    baja: c.cronSecret ? linkBaja(rec) : "",
+    oferta: c.cronSecret && !rec.sesion ? ofertaSesionCliente(rec, rec.ahora) : null,
+    sesionUrl: c.sesionUrlEn,
+    usdSesion: EXTRAS.sesion.usd,
+  });
 }
 
 export function plantillas(rec) {
@@ -233,7 +249,7 @@ const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&
 const conLinks = s => esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:)]/g, u => `<a href="${u}">${u}</a>`);
 
 export function armarMail(tipo, rec) {
-  const p = plantillas(rec)[tipo];
+  const p = (rec.idioma === "en" ? mailsEn(rec) : plantillas(rec))[tipo];
   const parrafos = p.text.filter(Boolean);
   return {
     subject: p.subject,

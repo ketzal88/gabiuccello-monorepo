@@ -2,7 +2,7 @@
 {
   "slug": "tienda-online-con-claude",
   "par": "online-store-with-ai",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-22", "modificado": "2026-12-30", "banner": "lati",
   "orden": 1,
   "minutos": 8,
   "tema": "Serie 0 a 100",
@@ -83,4 +83,4 @@ O sea que se trabó cuando hacía falta una identidad legal o cuando la platafor
 
 ## Qué sigue
 
-La serie sigue en vivo desde la apertura, con el contador de órdenes en cada video, en [Instagram](https://www.instagram.com/gabiuccello/) y [YouTube](https://www.youtube.com/@gabiuccello). Si te interesa el lado técnico, el proceso paso a paso está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). El sistema que corre por detrás es el mismo que uso en Worker, la agencia que fundé, y lo explico en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/).
+La serie sigue en vivo desde la apertura, con el contador de órdenes en cada video, en [Instagram](https://www.instagram.com/gabiuccello/) y [YouTube](https://www.youtube.com/@gabiuccello). Si te interesa el lado técnico, el proceso paso a paso está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Las reglas y los controles con los que construyo están en el [Kit Construí con IA](/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=tienda-online-con-claude&utm_content=mencion). El sistema que corre por detrás es el mismo que uso en Worker, la agencia que fundé, y lo explico en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/).

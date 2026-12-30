@@ -100,6 +100,8 @@ test("GA: el kit sigue en el grupo framework y la página de links tiene el suyo
   const grupo = r => abrir("https://www.gabiuccello.com" + r).config().content_group;
   assert.equal(grupo("/kit-construi-con-ia/"), "framework");
   assert.equal(grupo("/framework/gracias.html"), "framework");
+  assert.equal(grupo("/en/kit/"), "framework");
+  assert.equal(grupo("/framework/thanks.html"), "framework");
   assert.equal(grupo("/links/"), "links");
   assert.equal(grupo("/"), "home");
 });

@@ -26,7 +26,7 @@ BASE = "https://www.gabiuccello.com"
 PAGINAS_FIJAS = [  # (url, lastmod, url en inglés o None) del sitemap que no son del blog
     ("/", "2026-12-23", "/en/"),
     ("/consultoria.html", "2026-12-23", "/en/consulting/"),
-    ("/kit-construi-con-ia/", "2026-12-29", None),
+    ("/kit-construi-con-ia/", "2026-12-30", "/en/kit/"),
     ("/herramientas/", "2026-12-23", "/en/tools/"),
     ("/herramientas/generador-de-utm/", "2026-12-23", "/en/tools/utm-builder/"),
     ("/herramientas/link-de-whatsapp/", "2026-12-23", "/en/tools/whatsapp-link-generator/"),
@@ -89,9 +89,9 @@ IDIOMAS = {
         "bio": ('Founder of <a href="https://worker.ar" target="_blank" rel="noopener">Worker</a>, a digital marketing '
                 'agency for ecommerce brands in Argentina. 17 years in digital marketing; I also worked as a senior JavaScript '
                 f'developer and now build the agency\'s software with Claude. <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>'),
-        "links": '<a href="/en/consulting/">Consulting</a>',
+        "links": '<a href="/en/consulting/">Consulting</a>\n        <a href="/en/kit/">Build with AI Kit</a>',
         "despues_blog": '\n        <a href="/en/tools/">Free tools</a>',
-        "boton": '<a class="btn sm" href="/en/consulting/">Book a session</a>',
+        "boton": '<a class="btn sm" href="/en/kit/">Get the kit</a>',
         "copy": "© 2026 Gabi Uccello. All rights reserved.",
         "indice_title": "Gabi Uccello's Blog: AI, marketing and building without code",
         "indice_desc": ("How I use Claude to build software, run a digital marketing agency and launch an online store. "
@@ -102,6 +102,48 @@ IDIOMAS = {
         "feed_desc": "AI, marketing and building without code.", "tz": "-03:00",
     },
 }
+
+
+# Banner del kit entre el texto: sale en todos los artículos, antes del H2 del medio.
+# "banner" en el frontmatter elige la captura; sin eso va "brain". Son capturas reales de lo construido.
+KIT = {
+    "es": {"url": "/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign={slug}&utm_content=banner",
+           "kicker": "Kit de vibe coding", "nombre": "Kit Construí con IA", "precio": "USD 50", "pago": "pago único",
+           "boton": "Quiero el kit", "vos": "El pedido", "listo": "Hecho con IA, en uso todos los días",
+           "texto": "Le escribís a Claude o ChatGPT lo que querés y ellos lo construyen. El kit trae las reglas, los controles y la guía para que funcione.",
+           "shots": {
+               "brain": ("Hacé el sistema que tu trabajo necesita, sin programar.", "Un panel que junte Meta, Google, la tienda y el mail de cada cliente, y que me avise cuando algo se sale de lo normal.", "Captura del Worker Brain, con los números ocultos"),
+               "pedidos": ("Construí tu propia app sin saber programar.", "Una carta con QR que mande el pedido por WhatsApp y lo imprima en la cocina.", "Captura de hace-tu-pedido.site"),
+               "lati": ("Hacé una web que venda, sin escribir código.", "Rediseñá la web para que Google y las IA la encuentren, y que cada página termine en una reserva.", "Captura de latitravel.com")}},
+    "en": {"url": "/en/kit/?utm_source=blog&utm_medium=article&utm_campaign={slug}&utm_content=banner",
+           "kicker": "Vibe coding kit", "nombre": "Build with AI Kit", "precio": "USD 50", "pago": "one-time",
+           "boton": "Get the kit", "vos": "The request", "listo": "Made with AI, used every day",
+           "texto": "You tell Claude or ChatGPT what you want and they build it. The kit brings the rules, the checks and the guide to make it work.",
+           "shots": {
+               "brain": ("Build the system your work needs, without coding.", "A dashboard that brings together Meta, Google, the store and the email of each client, and alerts me when something looks off.", "Screenshot of Worker Brain, with the numbers hidden"),
+               "pedidos": ("Build your own app without knowing how to code.", "A QR menu that sends the order over WhatsApp and prints it in the kitchen.", "Screenshot of hace-tu-pedido.site"),
+               "lati": ("Make a website that sells, without writing code.", "Redesign the site so Google and AI assistants can find it, and make every page lead to a booking.", "Screenshot of latitravel.com")}},
+}
+
+
+def banner_kit(a):
+    K, shot = KIT[a["L"]], a.get("banner", "brain")
+    titulo, pedido, alt = K["shots"][shot]
+    url = html.escape(K["url"].format(slug=a["slug"]))
+    return f"""<aside class="kitb" aria-label="{K['nombre']}">
+  <div class="kitb-t"><span class="kitb-k">{K['kicker']}</span><p class="kitb-h">{titulo}</p><p>{K['texto']}</p>
+    <div class="kitb-c"><a class="btn" href="{url}">{K['boton']} <span class="arr">→</span></a><span class="kitb-p"><b>{K['precio']}</b> {K['pago']}</span></div></div>
+  <div class="kitb-v"><p class="kitb-m"><small>{K['vos']}</small>{pedido}</p>
+    <a class="kitb-w" href="{url}" tabindex="-1"><img src="/kit-construi-con-ia/shots/{shot}.jpg" alt="{alt}" width="1280" height="800" loading="lazy"></a>
+    <p class="kitb-ok"><b>✓</b> {K['listo']}</p></div>
+</aside>
+"""
+
+
+def con_banner(cuerpo, a):
+    cortes = [m.start() for m in re.finditer(r"<h2", cuerpo)]
+    i = cortes[max(1, len(cortes) // 2)] if len(cortes) > 1 else len(cuerpo)
+    return cuerpo[:i] + banner_kit(a) + cuerpo[i:]
 
 
 def persona(L):
@@ -260,6 +302,9 @@ def pagina_articulo(a, todos, por_slug):
         return m.group(0) if (L, m.group(3)) in por_slug else m.group(4)
     cuerpo = re.sub(r'<a href="((?:https://www\.gabiuccello\.com)?(/en)?/blog/([a-z0-9-]+)/)"[^>]*>(.*?)</a>',
                     sin_futuro, cuerpo)
+    cuerpo = con_banner(cuerpo, a)
+    seg = a["cta"].get("segundo")
+    segundo = f' <a class="cta-2" href="{seg["url"]}">{html.escape(seg["boton"])}</a>' if seg else ""
     corto = "".join(f"<li>{html.escape(x)}</li>" for x in a["corto"])
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>"
                   for q, r in a["faq"])
@@ -303,7 +348,7 @@ def pagina_articulo(a, todos, por_slug):
   <h2>{T['faq']}</h2>
   <div class="faq">{faq}</div>
   <div class="autor"><img src="/assets/gabi.jpg" alt="Gabi Uccello" width="64" height="64"><div><b>Gabi Uccello</b><p>{T['bio']}</p></div></div>
-  <div class="cta-post"><h3>{html.escape(a["cta"]["titulo"])}</h3><p>{html.escape(a["cta"]["texto"])}</p><a class="btn" href="{a["cta"]["url"]}"{' target="_blank" rel="noopener"' if a["cta"]["url"].startswith("http") else ""}>{html.escape(a["cta"]["boton"])} <span class="arr">→</span></a></div>
+  <div class="cta-post"><h3>{html.escape(a["cta"]["titulo"])}</h3><p>{html.escape(a["cta"]["texto"])}</p><a class="btn" href="{a["cta"]["url"]}"{' target="_blank" rel="noopener"' if a["cta"]["url"].startswith("http") else ""}>{html.escape(a["cta"]["boton"])} <span class="arr">→</span></a>{segundo}</div>
 </article>
 
 <section class="related" style="padding-top:0">

@@ -24,7 +24,7 @@
     ["What's the difference between Claude Code and the Claude chat?", "The chat answers with what you paste into it. Claude Code works on your project's files, runs commands and tests what it builds, and at the start of every session it reads your standing instructions from a CLAUDE.md file."],
     ["Is it only for developers?", "No, you write your requests in plain language. I use it to build software, but also to run a marketing agency, where it helps with reports, drafts and checks on the ad accounts."]
   ],
-  "cta": {"titulo": "Starting out with Claude Code?", "texto": "Tell me what you want to build and in a 60-minute 1:1 session we'll set up how you're going to use Claude Code for it. You leave with the first steps in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-claude-code"}
+  "cta": {"titulo": "Start using Claude Code with everything set up", "texto": "The Build with AI Kit is a project with the rules, the checks and the guide I use to build with Claude, even if you've never coded. USD 50, one-time payment.", "boton": "See the kit", "url": "/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=what-is-claude-code", "segundo": {"boton": "Or book a 1:1 consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=what-is-claude-code"}}
 }
 ---
 ## What is Claude Code

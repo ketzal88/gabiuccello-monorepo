@@ -20,7 +20,8 @@ export function esHabil(ms) {
   return ![0, 6].includes(ar.getUTCDay()) && !FERIADOS.has(ar.toISOString().slice(0, 10));
 }
 
-export const packsQueFaltan = p => PACKS.filter(id => activos().includes(id) && !p.packs.includes(id));
+// Los packs están en español: a quien compró el kit en inglés no se le ofrecen.
+export const packsQueFaltan = p => (p.idioma === "en" ? [] : PACKS).filter(id => activos().includes(id) && !p.packs.includes(id));
 
 // Sin usuario de GitHub no hay kit instalado: ahí solo corresponde el recordatorio, ni ofertas ni reseña.
 const PASOS = [

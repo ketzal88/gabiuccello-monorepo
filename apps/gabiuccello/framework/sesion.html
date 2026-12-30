@@ -90,6 +90,7 @@ function sinPago(motivo) {
     const r = await fetch("/api/pago?" + new URLSearchParams({ tipo: "sesion", session_id: sid }));
     const d = await r.json();
     if (!d.pagado) return sinPago(d.motivo);
+    if (d.idioma === "en") return location.replace("/framework/session.html" + location.search);
     $("cargando").hidden = true; $("ok").hidden = false;
     window.guCompra?.(sid, d);
     if (d.agenda) $("agenda").href = d.agenda;

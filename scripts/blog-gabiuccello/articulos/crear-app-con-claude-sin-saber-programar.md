@@ -2,7 +2,7 @@
 {
   "slug": "crear-app-con-claude-sin-saber-programar",
   "par": "build-an-app-with-ai",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-22", "modificado": "2026-12-30", "banner": "pedidos",
   "orden": 3,
   "minutos": 7,
   "tema": "Construir con IA",
@@ -80,6 +80,8 @@ Los problemas que me encuentro son casi siempre los mismos tres, y ninguno me pi
 | Repite errores | Arregla algo y a la semana lo vuelve a romper | Cada error corregido queda anotado en una memoria que lee antes de trabajar |
 
 Con reglas así, Claude también avisa cuando algo no cierra. Mientras cargaba las promos de una tienda, me marcó por su cuenta que el descuento por transferencia se sumaba al descuento por cantidad, y que en el peor caso eran hasta 32% menos. Gracias a ese aviso corrimos los números de todo el catálogo antes de abrir, en vez de enterarnos con la primera venta.
+
+Podés escribir esas reglas vos o arrancar con las mías: vienen armadas en el [Kit Construí con IA](/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=crear-app-con-claude&utm_content=mencion), junto con los controles y la memoria de errores.
 
 ## Qué podés construir
 

@@ -41,7 +41,7 @@ export async function iniciarMock() {
       st.sesiones.set(id, {
         id, object: "checkout.session", status: "open", payment_status: "unpaid", payment_link: null, currency: "usd",
         amount_total: montos.reduce((a, b) => a + b, 0), created: Math.floor(Date.now() / 1000), customer_details: null,
-        metadata: { cf: f["metadata[cf]"], producto: f["metadata[producto]"], extras: f["metadata[extras]"] },
+        metadata: { cf: f["metadata[cf]"], producto: f["metadata[producto]"], extras: f["metadata[extras]"], ...(f["metadata[lang]"] ? { lang: f["metadata[lang]"] } : {}) },
       });
       return json(res, 200, { id, url: `https://checkout.stripe.com/c/pay/${id}` });
     }

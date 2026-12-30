@@ -143,7 +143,7 @@
       ]
     },
     {
-      "source": "/framework/gracias(.*)",
+      "source": "/framework/(gracias|thanks)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "source": "/framework/sesion(.*)",
+      "source": "/framework/(sesion|session)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

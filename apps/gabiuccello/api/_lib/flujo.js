@@ -36,7 +36,7 @@ export const packsDe = rec => (rec.packs?.length ? rec.packs : rec.producto === 
 function compraDelCheckout(s) {
   if (s.payment_link || s.metadata?.cf !== "1" || s.metadata.producto === "sesion") return null;
   const extras = leerExtras(s.metadata.extras);
-  return { producto: s.metadata.producto === "pack" ? "pack" : "framework", sesion: extras.includes("sesion"), packs: extras.filter(esPack), detallada: true };
+  return { producto: s.metadata.producto === "pack" ? "pack" : "framework", sesion: extras.includes("sesion"), packs: extras.filter(esPack), detallada: true, ...(s.metadata.lang === "en" ? { idioma: "en" } : {}) };
 }
 
 function compraPorLink(s) {
@@ -56,7 +56,7 @@ export async function registrarSesionSuelta(s) {
   if (!(s.payment_link || esSesionCliente(s)) || !esSesionSuelta(s) || s.status !== "complete" || s.payment_status !== "paid") return null;
   return registrar({
     id: `stripe:${s.id}`, medio: "stripe", pago_id: s.id, referencia: null, monto: s.amount_total / 100, moneda: s.currency.toUpperCase(),
-    comprado_en: new Date(s.created * 1000).toISOString(), producto: "sesion", sesion: true, packs: [], email: s.customer_details?.email || null, detallada: true,
+    comprado_en: new Date(s.created * 1000).toISOString(), producto: "sesion", sesion: true, packs: [], email: s.customer_details?.email || null, detallada: true, ...(s.metadata?.lang === "en" ? { idioma: "en" } : {}),
   });
 }
 
@@ -196,7 +196,7 @@ export async function resolverCompra({ session_id, payment_id, external_referenc
 }
 
 // ---------- entrega ----------
-export const nombreCopia = login => `${cfg().github.prefijo}-${login.toLowerCase()}`;
+export const nombreCopia = (login, idioma) => `${idioma === "en" ? cfg().github.prefijoEn : cfg().github.prefijo}-${login.toLowerCase()}`;
 export const nombreCopiaPack = (id, login) => `${EXTRAS[id].prefijo()}-${login.toLowerCase()}`;
 
 // Copias de packs ya entregadas: { marketing: { repo, estado } }. pack_repo es de los registros anteriores a los varios packs.
@@ -217,10 +217,10 @@ async function asegurarCopia(nombre, plantilla, descripcion) {
 }
 
 // Página de GitHub que crea el proyecto del comprador en SU cuenta, a partir de la copia de entrega.
-export function linkCrearProyecto(fullName) {
+export function linkCrearProyecto(fullName, idioma) {
   const [dueno, repo] = String(fullName || "").split("/");
   if (!repo) return null;
-  return `https://github.com/new?template_owner=${encodeURIComponent(dueno)}&template_name=${encodeURIComponent(repo)}&owner=@me&name=mi-proyecto&visibility=private`;
+  return `https://github.com/new?template_owner=${encodeURIComponent(dueno)}&template_name=${encodeURIComponent(repo)}&owner=@me&name=${idioma === "en" ? "my-project" : "mi-proyecto"}&visibility=private`;
 }
 
 // Crea o reusa la copia e invita (solo lectura). Devuelve { repo, estado } o { error }.
@@ -248,9 +248,9 @@ export async function cargarGithub(rec, loginPedido) {
   if (!u || u.type !== "User") return { error: "usuario_no_existe" };
 
   const g = cfg().github;
-  const suelto = rec.producto === "pack";
+  const suelto = rec.producto === "pack", en = rec.idioma === "en";
   if (!suelto) {
-    const fw = await entregar(rec, u.login, nombreCopia(u.login), g.plantilla, "Kit Construí con IA", "github", true);
+    const fw = await entregar(rec, u.login, nombreCopia(u.login, rec.idioma), en ? g.plantillaEn : g.plantilla, en ? "Build with AI Kit" : "Kit Construí con IA", "github", true);
     if (fw.error) return fw;
     rec = await store().patch(rec.id, { github_usuario: u.login, copia_repo: fw.repo.full_name, invitacion_estado: fw.estado, invitacion_en: new Date().toISOString() });
   }
@@ -300,17 +300,17 @@ export function vistaPublica(rec) {
     github_usuario: rec.github_usuario,
     invitacion_estado: rec.invitacion_estado,
     repo_url: rec.copia_repo ? `https://github.com/${rec.copia_repo}` : null,
-    crear_url: linkCrearProyecto(rec.copia_repo),
+    crear_url: linkCrearProyecto(rec.copia_repo, rec.idioma),
     invitaciones_url: rec.copia_repo && rec.invitacion_estado === "enviada" ? `https://github.com/${rec.copia_repo}/invitations` : null,
-    sesion_url: rec.sesion ? null : c.sesionUrl || null,
+    sesion_url: rec.sesion ? null : (rec.idioma === "en" ? c.sesionUrlEn : c.sesionUrl) || null,
     producto: rec.producto || "framework",
     packs: packs.map(id => ({
       id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle, instalar: EXTRAS[id].instalar, listo: EXTRAS[id].listo,
       repo_url: entregas[id] ? `https://github.com/${entregas[id].repo}` : null, invitaciones_url: invitaciones(id),
     })),
     // Packs que le faltan: se compran sueltos por /api/checkout. pack_url es el link fijo de Marketing, por si la API falla.
-    ofertas: PACKS.filter(id => activos().includes(id) && !packs.includes(id)).map(id => ({ id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle })),
-    pack_url: packs.includes("marketing") ? null : c.packUrl || null,
+    ofertas: PACKS.filter(id => rec.idioma !== "en" && activos().includes(id) && !packs.includes(id)).map(id => ({ id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle })),
+    pack_url: rec.idioma === "en" || packs.includes("marketing") ? null : c.packUrl || null,
   };
 }
 
@@ -321,5 +321,5 @@ export async function resolverSesionSuelta(session_id) {
   if (!s) return { estado: "no_encontrado" };
   if (!esSesionSuelta(s)) return { estado: "no_encontrado" };
   if (s.status !== "complete" || s.payment_status !== "paid") return { estado: s.status === "complete" ? "pendiente" : "no_pagado" };
-  return { estado: "pagado", agenda: cfg().agendaUrl || null, valor: s.amount_total / 100, moneda: s.currency.toUpperCase() };
+  return { estado: "pagado", agenda: cfg().agendaUrl || null, valor: s.amount_total / 100, moneda: s.currency.toUpperCase(), ...(s.client_reference_id === "en" || s.metadata?.lang === "en" ? { idioma: "en" } : {}) };
 }

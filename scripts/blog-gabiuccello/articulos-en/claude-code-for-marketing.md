@@ -2,7 +2,7 @@
 {
   "slug": "claude-code-for-marketing",
   "par": "claude-code-agencia-de-marketing",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-22", "modificado": "2026-12-30",
   "orden": 2,
   "minutos": 8,
   "tema": "AI in the agency",
@@ -24,7 +24,7 @@
     ["Does it work if I can't code?", "Yes, you can set up everything I describe here with plain-language requests. Knowing how to code helps you understand what happens behind the scenes, but the rules that matter most, like not making up metrics or asking before spending money, are written in plain language."],
     ["Does it replace the agency team?", "No. There are 5 of us at Worker. Claude takes the repetitive part, like finding data, drafting, counting characters and logging what was done, and the team decides what to recommend to each client."]
   ],
-  "cta": {"titulo": "Want to set up something like this in your business?", "texto": "Tell me what your team does today and, in a 60-minute 1:1 session, we'll work out which processes to move to Claude first.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-code-for-marketing"}
+  "cta": {"titulo": "Build your own system with Claude", "texto": "The Build with AI Kit gives you a project with the rules, the checks and the memory of mistakes already set up, plus sales and design skills. USD 50, one-time payment.", "boton": "See the kit", "url": "/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=claude-code-for-marketing", "segundo": {"boton": "Or book a 1:1 consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=claude-code-for-marketing"}}
 }
 ---
 ## Why I use Claude Code for marketing instead of the chat
@@ -72,4 +72,4 @@ Claude doesn't spend money. Changing a budget or turning on a campaign needs my 
 
 We also keep the personal data of our clients' customers (names, phone numbers, emails) out of the notes and the replies.
 
-I build software without writing code using this same system, and I explain how in [how to build an app with AI without coding](/en/blog/build-an-app-with-ai/). The rest of the processes are on [the blog](/en/blog/).
+I build software without writing code using this same system, and I explain how in [how to build an app with AI without coding](/en/blog/build-an-app-with-ai/). Its rules and checks come ready to use in the [Build with AI Kit](/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=claude-code-for-marketing&utm_content=mention). The rest of the processes are on [the blog](/en/blog/).

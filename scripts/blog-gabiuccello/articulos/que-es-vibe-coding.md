@@ -2,7 +2,7 @@
 {
   "slug": "que-es-vibe-coding",
   "par": "what-is-vibe-coding",
-  "fecha": "2026-12-21",
+  "fecha": "2026-12-21", "modificado": "2026-12-30", "banner": "pedidos",
   "orden": 1,
   "minutos": 6,
   "tema": "Construir con IA",
@@ -95,7 +95,7 @@ Antes de fundar Worker fui programador senior en JavaScript, y aun así no revis
 
 Con las reglas puestas, Claude también frena cuando algo no cierra. Cargando las promociones de una tienda me marcó, sin que se lo pidiera, que dos descuentos se sumaban y que en el peor caso daban hasta 32% menos. Lo vimos antes de abrir y no con la primera venta.
 
-Esas tres reglas son la base del Kit Construí con IA, el sistema que uso para construir los proyectos de la agencia, como Worker Brain. Si querés el paso a paso para arrancar, está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Y si te interesa más cómo lo uso para operar Worker, lo cuento en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/).
+Esas tres reglas son la base del [Kit Construí con IA](/kit-construi-con-ia/?utm_source=blog&utm_medium=articulo&utm_campaign=que-es-vibe-coding&utm_content=mencion), el sistema que uso para construir los proyectos de la agencia, como Worker Brain. Si querés el paso a paso para arrancar, está en [cómo crear una app con IA sin saber programar](/blog/crear-app-con-claude-sin-saber-programar/). Y si te interesa más cómo lo uso para operar Worker, lo cuento en [cómo uso Claude Code para manejar una agencia de marketing](/blog/claude-code-agencia-de-marketing/).
 
 ## Qué necesitás para empezar con vibe coding
 

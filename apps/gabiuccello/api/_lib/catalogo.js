@@ -3,12 +3,12 @@
 // kit-construi-con-ia/index.html (un test controla que coincidan).
 const e = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 
-export const KIT = { id: "code-framework", nombre: "Kit Construí con IA", usd: 50, productoStripe: "prod_Vq8eldTB8zGiwA" };
+export const KIT = { id: "code-framework", nombre: "Kit Construí con IA", nombreEn: "Build with AI Kit", usd: 50, productoStripe: "prod_Vq8eldTB8zGiwA" };
 
 // El código CLIENTE30 de Stripe vale solo para los productos de los packs: un pack nuevo necesita su producto y un cupón nuevo.
 export const EXTRAS = {
   sesion: {
-    nombre: "Sesión 1:1 de 1 hora", usd: 50, activo: true, productoStripe: "prod_VqtdZBsc0MmA5w",
+    nombre: "Sesión 1:1 de 1 hora", nombreEn: "1-hour 1:1 session", usd: 50, activo: true, productoStripe: "prod_VqtdZBsc0MmA5w",
   },
   marketing: {
     nombre: "Pack de Marketing", el: "el Pack de Marketing", listo: "está listo", usd: 9, activo: true, productoStripe: "prod_VqvfV8XF8JB9nf",
@@ -59,5 +59,8 @@ export const leerExtras = txt => { const p = String(txt || "").split(/[,-]/); re
 
 // La referencia de Mercado Pago admite 64 caracteres: ahí cada extra viaja con sus dos primeras letras (se, ma, vi, ce, ec).
 export const corto = id => id.slice(0, 2);
+
+// En inglés se vende el kit y la sesión. Los packs tienen el contenido en español: el que no tiene nombreEn no se vende ahí.
+export const enIngles = id => !!EXTRAS[id].nombreEn;
 
 export const totalUsd = extras => KIT.usd + extras.reduce((s, id) => s + EXTRAS[id].usd, 0);

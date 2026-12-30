@@ -27,9 +27,9 @@
 
   function grupo() {
     var r = ruta.replace(/^\/en(?=\/|$)/, "");
-    var m = /^\/(kit-construi-con-ia|blog|herramientas|tools|framework|agentes|consultoria|consulting|curso|course|propuestas|materia|taller-ia|links)(?=[\/.]|$)/.exec(r);
+    var m = /^\/(kit-construi-con-ia|kit|blog|herramientas|tools|framework|agentes|consultoria|consulting|curso|course|propuestas|materia|taller-ia|links)(?=[\/.]|$)/.exec(r);
     if (!m) return "home";
-    return { "kit-construi-con-ia": "framework", tools: "herramientas", consulting: "consultoria", course: "curso" }[m[1]] || m[1];
+    return { "kit-construi-con-ia": "framework", kit: "framework", tools: "herramientas", consulting: "consultoria", course: "curso" }[m[1]] || m[1];
   }
 
   window.dataLayer = window.dataLayer || [];
@@ -109,7 +109,7 @@
   }, true);
 
   // La medición mejorada manda la URL de cada link saliente. En el post-compra las de GitHub llevan el usuario de quien compró.
-  if (/^\/framework\/(gracias|pack)/.test(ruta)) {
+  if (/^\/framework\/(gracias|thanks|pack)/.test(ruta)) {
     window.addEventListener("click", function (ev) {
       if (ev.target.closest && ev.target.closest('a[href*="github.com"]')) ev.stopPropagation();
     }, true);

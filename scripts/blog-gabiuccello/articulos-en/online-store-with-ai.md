@@ -2,7 +2,7 @@
 {
   "slug": "online-store-with-ai",
   "par": "tienda-online-con-claude",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-22", "banner": "lati",
   "orden": 1,
   "minutos": 8,
   "tema": "0 to 100 series",
@@ -24,7 +24,7 @@
     ["How long did the build take?", "The work in this article runs from November 10 to 22, 2026, according to the store's log. The brand and the store design took one afternoon, and the custom app was what took the most rounds."],
     ["Where can I follow the series?", "On Instagram and YouTube, as @gabiuccello. In each episode I show one step with the real screen recording, and the order counter, which comes straight from Tiendanube without rounding."]
   ],
-  "cta": {"titulo": "Want to build your store the same way?", "texto": "Show me your store, or tell me your idea if you don't have one yet. In a 60-minute 1:1 session we'll define the setup and the first steps, in order.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=online-store-with-ai"}
+  "cta": {"titulo": "Want to build your store the same way?", "texto": "The Build with AI Kit has the rules and checks I use to build with Claude, plus sales and design skills. You install it yourself with a step-by-step guide. USD 50, one-time payment.", "boton": "See the kit", "url": "/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=online-store-with-ai", "segundo": {"boton": "Or book a 1:1 consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=online-store-with-ai"}}
 }
 ---
 ## The rules for building an online store with AI

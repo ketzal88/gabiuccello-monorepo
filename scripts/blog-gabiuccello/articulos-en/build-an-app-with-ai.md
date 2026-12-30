@@ -2,7 +2,7 @@
 {
   "slug": "build-an-app-with-ai",
   "par": "crear-app-con-claude-sin-saber-programar",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-22", "modificado": "2026-12-30", "banner": "pedidos",
   "orden": 3,
   "minutos": 7,
   "tema": "Building with AI",
@@ -24,7 +24,7 @@
     ["Can I do this with ChatGPT?", "Yes, with Codex, ChatGPT's tool for building software. The requests and the rules are the same. I use Claude because the checks I set up run automatically there, while with Codex I have to trigger some of them by hand."],
     ["How long does it take to have something working?", "It depends on the size. The brand guide, home page and product page of an online store took me one afternoon. An app with users, payments and data takes more rounds of testing and fixing."]
   ],
-  "cta": {"titulo": "Want to build your own app with AI?", "texto": "In a 60-minute 1:1 session you tell me what you want to build and we choose the setup and the tools together, so you know what to do first and what comes after.", "boton": "See the consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=build-an-app-with-ai"}
+  "cta": {"titulo": "Build with AI Kit: the system I use to build with Claude", "texto": "It's a project you install yourself, with the rules, the checks and the memory of mistakes from this article already set up. USD 50, one-time payment.", "boton": "See the kit", "url": "/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=build-an-app-with-ai", "segundo": {"boton": "Or book a 1:1 consulting session", "url": "/en/consulting/?utm_source=blog&utm_medium=article&utm_campaign=build-an-app-with-ai"}}
 }
 ---
 ## What you need to build an app with AI
@@ -74,6 +74,8 @@ I've seen the same three problems come up, and I solved them by giving Claude ru
 | Repeats mistakes | It fixes something and breaks it again a week later | Every fixed mistake is written into a memory it reads before working |
 
 With rules like these, Claude also warns you when something doesn't add up. While it was setting up the promotions for an online store, it told me that the bank transfer discount stacked on top of the volume discount, up to 32% off in the worst case. Thanks to that we ran the numbers for the whole catalog before opening, instead of finding out with the first sale.
+
+You can write those rules yourself or start with mine: they come ready to use in the [Build with AI Kit](/en/kit/?utm_source=blog&utm_medium=article&utm_campaign=build-an-app-with-ai&utm_content=mention), along with the checks and the memory of mistakes.
 
 ## What you can build
 

@@ -10,10 +10,13 @@ export function cfg() {
   return {
     sitio,
     gracias: `${sitio}/framework/gracias.html`,
+    graciasEn: `${sitio}/framework/thanks.html`,
     // Agenda de la sesión 1:1 de 1 hora: solo se muestra a quien la pagó (combo o sesión suelta).
     agendaUrl: e("AGENDA_URL", ""),
     // Upsell: sesión 1:1 de 1 hora suelta, USD 150 (Stripe). No hay link en pesos.
     sesionUrl: e("SESION_URL", "https://buy.stripe.com/28E6oG0IFfJad3M4fe7IY08"),
+    // La misma para quien compró en inglés: la referencia hace que sesion.html lo mande a session.html.
+    get sesionUrlEn() { return this.sesionUrl && `${this.sesionUrl}?client_reference_id=en&locale=en`; },
     // Pack de Marketing suelto, USD 9 (Stripe, redirige a /framework/pack.html). Se ofrece a quien no lo sumó.
     packUrl: e("PACK_URL", "https://buy.stripe.com/fZudR862ZeF64xg2767IY0a"),
     // Seguimiento a compradores (cron diario). Sin CRON_SECRET no sale ningún mail de seguimiento.
@@ -53,6 +56,9 @@ export function cfg() {
       owner,      // organización dueña de la plantilla y de cada copia de entrega (solo lectura para el comprador)
       plantilla,  // repo marcado como "template repository"; nunca se invita a nadie acá
       prefijo: e("GITHUB_COPIA_PREFIJO", "code-framework"), // copia por comprador: <prefijo>-<usuario>
+      // Kit en inglés: otra plantilla, y otro prefijo para que no choque con la copia en español de la misma persona.
+      plantillaEn: e("GITHUB_PLANTILLA_EN", "code-framework-en"),
+      prefijoEn: e("GITHUB_COPIA_PREFIJO_EN", "build-with-ai-kit"),
       // Los packs tienen su propia plantilla y prefijo en catalogo.js.
       api: e("GITHUB_API_BASE", "https://api.github.com"),
     },
