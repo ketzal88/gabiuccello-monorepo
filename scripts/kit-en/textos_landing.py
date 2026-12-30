@@ -15,7 +15,7 @@ FAQ = [
     ("What happens after I pay?", "You enter your GitHub username and get access to the kit right away. One button creates your project, private and in your own account. If you added the session, you book the time on the same page."),
     ("Do I need help to install it?", "No. The guide takes you step by step and your AI does the rest. The session is optional: we use it to plan your project so you can move faster."),
     ("What is a skill?", "A manual your AI opens by itself when your request needs it. Ask for a cold email and it uses the cold email skill, without you having to name it."),
-    ("Is everything in English?", "Yes, the kit, the guide and the emails are in English. The testimonial videos are in Spanish, with the quotes translated here."),
+    ("Is everything in English?", "Yes, the kit, the guide and the emails are in English. The testimonial videos keep the original Spanish audio, with English subtitles."),
     ("Can I add the session later?", "Yes, but on its own it costs USD 150. The USD 50 price is only available when you buy the kit."),
     ("Does it work with ChatGPT?", "Yes, with Codex, ChatGPT's tool for building. The rules and requests are the same as in Claude, and a few checks are turned on by hand. What you build can also use ChatGPT, Grok or Gemini inside."),
     ("Is there a monthly fee?", "No. It's a one-time payment."),
@@ -60,6 +60,12 @@ CORTES = [
 ]
 
 LANDING = [
+    ("/assets/testimonios/kit-andres.mp4", "/assets/testimonios/kit-andres-en.mp4"),
+    ("/assets/testimonios/kit-andres.jpg", "/assets/testimonios/kit-andres-en.jpg"),
+    ("/assets/testimonios/kit-santi.mp4", "/assets/testimonios/kit-santi-en.mp4"),
+    ("/assets/testimonios/kit-santi.jpg", "/assets/testimonios/kit-santi-en.jpg"),
+    ("/assets/testimonios/kit-esteban.mp4", "/assets/testimonios/kit-esteban-en.mp4"),
+    ("/assets/testimonios/kit-esteban-2.jpg", "/assets/testimonios/kit-esteban-en.jpg"),
     ('<html lang="es-AR">', '<html lang="en">'),
     ("<title>Kit Construí con IA · Vibe coding sin saber programar</title>", f"<title>{TITULO}</title>"),
     ("Kit de vibe coding para hacer apps, webs y automatizaciones con Claude o ChatGPT, aunque nunca hayas programado. De Gabi Uccello. USD 50, pago único.", DESC),
@@ -138,11 +144,11 @@ LANDING = [
     # testimonios
     ("Lo usaron antes que vos", "They used it before you"),
     ("Lo que dicen.", "What they say."),
-    ("Los que ya construyeron lo que se imaginaban.", "People who already built what they had in mind. Videos in Spanish, quotes translated."),
+    ("Los que ya construyeron lo que se imaginaban.", "People who already built what they had in mind. Spanish audio, English subtitles."),
     ("Con eso pude avanzar muy rápido en las automatizaciones que vengo haciendo.", "With that I was able to move very fast on the automations I've been building."),
     ("Mercado de capitales", "Capital markets"),
     ("Una plataforma de gestión", "A management platform"),
-    ("Te va acompañando desde el momento uno. También es como un consejero y un par.", "It's with you from the very first moment. It's also like an advisor and a peer."),
+    ("Te va acompañando desde el momento uno. También es como un consejero y un par.", "It's with you from the first moment. It's also like an advisor and a peer."),
     ('rol: "Marketing digital"', 'rol: "Digital marketing"'),
     ("Una plataforma con reportes y calendario de contenidos", "A platform with reports and a content calendar"),
     ("Hoy reemplazamos completamente el software de gestión que teníamos.", "Today we've completely replaced the management software we had."),

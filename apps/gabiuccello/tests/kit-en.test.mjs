@@ -123,3 +123,12 @@ test("Blog: todos los artículos llevan un banner del kit en su idioma", async (
     }
   }
 });
+
+test("la landing en inglés muestra los testimonios con subtítulos en inglés", async () => {
+  const rutas = [...new Set((await pagina("en/kit/index.html")).match(/\/assets\/testimonios\/[\w-]+\.(mp4|jpg)/g))];
+  assert.equal(rutas.length, 6);
+  for (const r of rutas) {
+    assert.match(r, /-en\.(mp4|jpg)$/);
+    assert.ok((await fs.stat(new URL(`..${r}`, import.meta.url))).size > 10000, r);
+  }
+});
