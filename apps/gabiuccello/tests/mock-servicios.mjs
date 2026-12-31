@@ -31,6 +31,7 @@ export async function iniciarMock() {
     const body = await leer(req);
     st.llamadas.push(`${req.method} ${p}`);
     let m;
+    if (p === "/news.json") return st.novedades ? json(res, 200, st.novedades) : json(res, 404, {});
     // Stripe
     if (p === "/stripe/v1/checkout/sessions" && req.method === "POST") {
       if (st.fallarCheckout) return json(res, 403, { error: { type: "invalid_request_error", code: "more_permissions_required" } });
@@ -187,6 +188,7 @@ export function envDePrueba(url, store = "memory") {
     MAIL_REPLY_TO: "",
     RESEND_API_BASE: `${url}/resend`,
     CRON_SECRET: "cron_test",
+    NOVEDADES_URL: `${url}/news.json`,
     STORE: store,
     SUPABASE_URL: `${url}/sb`,
     SUPABASE_SERVICE_ROLE_KEY: "sb_test",

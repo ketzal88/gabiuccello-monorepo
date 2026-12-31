@@ -180,6 +180,20 @@ export function plantillasEn(rec, { link, crear, agenda, baja, oferta, sesionUrl
         firma,
       ],
     },
+    version: {
+      subject: `Kit ${rec.novedad?.version}: what changed and how to update`,
+      text: [
+        "Hi,",
+        `Version ${rec.novedad?.version} of the kit is out and your copy already has it. Here's what's new:`,
+        (rec.novedad?.lineas || []).map(l => `- ${l}`).join("\n"),
+        "To add it to your project, open the project with your AI and paste this request:",
+        `"Update my kit. The new version is at ${repo}. Clone that whole repository, with its history, into a temporary folder outside my project. Then, from the root of my project, run the file .claude/core/hooks/scripts/kit-update.py that is inside that folder: that only shows what is going to change. Explain it to me in plain words and wait for my yes. Only then run it again with --apply and follow what it says."`,
+        "What you changed stays, and your code isn't touched. If your AI already told you about it and you said yes, there's nothing to do.",
+        "If you work in the cloud and it says it can't open that repository, add it to the session or do this from your computer.",
+        firma,
+        darseDeBaja,
+      ],
+    },
     acceso_pack: {
       subject: `Your ${px.nombre} is ready`,
       text: [

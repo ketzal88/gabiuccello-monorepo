@@ -21,6 +21,7 @@ export function cfg() {
     packUrl: e("PACK_URL", "https://buy.stripe.com/fZudR862ZeF64xg2767IY0a"),
     // Seguimiento a compradores (cron diario). Sin CRON_SECRET no sale ningún mail de seguimiento.
     cronSecret: e("CRON_SECRET", ""),
+    novedadesUrl: e("NOVEDADES_URL", "https://raw.githubusercontent.com/Gabi-Uccello/kit-news/main/news.json"), // vacío = no sale el mail de versión nueva
     stripe: {
       secret: e("STRIPE_SECRET_KEY", ""),
       webhookSecret: e("STRIPE_WEBHOOK_SECRET", ""),

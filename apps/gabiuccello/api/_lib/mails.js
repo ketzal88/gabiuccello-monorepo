@@ -267,6 +267,21 @@ export function plantillas(rec) {
         firma,
       ],
     },
+    // Versión nueva del kit (novedades.js). Lleva el pedido para pegar porque quien tiene una versión anterior a la 1.16 no recibe el aviso en su IA.
+    version: {
+      subject: `Kit ${rec.novedad?.version}: qué cambió y cómo actualizarlo`,
+      text: [
+        "Hola,",
+        `Salió la versión ${rec.novedad?.version} del kit y tu copia ya la tiene. Esto es lo nuevo:`,
+        (rec.novedad?.lineas || []).map(l => `- ${l}`).join("\n"),
+        "Para sumarlo a tu proyecto, abrilo con tu IA y pegale este pedido:",
+        `"Actualizá mi kit. La versión nueva está en ${repo}. Cloná ese repositorio completo, con su historial, en una carpeta temporal fuera de mi proyecto. Después, desde la raíz de mi proyecto, corré el archivo .claude/core/hooks/scripts/kit-update.py que está dentro de esa carpeta: así solo muestra qué va a cambiar. Explicámelo en palabras simples y esperá mi sí. Recién ahí correlo de nuevo con --apply y seguí lo que indique."`,
+        "Lo que vos cambiaste se queda, y tu código no se toca. Si tu IA ya te avisó y le dijiste que sí, no tenés que hacer nada.",
+        "Si trabajás en la nube y te dice que no puede entrar a ese repositorio, sumalo a la sesión o hacelo desde tu computadora.",
+        firma,
+        baja,
+      ],
+    },
     acceso_pack: {
       subject: `Tu ${px.nombre} ${px.listo}`,
       text: [
