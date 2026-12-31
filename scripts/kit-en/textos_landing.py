@@ -3,7 +3,7 @@ Mercado Pago cobra en pesos, así que esos bloques se cortan. Los precios de los
 import json
 
 # La Fábrica de videos en inglés. Para venderla: True acá y activoEn: true en api/_lib/catalogo.js (un test controla que coincidan).
-VIDEO_EN = False
+VIDEO_EN = True
 
 URL = "https://www.gabiuccello.com/en/kit/"
 TITULO = "Build with AI Kit · Vibe coding kit for Claude and ChatGPT"

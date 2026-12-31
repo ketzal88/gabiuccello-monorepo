@@ -59,7 +59,7 @@ test("EN: el kit con packs cobra el precio con descuento y entrega las plantilla
   assert.deepEqual(mock.st.generados.map(g => g.plantilla.split("/").pop()), ["code-framework-en", "code-framework-pack-marketing-en", "code-framework-pack-ecommerce-en"]);
   assert.equal(rec.packs_entrega.marketing.repo, "dueno/marketing-pack-buyer-dev");
   assert.equal(rec.packs_entrega.ecommerce.repo, "dueno/ecommerce-pack-buyer-dev");
-  assert.deepEqual(ok.body.ofertas.map(o => o.id), ["cerebro"]);
+  assert.deepEqual(ok.body.ofertas.map(o => o.id), activos(true).filter(id => !["sesion", "marketing", "ecommerce"].includes(id)));
   assert.doesNotMatch(JSON.stringify([ok.body.packs, ok.body.ofertas]), ES);
   mailsEnIngles();
   assert.ok(mock.st.mails.some(m => /Marketing Pack/.test(m.text) && /Ecommerce Pack/.test(m.text)));
@@ -78,6 +78,17 @@ test("EN: el pack suelto vuelve a la página en inglés y se entrega", async () 
   assert.ok(mock.st.mails.length >= 1);
   assert.ok(mock.st.mails.some(m => m.text.includes("/framework/pack-en.html") || /second-brain-buyer-dev/.test(m.text)));
   mailsEnIngles();
+});
+
+test("EN: la Fábrica de videos se cobra y se entrega en inglés", { skip: !EXTRAS.video.activoEn }, async () => {
+  const { rec } = await comprar(["video"]);
+  assert.equal(mock.st.checkouts[0]["line_items[1][price_data][product_data][name]"], "Viral Video Factory");
+  assert.equal(mock.st.checkouts[0]["line_items[1][price_data][unit_amount]"], "900");
+  assert.equal(rec.packs_entrega.video.repo, "dueno/video-factory-buyer-dev");
+  assert.ok(mock.st.generados.some(g => g.plantilla.endsWith("/code-framework-pack-video-en")));
+  mailsEnIngles();
+  assert.equal((await post("/api/checkout", { pack: "video", lang: "en" })).status, 200);
+  assert.equal(mock.st.checkouts.at(-1)["line_items[0][price_data][unit_amount]"], "1500");
 });
 
 test("EN: un pack apagado en inglés no se vende, ni con el kit ni suelto", async () => {
@@ -99,9 +110,10 @@ test("EN: el Black del mes sale en inglés y cobra el precio del mail", async ()
   }
   assert.ok(black(), "no salió el mail");
   assert.match(black().subject, /33% off/);
-  assert.doesNotMatch(black().text, /Marketing Pack|Viral Video/);
+  assert.doesNotMatch(black().text, /Marketing Pack/);
+  assert.equal(/Viral Video Factory: USD 10 instead of USD 15/.test(black().text), EXTRAS.video.activoEn);
   mailsEnIngles();
-  const link = new URL(black().text.match(/https?:\S+\/api\/black\?\S+/)[0]);
+  const link = new URL(black().text.match(/https?:\S+\/api\/black\?\S+p=cerebro\S*/)[0]);
   const r = await fetch(sitio.url + link.pathname + link.search, { redirect: "manual" });
   assert.equal(r.status, 303);
   const f = mock.st.checkouts.at(-1);

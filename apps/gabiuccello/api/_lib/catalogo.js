@@ -28,7 +28,7 @@ export const EXTRAS = {
     plantilla: () => e("GITHUB_PLANTILLA_VIDEO", "code-framework-pack-video"), prefijo: () => e("GITHUB_COPIA_PREFIJO_VIDEO", "pack-video"),
     detalle: "Grabás a cámara y tu IA te devuelve el video en vertical, sin silencios y con subtítulos, títulos y sonidos. Corre en tu compu, con Windows 10 u 11.",
     instalar: "Abrí el README de tu copia desde una compu con Windows 10 u 11: ahí están los pasos para instalar Python y el resto. No funciona desde el celular ni desde la web de Claude o ChatGPT.",
-    nombreEn: "Viral Video Factory", activoEn: false, // falta probar un video entero en inglés
+    nombreEn: "Viral Video Factory", activoEn: true,
     plantillaEn: () => e("GITHUB_PLANTILLA_VIDEO_EN", "code-framework-pack-video-en"), prefijoEn: () => e("GITHUB_COPIA_PREFIJO_VIDEO_EN", "video-factory"),
     detalleEn: "You record yourself talking to the camera and your AI gives you back a vertical video with the pauses cut and subtitles, titles and sounds added. It runs on your computer, with Windows 10 or 11.",
     instalarEn: "Open the README in your copy from a computer with Windows 10 or 11. It has the steps to install Python and the rest. It doesn't work from a phone or from the web versions of Claude or ChatGPT.",
