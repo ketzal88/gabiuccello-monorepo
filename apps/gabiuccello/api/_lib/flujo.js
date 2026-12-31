@@ -3,7 +3,7 @@ import { cfg, log } from "./config.js";
 import { store } from "./store.js";
 import { sesionStripe, preciosSesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, marcarPlantilla, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
 import { armarMail } from "./mails.js";
-import { EXTRAS, PACKS, activos, esPack, leerExtras, usdConKit } from "./catalogo.js";
+import { EXTRAS, PACKS, activos, enIdioma, esPack, leerExtras, usdConKit } from "./catalogo.js";
 
 const H = 3600e3;
 export const RE_SESION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -197,7 +197,7 @@ export async function resolverCompra({ session_id, payment_id, external_referenc
 
 // ---------- entrega ----------
 export const nombreCopia = (login, idioma) => `${idioma === "en" ? cfg().github.prefijoEn : cfg().github.prefijo}-${login.toLowerCase()}`;
-export const nombreCopiaPack = (id, login) => `${EXTRAS[id].prefijo()}-${login.toLowerCase()}`;
+export const nombreCopiaPack = (id, login, idioma) => `${enIdioma(id, idioma === "en").prefijo()}-${login.toLowerCase()}`;
 
 // Copias de packs ya entregadas: { marketing: { repo, estado } }. pack_repo es de los registros anteriores a los varios packs.
 export const entregasDe = rec => ({
@@ -257,7 +257,8 @@ export async function cargarGithub(rec, loginPedido) {
   // Si falla un pack se entregan igual los demás; el reintento reusa las copias que ya existen.
   let falla = null;
   for (const id of packsDe(rec)) {
-    const pk = await entregar(rec, u.login, nombreCopiaPack(id, u.login), EXTRAS[id].plantilla(), `${EXTRAS[id].nombre} para el Kit Construí con IA`, `pack_${id}`);
+    const x = enIdioma(id, en);
+    const pk = await entregar(rec, u.login, nombreCopiaPack(id, u.login, rec.idioma), x.plantilla(), en ? `${x.nombre} for the Build with AI Kit` : `${x.nombre} para el Kit Construí con IA`, `pack_${id}`);
     if (pk.error) { falla ||= pk; continue; }
     rec = await store().patch(rec.id, {
       github_usuario: u.login, packs_entrega: { ...entregasDe(rec), [id]: { repo: pk.repo.full_name, estado: pk.estado } },
@@ -287,7 +288,8 @@ export async function cargarEmail(rec, email) {
 
 // Lo que ve el comprador en gracias.html (solo si está pago).
 export function vistaPublica(rec) {
-  const c = cfg(), packs = packsDe(rec), entregas = entregasDe(rec);
+  const c = cfg(), packs = packsDe(rec), entregas = entregasDe(rec), en = rec.idioma === "en";
+  const datos = id => { const { nombre, detalle } = enIdioma(id, en); return { id, nombre, usd: EXTRAS[id].usd, detalle }; };
   const invitaciones = id => (entregas[id]?.estado === "enviada" ? `https://github.com/${entregas[id].repo}/invitations` : null);
   return {
     pagado: true,
@@ -305,12 +307,12 @@ export function vistaPublica(rec) {
     sesion_url: rec.sesion ? null : (rec.idioma === "en" ? c.sesionUrlEn : c.sesionUrl) || null,
     producto: rec.producto || "framework",
     packs: packs.map(id => ({
-      id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle, instalar: EXTRAS[id].instalar, listo: EXTRAS[id].listo,
+      ...datos(id), instalar: enIdioma(id, en).instalar, listo: enIdioma(id, en).listo,
       repo_url: entregas[id] ? `https://github.com/${entregas[id].repo}` : null, invitaciones_url: invitaciones(id),
     })),
     // Packs que le faltan: se compran sueltos por /api/checkout. pack_url es el link fijo de Marketing, por si la API falla.
-    ofertas: PACKS.filter(id => rec.idioma !== "en" && activos().includes(id) && !packs.includes(id)).map(id => ({ id, nombre: EXTRAS[id].nombre, usd: EXTRAS[id].usd, detalle: EXTRAS[id].detalle })),
-    pack_url: rec.idioma === "en" || packs.includes("marketing") ? null : c.packUrl || null,
+    ofertas: PACKS.filter(id => activos(en).includes(id) && !packs.includes(id)).map(datos),
+    pack_url: en || packs.includes("marketing") ? null : c.packUrl || null,
   };
 }
 

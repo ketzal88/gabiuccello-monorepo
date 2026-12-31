@@ -75,6 +75,7 @@ GRACIAS = COMUNES + [
     ('"Invitamos a " + d.github_usuario + ". Revisá tu mail de GitHub."', '"We invited " + d.github_usuario + ". Check the email you use for GitHub."'),
     ('"Tu cuenta " + d.github_usuario + " ya tiene acceso al kit."', '"Your account " + d.github_usuario + " already has access to the kit."'),
     ("Seguí con el paso 2.", "Go on to step 2."),
+    ("JSON.stringify({ pack: o.id })", 'JSON.stringify({ pack: o.id, lang: "en" })'),
     ('caja("Sumaste"', 'caja("Added"'),
     ("Tu copia está lista. ", "Your copy is ready. "),
     ("Con el mismo usuario de GitHub creamos también tu copia. ", "We use the same GitHub username to create your copy. "),
@@ -95,4 +96,35 @@ GRACIAS = COMUNES + [
     ("No encontramos un pago confirmado para esta página.", "We couldn't find a confirmed payment for this page."),
     ("Dando acceso...", "Giving you access..."),
     ("No pudimos darte acceso ahora. Probá de nuevo en un minuto.", "We couldn't give you access right now. Please try again in a minute."),
+]
+
+# Pack suelto. Lo que dice lo mismo que en gracias.html toma el par de GRACIAS.
+_g = dict(GRACIAS)
+PACK = COMUNES + [(es, _g[es]) for es in (
+    "Cargá tu usuario de GitHub", 'placeholder="tu-usuario"', 'placeholder="tu mail"', "Darme acceso", "Reenviar la invitación", "Seguí con el paso 2.",
+    "Cuando se acredite te llega un mail con el acceso. No hace falta que vuelvas a pagar.",
+    'Recargá la página en un minuto. Si sigue igual, escribime por <a href="https://ig.me/m/gabiuccello" target="_blank" rel="noopener">DM a @gabiuccello</a>.',
+    "Ese usuario no es válido. Es el nombre que aparece en tu perfil de GitHub, sin espacios.",
+    "No encontramos ese usuario en GitHub. Revisalo o crealo en github.com/signup.",
+    "Ya cargaste otro usuario para esta compra. Si te equivocaste, escribime por DM a @gabiuccello.",
+    "No pudimos crear tu copia ahora. Probá de nuevo en un minuto: se reintenta sola.",
+    "Hay un problema con el nombre de tu copia. Escribime por DM a @gabiuccello y lo resuelvo.",
+    "No encontramos un pago confirmado para esta página.", "Dando acceso...", "No pudimos darte acceso ahora. Probá de nuevo en un minuto.",
+)] + [
+    ("Tu Pack de Marketing · Kit Construí con IA", "Your pack · Build with AI Kit"),
+    ("Tu pack está en camino.", "Your pack is on its way."),
+    ('id="ok-lead">Cargá tu usuario de GitHub y te damos tu copia.', 'id="ok-lead">Enter your GitHub username and we\'ll give you your copy.'),
+    ('" Cargá tu usuario de GitHub y te damos tu copia."', '" Enter your GitHub username and we\'ll give you your copy."'),
+    ("Con ese usuario creamos tu copia privada del pack. Si ya compraste el kit, usá el mismo.", "We use it to create your private copy of the pack. If you already bought the kit, use the same one."),
+    ("<h3>Aceptá la invitación</h3>", "<h3>Accept the invitation</h3>"),
+    ("GitHub te manda un mail con la invitación a tu copia del pack. Aceptala desde ahí", "GitHub will email you an invitation to your copy of the pack. Accept it from there"),
+    ("<h3>Instalalo en tu proyecto</h3>", "<h3>Install it</h3>"),
+    ("Abrí el <b>README</b> de tu copia del pack y seguí los pasos.", "Open the <b>README</b> in your copy of the pack and follow the steps."),
+    ('"Compraste: "', '"You bought: "'),
+    ('"Los pasos también te llegan a "', '"We\'re also emailing the steps to "'),
+    ("Tu copia está lista", "Your copy is ready"),
+    ('"Creamos tu copia del pack e invitamos a " + d.github_usuario + ". Revisá tu mail de GitHub."', '"We created your copy of the pack and invited " + d.github_usuario + ". Check the email you use for GitHub."'),
+    ('"Tu cuenta " + d.github_usuario + " ya tiene acceso a tu copia del pack."', '"Your account " + d.github_usuario + " already has access to your copy of the pack."'),
+    ('"este link" : "tu copia"', '"this link" : "your copy"'),
+    ('" o desde " : " o entrá directo a "', '" or from " : " or go straight to "'),
 ]

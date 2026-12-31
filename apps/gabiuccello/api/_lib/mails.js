@@ -2,12 +2,12 @@
 // La instalación es autónoma: ningún mail pide responder ni ofrece ayuda humana para instalar. La reseña sí pide respuesta.
 import crypto from "node:crypto";
 import { cfg } from "./config.js";
-import { EXTRAS, PACKS, activos } from "./catalogo.js";
+import { EXTRAS, PACKS, activos, enIdioma } from "./catalogo.js";
 import { plantillasEn } from "./mails-en.js";
 import { packsDe, entregasDe, linkCrearProyecto } from "./flujo.js";
 
 export function linkGracias(rec) {
-  const g = rec.producto === "pack" ? `${cfg().sitio}/framework/pack.html` : rec.idioma === "en" ? cfg().graciasEn : cfg().gracias;
+  const g = rec.producto === "pack" ? `${cfg().sitio}/framework/${rec.idioma === "en" ? "pack-en" : "pack"}.html` : rec.idioma === "en" ? cfg().graciasEn : cfg().gracias;
   return rec.medio === "stripe"
     ? `${g}?session_id=${encodeURIComponent(rec.pago_id)}`
     : `${g}?payment_id=${encodeURIComponent(rec.pago_id)}&external_reference=${encodeURIComponent(rec.referencia)}`;
@@ -25,13 +25,14 @@ export function firmaBajaValida(id, f) {
 const firma = "Gabi\nKit Construí con IA";
 const trabado = "¿Te trabaste? Copiale a tu IA el error y el paso en el que estás: lo resuelve con vos. También tenés \"Cuando algo no sale\" al final de PEDIDOS.md.";
 
+const fechaEn = dia => new Date(`${dia}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+
 // Sesión 1:1 a precio de cliente: link firmado que vence a los 7 días, al final del día en Argentina.
 const firmaSesion = (id, v) => crypto.createHmac("sha256", cfg().cronSecret).update(`sesion:${id}:${v}`).digest("hex").slice(0, 32);
 export function ofertaSesionCliente(rec, ahora = Date.now()) {
   const dia = new Date(ahora + 7 * 86400e3 - 3 * 3600e3).toISOString().slice(0, 10);
   const vence = Date.parse(`${dia}T23:59:59-03:00`);
-  const fechaEn = new Date(`${dia}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
-  return { vence, fechaEn, fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/sesion-cliente?c=${encodeURIComponent(rec.id)}&v=${vence}&f=${firmaSesion(rec.id, vence)}` };
+  return { vence, fechaEn: fechaEn(dia), fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/sesion-cliente?c=${encodeURIComponent(rec.id)}&v=${vence}&f=${firmaSesion(rec.id, vence)}` };
 }
 export function firmaSesionValida(id, v, f) {
   if (!cfg().cronSecret || !id || !/^\d{13}$/.test(v || "")) return false;
@@ -44,7 +45,7 @@ const firmaBlack = (id, pack, v) => crypto.createHmac("sha256", cfg().cronSecret
 export function ofertaBlack(rec, pack, ahora = Date.now()) {
   const dia = new Date(ahora + 3 * 86400e3 - 3 * 3600e3).toISOString().slice(0, 10);
   const vence = Date.parse(`${dia}T23:59:59-03:00`);
-  return { vence, fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/black?c=${encodeURIComponent(rec.id)}&p=${pack}&v=${vence}&f=${firmaBlack(rec.id, pack, vence)}` };
+  return { vence, fechaEn: fechaEn(dia), fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/black?c=${encodeURIComponent(rec.id)}&p=${pack}&v=${vence}&f=${firmaBlack(rec.id, pack, vence)}` };
 }
 export function firmaBlackValida(id, pack, v, f) {
   if (!cfg().cronSecret || !id || !/^\d{13}$/.test(v || "")) return false;
@@ -52,9 +53,10 @@ export function firmaBlackValida(id, pack, v, f) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-// Compra del kit en inglés: mismos momentos, otros textos (mails-en.js) y sin packs.
+// Compra en inglés: mismos momentos, otros textos (mails-en.js).
 function mailsEn(rec) {
-  const c = cfg();
+  const c = cfg(), packs = packsDe(rec), entregas = entregasDe(rec);
+  const repo = id => (entregas[id] ? `https://github.com/${entregas[id].repo}` : "");
   return plantillasEn(rec, {
     link: linkGracias(rec),
     crear: linkCrearProyecto(rec.copia_repo, "en"),
@@ -63,6 +65,10 @@ function mailsEn(rec) {
     oferta: c.cronSecret && !rec.sesion ? ofertaSesionCliente(rec, rec.ahora) : null,
     sesionUrl: c.sesionUrlEn,
     usdSesion: EXTRAS.sesion.usd,
+    packs: packs.map(id => ({ ...enIdioma(id, true), repo: repo(id), invitacion: entregas[id]?.estado === "enviada" ? `${repo(id)}/invitations` : "" })),
+    faltan: PACKS.filter(id => activos(true).includes(id) && !packs.includes(id)).map(id => ({
+      ...enIdioma(id, true), usd: EXTRAS[id].usd, usdBlack: EXTRAS[id].usdBlack, black: c.cronSecret ? ofertaBlack(rec, id, rec.ahora) : null,
+    })),
   });
 }
 

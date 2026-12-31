@@ -1,9 +1,9 @@
 // POST /api/checkout · { extras: ["sesion","marketing"] } = kit + extras  |  { pack: "video" } = un pack suelto.
-// Con lang: "en" vende el kit en inglés (solo suma la sesión) y vuelve a las páginas en inglés.
+// Con lang: "en" vende el kit y los packs en inglés, y vuelve a las páginas en inglés.
 // Crea el pago con tarjeta en Stripe. El navegador solo dice qué eligió: los montos salen del catálogo.
 import { jsonBody, send, soloMetodo } from "./_lib/http.js";
 import { crearSesionStripe } from "./_lib/servicios.js";
-import { KIT, EXTRAS, validarExtras, esPack, enIngles, usdConKit } from "./_lib/catalogo.js";
+import { KIT, EXTRAS, validarExtras, esPack, usdConKit } from "./_lib/catalogo.js";
 import { cfg, log } from "./_lib/config.js";
 
 export const linea = (p, en = false) => ({
@@ -20,10 +20,10 @@ export default async function handler(req, res) {
   if (!b) return send(res, 400, { error: "json_invalido" });
   const suelto = b.pack !== undefined;
   const en = b.lang === "en";
-  const extras = validarExtras(suelto ? [b.pack] : b.extras);
-  if (!extras || (suelto && !esPack(extras[0])) || (en && (suelto || !extras.every(enIngles)))) return send(res, 400, { error: "extra_invalido" });
+  const extras = validarExtras(suelto ? [b.pack] : b.extras, en);
+  if (!extras || (suelto && !esPack(extras[0]))) return send(res, 400, { error: "extra_invalido" });
   const c = cfg();
-  const vuelta = suelto ? `${c.sitio}/framework/pack.html` : en ? c.graciasEn : c.gracias;
+  const vuelta = suelto ? `${c.sitio}/framework/${en ? "pack-en" : "pack"}.html` : en ? c.graciasEn : c.gracias;
   try {
     const s = await crearSesionStripe({
       mode: "payment",

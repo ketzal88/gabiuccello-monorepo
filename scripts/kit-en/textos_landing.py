@@ -1,6 +1,9 @@
-"""Pares español -> inglés de la landing del kit (/en/kit/). En inglés se vende el kit y la sesión, con Stripe:
-los packs tienen el contenido en español y Mercado Pago cobra en pesos, así que esos bloques se cortan."""
+"""Pares español -> inglés de la landing del kit (/en/kit/). En inglés se paga con Stripe:
+Mercado Pago cobra en pesos, así que esos bloques se cortan. Los precios de los packs vienen de la página en español."""
 import json
+
+# La Fábrica de videos en inglés. Para venderla: True acá y activoEn: true en api/_lib/catalogo.js (un test controla que coincidan).
+VIDEO_EN = False
 
 URL = "https://www.gabiuccello.com/en/kit/"
 TITULO = "Build with AI Kit · Vibe coding kit for Claude and ChatGPT"
@@ -12,10 +15,12 @@ FAQ = [
     ("What is vibe coding?", "It's making software by talking to an AI: you say what you want and it writes the code. The kit adds the rules and checks that stop the most common mistakes."),
     ("Do I need to know how to code?", "No. You write to Claude or ChatGPT from their app, with no terminal."),
     ("What do I need?", "Claude on the Pro plan or higher, or ChatGPT on a plan that includes Codex. You also need a free GitHub account and a Mac or Windows computer."),
+    ("How does it work while I sleep?", "Before bed, you ask your AI to work overnight and leave the computer plugged in, on and with the lid open. The computer won't go to sleep while it works. It uses your own plan's limit: if it runs out, it waits for the reset and keeps going, though there is also a weekly limit and a big project can take several nights. It doesn't publish or spend money without you. The first time, you need to install a few free programs, and that step does use the terminal, with your AI guiding you. It's tested on Windows, but not on Mac yet."),
     ("What happens after I pay?", "You enter your GitHub username and get access to the kit right away. One button creates your project, private and in your own account. If you added the session, you book the time on the same page."),
     ("Do I need help to install it?", "No. The guide takes you step by step and your AI does the rest. The session is optional: we use it to plan your project so you can move faster."),
     ("What is a skill?", "A manual your AI opens by itself when your request needs it. Ask for a cold email and it uses the cold email skill, without you having to name it."),
-    ("Is everything in English?", "Yes, the kit, the guide and the emails are in English. The testimonial videos keep the original Spanish audio, with English subtitles."),
+    ("Is everything in English?", "Yes, the kit, the packs, the guides and the emails are in English. The testimonial videos keep the original Spanish audio, with English subtitles."),
+    ("Can I add the packs later?", f"Yes, from your purchase page, at the regular price: USD 9 each{', and USD 15 for the Viral Video Factory' if VIDEO_EN else ''}. The discount only applies when you buy the kit."),
     ("Can I add the session later?", "Yes, but on its own it costs USD 150. The USD 50 price is only available when you buy the kit."),
     ("Does it work with ChatGPT?", "Yes, with Codex, ChatGPT's tool for building. The rules and requests are the same as in Claude, and a few checks are turned on by hand. What you build can also use ChatGPT, Grok or Gemini inside."),
     ("Is there a monthly fee?", "No. It's a one-time payment."),
@@ -28,7 +33,7 @@ GABI = {
 }
 OFERTA = {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": URL}
 LD = {"@context": "https://schema.org", "@graph": [
-    {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": TITULO, "inLanguage": "en", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": GABI, "dateModified": "2026-12-30"},
+    {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": TITULO, "inLanguage": "en", "isPartOf": {"@id": "https://www.gabiuccello.com/#web"}, "author": GABI, "dateModified": "2026-12-31"},
     {"@type": "Product", "@id": URL + "#product", "name": "Build with AI Kit",
      "description": "A vibe coding kit to build apps, websites, automations and software with AI without knowing how to code. Includes the project on GitHub, a step-by-step installation guide, 10 sample requests, and sales and design skills. You install it yourself.",
      "url": URL, "image": "https://www.gabiuccello.com/assets/og-kit-en.jpg", "brand": {"@type": "Brand", "name": "Gabi Uccello"},
@@ -47,14 +52,11 @@ CORTES = [
     # Los links fijos de respaldo entregan el kit en español: acá, si la API falla, se avisa.
     (r'  checkout: "https://buy\.stripe.*?(?=  // Testimonios)', ""),
     (r' kitArs: 82500, arsPorUsd: 1650,', ""),
-    (r'    \{ id: "marketing", usd: 9.*?(?=  \]\n\};)', ""),
     (r'const pesos = [^\n]*\n', ""),
     (r'  document\.querySelectorAll\("\[data-monto-ars\]"\)[^\n]*\n', ""),
-    (r'\n  xs => !xs\.length \? CONFIG\.checkout : .*?desde la página de tu compra\."\);\n',
+    (r'\n  xs => !xs\.length \? CONFIG\.checkout : .*?o pagá solo el kit\."\);\n',
      '\n  () => "",\n  "We couldn\'t open the payment page. Please try again in a minute.");\n'),
     (r'pagar\("\[data-checkout-ars\]".*?"Mercado Pago no respondió[^\n]*\n', ""),
-    (r',\n    eco: \["Ecommerce".*?"cerebro"\]\n', "\n"),
-    (r',\n    \[\["cto","La tienda quiere hacer una promo.*?"Listo para que lo mires con sonido\."\]\]\n', "\n"),
     (r'\["mercadopago","Mercado Pago"\],', ""),
     (r'const MOCK = \[.*?\n\];', "const MOCK = [];"),
 ]
@@ -83,7 +85,7 @@ LANDING = [
     ('Construí con IA lo que siempre te imaginaste <span class="hl">sin saber programar.</span>', 'Build with AI what you\'ve always imagined, <span class="hl">without coding.</span>'),
     ("Apps, webs, automatizaciones y software corporativo. Vos se lo pedís a tu IA. El kit controla que funcione.", "Apps, websites, automations and business software. You ask your AI for it. The kit checks that it works."),
     ("<span>Solo por</span><b>USD 50</b><em>pago único</em>", "<span>Only</span><b>USD 50</b><em>one-time</em>"),
-    ("<b>Trae skills de venta y de diseño</b><small>Al comprar podés sumar packs desde USD 9 y una sesión 1:1 conmigo.</small>", "<b>Includes sales and design skills</b><small>At checkout you can add a 1:1 session with me.</small>"),
+    ("<b>Trae skills de venta y de diseño</b><small>Al comprar podés sumar packs desde USD 5 y una sesión 1:1 conmigo.</small>", "<b>Includes sales and design skills</b><small>At checkout you can add packs from USD 5 and a 1:1 session with me.</small>"),
     ("Ver lo que se puede hacer", "See what you can build"),
     (">tu-proyecto</span>", ">your-project</span>"),
     ("Dale, lo armo y lo pruebo antes de publicarlo.", "On it. I'll build it and test it before publishing."),
@@ -185,7 +187,7 @@ LANDING = [
     # oferta
     ("Todo en un pago", "One payment"),
     ("Lo que te llevás.", "What you get."),
-    ("El kit alcanza para construir tu proyecto de punta a punta. Los packs son para lo que viene después, cuando hay que venderlo y mostrarlo.", "The kit is enough to build your project from start to finish. If you want to plan it with me first, add the session."),
+    ("El kit alcanza para construir tu proyecto de punta a punta. Los packs son para lo que viene después, cuando hay que venderlo y mostrarlo.", "The kit is enough to build your project from start to finish. The packs are for what comes next, when you have to sell it and show it."),
     ('<p class="pn">Kit Construí con IA</p>', '<p class="pn">Build with AI Kit</p>'),
     ("Pago único, sin mensualidades", "One-time payment, no monthly fees"),
     ("Incluido en el kit", "Included in the kit"),
@@ -195,7 +197,31 @@ LANDING = [
     ("Actualizaciones por 6 meses", "Updates for 6 months"),
     ("<small>Funciona con</small>", "<small>Works with</small>"),
     ("La suscripción a Claude o ChatGPT no está incluida.", "The Claude or ChatGPT subscription isn't included."),
+    # modo noche
+    ('Y con el modo noche, tu proyecto avanza mientras dormís.', 'And with night mode, your project moves forward while you sleep.'),
+    ('<span>Modo noche: avanza mientras dormís</span>', '<span>Night mode: progress while you sleep</span>'),
+    ('<h4>Modo noche: avanza mientras dormís</h4>', '<h4>Night mode: progress while you sleep</h4>'),
+    ('Le dejás una lista de pasos a tu IA y la compu prendida. Si se corta el límite de tu plan, espera a que se renueve y sigue. A la mañana leés qué hizo y qué te quedó para decidir.', 'You leave your AI a list of steps and the computer on. If your plan hits its limit, it waits for the reset and keeps going. In the morning you read what it did and what it left for you to decide.'),
     ("Sumale a tu kit", "Add to your kit"),
+    ("<b>40% de descuento</b><span>En los packs, solo si los sumás ahora con el kit. Después valen USD&nbsp;9, y la Fábrica de videos virales USD&nbsp;15.</span>",
+     f"<b>40% off</b><span>On the packs, only if you add them now with the kit. Later they cost USD&nbsp;9{', and the Viral Video Factory USD&nbsp;15' if VIDEO_EN else ''}.</span>"),
+    # packs
+    ('nombre: "Pack de Marketing"', 'nombre: "Marketing Pack"'),
+    ("30 skills más, para precios, referidos y Google Ads.", "30 more skills, for pricing, referrals and Google Ads."),
+    ("30 skills que elegí yo y que se suman a las de venta. Te ayudan a poner precios, armar un programa de referidos, retener clientes y revisar tus campañas de Google Ads.",
+     "30 skills I picked, on top of the sales ones. They help you set prices, build a referral program, keep customers and review your Google Ads campaigns."),
+    ('despues: 15, activo: true, nombre: "Fábrica de videos virales"', f'despues: 15, activo: {str(VIDEO_EN).lower()}, nombre: "Viral Video Factory"'),
+    ("Grabás a cámara y tu IA te lo edita en tu compu.", "You record yourself and your AI edits it on your computer."),
+    ("Tu IA te ayuda con el gancho y el guion. Después grabás, y ella corta los silencios y suma subtítulos, títulos y sonidos. La música la ponés vos al publicar. Necesitás una compu con Windows 10 u 11 y 5 GB libres. Por ahora no está para Mac. Tampoco funciona desde el celular.",
+     "Your AI helps you with the hook and the script. Then you record, and it cuts the pauses and adds subtitles, titles and sounds. You add the music when you post. You need a computer with Windows 10 or 11 and 5 GB free. It isn't available for Mac yet, and it doesn't work from a phone."),
+    ('nombre: "Segundo cerebro con Obsidian"', 'nombre: "Second Brain with Obsidian"'),
+    ("Tu IA lee tus notas antes de responderte.", "Your AI reads your notes before it answers you."),
+    ("Una carpeta de notas ya ordenada para tus proyectos, clientes y decisiones. Le preguntás a tu IA en qué quedó algo y contesta con lo que está anotado. Necesitás Obsidian, que es gratis.",
+     "A ready-made notes folder for your projects, clients and decisions. Ask your AI where something stands and it answers with what's written there. You need Obsidian, which is free."),
+    ('nombre: "Pack de Ecommerce"', 'nombre: "Ecommerce Pack"'),
+    ("12 skills en español para manejar tu tienda online.", "12 skills to run your online store."),
+    ("Le pasás los datos de tu tienda y tu IA te dice qué margen deja cada producto, qué oferta aguanta y qué stock reponer. También escribe fichas y mensajes para tus clientes. Sirve para Tiendanube, Shopify, WooCommerce y Mercado Libre, y los cambios los cargás vos.",
+     "You give it your store's data and your AI tells you the margin on each product, which offer it can take and what to restock. It also writes product pages and messages to your customers. It works for Shopify, WooCommerce, Etsy and Amazon, and you make the changes yourself."),
     ("Pagar con tarjeta · ", "Pay by card · "),
     ("Cargás tu usuario de GitHub y el kit llega al instante", "Enter your GitHub username and get the kit right away"),
     ("Lo instalás solo con la guía, sin esperar a nadie", "Install it yourself with the guide, no waiting"),
@@ -236,6 +262,23 @@ LANDING = [
     ("Comprar ahora", "Buy now"),
     ('"Cargo los productos", "Conecto Mercado Pago", "Pruebo una compra", "La publico"', '"Adding the products", "Connecting Stripe", "Testing a purchase", "Publishing it"'),
     ('"nuevo-proyecto"', '"new-project"'),
+    ('eco: ["Ecommerce", "#6D28D9", "EC", "ecommerce"], vid: ["Editor de video", "#BE123C", "VI", "video"], cer: ["Memoria",', 'eco: ["Ecommerce", "#6D28D9", "EC", "ecommerce"], vid: ["Video editor", "#BE123C", "VI", "video"], cer: ["Memory",'),
+    ('? "extra" : "pronto"}</em>', '? "extra" : "soon"}</em>'),
+    ("La tienda quiere hacer una promo de fin de semana. ¿La armamos?", "The store wants to run a weekend promo. Shall we put it together?"),
+    ("En las notas quedó anotado el costo de cada producto.", "The cost of each product is in the notes."),
+    ("Con esos costos, el 2x1 deja pérdida. Propongo 15% en el segundo.", "At those costs, buy one get one loses money. I suggest 15% off the second one."),
+    ("Armo la oferta y las respuestas a las dudas de siempre.", "I'll write the offer and the answers to the usual questions."),
+    ("Escribo el mail y los mensajes para clientes.", "I'll write the email and the messages to customers."),
+    ("Hago el banner para la tienda.", "I'll make the banner for the store."),
+    ("Precios y fechas coinciden en todos lados ✓", "Prices and dates match everywhere ✓"),
+    ("Lista para que la apruebes.", "Ready for you to approve."),
+    ("Hay un video grabado con el celular. Lo quieren para Instagram.", "There's a video shot on a phone. They want it for Instagram."),
+    ("Propongo tres primeras frases para elegir.", "Here are three opening lines to choose from."),
+    ("Corto los silencios y sumo subtítulos y títulos.", "I'll cut the pauses and add subtitles and titles."),
+    ("Un subtítulo tapa la cara en el segundo 8.", "A subtitle covers the face at second 8."),
+    ("Lo bajé. Va la versión nueva.", "I moved it down. Here's the new version."),
+    ("Se lee bien y no tapa nada ✓", "Easy to read and nothing's covered ✓"),
+    ("Listo para que lo mires con sonido.", "Ready for you to watch with sound on."),
     ('dis: ["Diseño", "#C026D3", "DI"], dev: ["Desarrollo", "#0F7A47", "DE"]', 'dis: ["Design", "#C026D3", "DS"], dev: ["Development", "#0F7A47", "DV"]'),
     ('ven: ["Ventas", "#B45309", "VE"], qa: ["Revisión", "#0E7490", "QA"]', 'ven: ["Sales", "#B45309", "SA"], qa: ["Review", "#0E7490", "QA"]'),
     ("Pedido nuevo: una web de turnos para un consultorio. Me divido el trabajo con ustedes.", "New request: a booking site for a clinic. Let's split the work."),

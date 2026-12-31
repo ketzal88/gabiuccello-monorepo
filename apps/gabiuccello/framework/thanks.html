@@ -251,7 +251,7 @@ async function comprarPack(e, o, respaldo) {
   a.dataset.cargando = "1"; a.style.opacity = ".6";
   window.guCheckout?.(o.usd, "USD", [o.id], true);
   try {
-    const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pack: o.id }) });
+    const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pack: o.id, lang: "en" }) });
     const d = await r.json();
     if (!r.ok || !d.url) throw new Error("sin url");
     location.href = d.url;

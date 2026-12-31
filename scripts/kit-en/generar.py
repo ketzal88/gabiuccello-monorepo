@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from textos_compra import SESION, GRACIAS  # noqa: E402
+from textos_compra import SESION, GRACIAS, PACK  # noqa: E402
 from textos_landing import LANDING, CORTES  # noqa: E402
 
 SITIO = Path(__file__).resolve().parents[2] / "apps" / "gabiuccello"
@@ -41,4 +41,5 @@ def traducir(origen, destino, pares, cortes=()):
 if __name__ == "__main__":
     traducir("framework/gracias.html", "framework/thanks.html", GRACIAS)
     traducir("framework/sesion.html", "framework/session.html", SESION)
+    traducir("framework/pack.html", "framework/pack-en.html", PACK)
     traducir("kit-construi-con-ia/index.html", "en/kit/index.html", LANDING, CORTES)
