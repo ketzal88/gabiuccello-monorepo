@@ -496,12 +496,12 @@ test("Checkout: un cupón del 100% entrega igual, y solo en sesiones creadas por
   assert.equal((await webhookStripe(link)).body.ignorado, "pendiente");
 });
 
-test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la agenda", async () => {
+test("Checkout: kit con todos los extras cobra 124, entrega cinco copias y da la agenda", async () => {
   mock.st.usuarios.set("comprador-dev", { login: "Comprador-Dev", type: "User" });
   const r = await post("/api/checkout", { extras: ["ecommerce", "cerebro", "sesion", "video", "marketing"], monto: 1 });
   assert.equal(r.status, 200);
   const f = mock.st.checkouts[0];
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "900", "1500", "900", "900"]);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => f[`line_items[${i}][price_data][unit_amount]`]), ["5000", "5000", "500", "900", "500", "500"]);
   assert.equal(f["line_items[6][quantity]"], undefined);
   assert.equal(f.allow_promotion_codes, "true");
   assert.equal(f["line_items[3][price_data][product]"], "prod_VtWJ7xvCXIEPlI"); // producto fijo: el código CLIENTE30 lo reconoce
@@ -509,7 +509,7 @@ test("Checkout: kit con todos los extras cobra 142, entrega cinco copias y da la
   assert.equal((await get(`/api/pago?session_id=${f.id}`)).body.pagado, false, "crear el pago no da acceso");
   const s = await pagar(r.body.url);
   const rec = await store().get(`stripe:${s.id}`);
-  assert.equal(rec.monto, 142);
+  assert.equal(rec.monto, 124);
   assert.equal(rec.sesion, true);
   assert.deepEqual(rec.packs, ["marketing", "video", "cerebro", "ecommerce"]);
   assert.equal("detallada" in rec, false);
@@ -601,11 +601,11 @@ test("Entrega: un registro viejo con pack_repo sigue mostrando su copia", async 
 test("MP: los extras suman en pesos, viajan en la referencia y un pago menor no da acceso", async () => {
   await post("/api/mp-preferencia", { extras: ["video", "sesion"] });
   const pref = mock.st.preferencias[0];
-  assert.deepEqual(pref.items.map(i => i.unit_price), [82500, 82500, 24750]);
+  assert.deepEqual(pref.items.map(i => i.unit_price), [82500, 82500, 14850]);
   assert.match(pref.external_reference, /^cf\.[a-f0-9]{24}\.e-se-vi$/);
   const corto = pagoMp("approved", { monto: 82500, ref: pref.external_reference });
   assert.equal((await post("/api/mp-webhook", { type: "payment", data: { id: String(corto.id) } })).body.ignorado, "monto_invalido");
-  const p = pagoMp("approved", { monto: 189750, ref: pref.external_reference });
+  const p = pagoMp("approved", { monto: 179850, ref: pref.external_reference });
   await post("/api/mp-webhook", { type: "payment", data: { id: String(p.id) } });
   const rec = await store().get(`mp:${p.id}`);
   assert.equal(rec.sesion, true);
@@ -620,14 +620,14 @@ test("MP: los extras suman en pesos, viajan en la referencia y un pago menor no 
 
 test("Landing: extras, precios y activos coinciden con el catálogo del servidor", async () => {
   delete process.env.EXTRAS_ACTIVOS;
-  const { EXTRAS, activos, KIT } = await import("../api/_lib/catalogo.js");
+  const { EXTRAS, activos, KIT, usdConKit } = await import("../api/_lib/catalogo.js");
   const { cfg } = await import("../api/_lib/config.js");
   const html = await fs.readFile(new URL("../kit-construi-con-ia/index.html", import.meta.url), "utf8");
   const CONFIG = new Function(`return ${html.match(/const CONFIG = (\{[\s\S]*?\n\});/)[1].replace(/\\r/g, "")}`)();
   assert.equal(CONFIG.kit, KIT.usd);
   assert.equal(CONFIG.kitArs, cfg().mp.monto);
   assert.equal(CONFIG.arsPorUsd, cfg().mp.arsPorUsd);
-  assert.deepEqual(CONFIG.extras.map(x => [x.id, x.usd]), Object.entries(EXTRAS).map(([id, x]) => [id, x.usd]));
+  assert.deepEqual(CONFIG.extras.map(x => [x.id, x.usd, x.despues]), Object.entries(EXTRAS).map(([id, x]) => [id, usdConKit(id), x.usdConKit && x.usd]));
   assert.deepEqual(CONFIG.extras.filter(x => x.activo).map(x => x.id), activos());
 });
 

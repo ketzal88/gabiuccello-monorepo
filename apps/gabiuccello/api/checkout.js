@@ -3,7 +3,7 @@
 // Crea el pago con tarjeta en Stripe. El navegador solo dice qué eligió: los montos salen del catálogo.
 import { jsonBody, send, soloMetodo } from "./_lib/http.js";
 import { crearSesionStripe } from "./_lib/servicios.js";
-import { KIT, EXTRAS, validarExtras, esPack, enIngles } from "./_lib/catalogo.js";
+import { KIT, EXTRAS, validarExtras, esPack, enIngles, usdConKit } from "./_lib/catalogo.js";
 import { cfg, log } from "./_lib/config.js";
 
 export const linea = (p, en = false) => ({
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     const s = await crearSesionStripe({
       mode: "payment",
       allow_promotion_codes: true, // como los links de pago; al apagar PRUEBA95 se puede sacar
-      line_items: [...(suelto ? [] : [KIT]), ...extras.map(id => EXTRAS[id])].map(p => linea(p, en)),
+      line_items: [...(suelto ? [] : [KIT]), ...extras.map(id => (suelto ? EXTRAS[id] : { ...EXTRAS[id], usd: usdConKit(id) }))].map(p => linea(p, en)),
       metadata: { cf: "1", producto: suelto ? "pack" : "framework", extras: extras.join(","), ...(en ? { lang: "en" } : {}) },
       ...(en ? { locale: "en" } : {}),
       success_url: `${vuelta}?session_id={CHECKOUT_SESSION_ID}`,

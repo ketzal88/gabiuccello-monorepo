@@ -39,6 +39,19 @@ export function firmaSesionValida(id, v, f) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// Black del mes: al mes de la compra, cada pack que falta a usdBlack durante 3 días. Un link firmado por pack.
+const firmaBlack = (id, pack, v) => crypto.createHmac("sha256", cfg().cronSecret).update(`black:${id}:${pack}:${v}`).digest("hex").slice(0, 32);
+export function ofertaBlack(rec, pack, ahora = Date.now()) {
+  const dia = new Date(ahora + 3 * 86400e3 - 3 * 3600e3).toISOString().slice(0, 10);
+  const vence = Date.parse(`${dia}T23:59:59-03:00`);
+  return { vence, fecha: `${+dia.slice(8)}/${+dia.slice(5, 7)}`, url: `${cfg().sitio}/api/black?c=${encodeURIComponent(rec.id)}&p=${pack}&v=${vence}&f=${firmaBlack(rec.id, pack, vence)}` };
+}
+export function firmaBlackValida(id, pack, v, f) {
+  if (!cfg().cronSecret || !id || !/^\d{13}$/.test(v || "")) return false;
+  const a = Buffer.from(firmaBlack(id, pack, v)), b = Buffer.from(String(f || ""));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 // Compra del kit en inglés: mismos momentos, otros textos (mails-en.js) y sin packs.
 function mailsEn(rec) {
   const c = cfg();
@@ -51,6 +64,23 @@ function mailsEn(rec) {
     sesionUrl: c.sesionUrlEn,
     usdSesion: EXTRAS.sesion.usd,
   });
+}
+
+function blackMail(rec, faltan, baja) {
+  if (!faltan.length || !cfg().cronSecret) return { subject: "", text: [] };
+  const { fecha } = ofertaBlack(rec, faltan[0], rec.ahora), varios = faltan.length > 1;
+  return {
+    subject: `Tu Black del mes: 33% menos hasta el ${fecha}`,
+    text: [
+      "Hola,",
+      `Hace un mes que tenés el kit, así que te toca tu Black: hasta el ${fecha} a la noche tenés 33% de descuento en ${varios ? "los packs que todavía no sumaste" : "el único pack que te falta"}.`,
+      ...faltan.map(id => `${EXTRAS[id].nombre}: USD ${EXTRAS[id].usdBlack} en vez de USD ${EXTRAS[id].usd}\n${EXTRAS[id].detalle}\nSumarlo: ${ofertaBlack(rec, id, rec.ahora).url}`),
+      `${varios ? "Cada link abre" : "El link abre"} el pago con el descuento ya puesto. Pagás con tarjeta, cargás tu usuario de GitHub y te llega tu copia.`,
+      varios ? "Yo sumaría solo el que vayas a usar este mes." : "",
+      firma,
+      baja,
+    ],
+  };
 }
 
 export function plantillas(rec) {
@@ -167,6 +197,7 @@ export function plantillas(rec) {
         baja,
       ],
     },
+    black: blackMail(rec, faltan, baja),
     otra_sesion: {
       subject: "¿Seguimos con tu proyecto?",
       text: [
@@ -184,8 +215,6 @@ export function plantillas(rec) {
         "Si lo primero que armaste ya está andando, probaría con algo que hoy hacés a mano todas las semanas.",
         "En PEDIDOS.md, el pedido 4 es para automatizar una planilla y el 6 para una tarea que se repite. El 6 te muestra primero un plan, así que podés ver qué haría antes de que escriba código.",
         "Pedile que lo haga en una carpeta nueva de tu proyecto, para no mezclarlo con lo anterior.",
-        faltan.length && c.clienteCodigo && c.clienteBeneficio
-          ? `Por ser cliente tenés ${c.clienteBeneficio} en ${faltan.length > 1 ? "los packs que te faltan" : EXTRAS[faltan[0]].el} con el código ${c.clienteCodigo}. Lo ponés al pagar, desde la página de tu compra: ${link}` : "",
         firma,
         baja,
       ],

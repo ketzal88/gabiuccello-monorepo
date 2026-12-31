@@ -3,7 +3,7 @@
 import crypto from "node:crypto";
 import { jsonBody, send, soloMetodo } from "./_lib/http.js";
 import { crearPreferenciaMp } from "./_lib/servicios.js";
-import { EXTRAS, validarExtras, corto } from "./_lib/catalogo.js";
+import { EXTRAS, validarExtras, corto, usdConKit } from "./_lib/catalogo.js";
 import { cfg, log } from "./_lib/config.js";
 
 export default async function handler(req, res) {
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   try {
     const pref = await crearPreferenciaMp({
       items: [{ id: "code-framework", title: c.mp.titulo, quantity: 1, unit_price: c.mp.monto, currency_id: "ARS" },
-        ...extras.map(id => ({ id, title: EXTRAS[id].nombre, quantity: 1, unit_price: EXTRAS[id].usd * c.mp.arsPorUsd, currency_id: "ARS" }))],
+        ...extras.map(id => ({ id, title: EXTRAS[id].nombre, quantity: 1, unit_price: usdConKit(id) * c.mp.arsPorUsd, currency_id: "ARS" }))],
       back_urls: { success: c.gracias, pending: c.gracias, failure: `${c.sitio}/kit-construi-con-ia/#oferta` },
       auto_return: "approved",
       notification_url: `${c.sitio}/api/mp-webhook`,

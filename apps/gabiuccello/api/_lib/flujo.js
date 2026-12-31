@@ -3,7 +3,7 @@ import { cfg, log } from "./config.js";
 import { store } from "./store.js";
 import { sesionStripe, preciosSesionStripe, pagoMp, usuarioGithub, repoGithub, generarCopia, marcarPlantilla, invitarGithub, enviarMail, cancelarMail } from "./servicios.js";
 import { armarMail } from "./mails.js";
-import { EXTRAS, PACKS, activos, esPack, leerExtras } from "./catalogo.js";
+import { EXTRAS, PACKS, activos, esPack, leerExtras, usdConKit } from "./catalogo.js";
 
 const H = 3600e3;
 export const RE_SESION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -85,7 +85,7 @@ export function clasificarStripe(s) {
 export function clasificarMp(p) {
   const c = cfg().mp;
   const extras = leerExtras(String(p.external_reference || "").split(".e-")[1]);
-  const minimo = c.monto + extras.reduce((t, id) => t + EXTRAS[id].usd * c.arsPorUsd, 0);
+  const minimo = c.monto + extras.reduce((t, id) => t + usdConKit(id) * c.arsPorUsd, 0);
   if (!RE_REF_MP.test(p.external_reference || "")) return { estado: "otro_producto" };
   if (p.currency_id !== "ARS" || Number(p.transaction_amount) < minimo) return { estado: "monto_invalido" };
   if (p.status === "pending" || p.status === "in_process" || p.status === "authorized") return { estado: "pendiente" };

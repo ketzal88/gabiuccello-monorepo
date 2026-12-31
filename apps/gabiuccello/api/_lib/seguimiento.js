@@ -29,6 +29,7 @@ const PASOS = [
   { tipo: "dia7", dia: 7, si: p => p.github_usuario },
   { tipo: "packs", dia: 14, si: p => p.github_usuario && packsQueFaltan(p).length },
   { tipo: "resena", dia: 21, si: p => p.github_usuario },
+  { tipo: "black", dia: 30, si: p => p.github_usuario && packsQueFaltan(p).length }, // antes que otra_sesion: esa sale 3 días después
   { tipo: "otra_sesion", dia: 30, si: p => p.github_usuario && p.sesion },
   { tipo: "siguiente", dia: 45, si: p => p.github_usuario },
 ];

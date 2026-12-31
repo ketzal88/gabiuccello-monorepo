@@ -7,7 +7,7 @@ import { iniciarMock, envDePrueba } from "./mock-servicios.mjs";
 import { iniciarSitio } from "./servidor-local.mjs";
 import { _resetMemoria, store } from "../api/_lib/store.js";
 import { correrSeguimiento, esHabil } from "../api/_lib/seguimiento.js";
-import { linkBaja, ofertaSesionCliente } from "../api/_lib/mails.js";
+import { linkBaja, ofertaBlack, ofertaSesionCliente } from "../api/_lib/mails.js";
 
 const DIA = 86400e3;
 const COMPRA = Date.parse("2027-01-04T15:00:00Z"); // lunes
@@ -19,7 +19,7 @@ after(async () => { await sitio.cerrar(); await mock.cerrar(); });
 beforeEach(() => {
   _resetMemoria(); mock.st.mails.length = 0; mock.st.idem.clear();
   process.env.EXTRAS_ACTIVOS = "sesion,marketing,cerebro,ecommerce";
-  process.env.CRON_SECRET = "cron_test"; process.env.CLIENTE_CODIGO = ""; process.env.CLIENTE_BENEFICIO = "";
+  process.env.CRON_SECRET = "cron_test";
 });
 
 const compra = async (campos = {}) => {
@@ -47,13 +47,14 @@ const limpio = () => { for (const m of mock.st.mails) assert.doesNotMatch(m.text
 test("Recorrido completo de quien compró solo el kit: un mail por fecha, en días hábiles", async () => {
   await compra();
   const s = await correrHasta(59);
-  assert.deepEqual(s.map(x => x[1]), ["Una semana con el kit", "Los packs que le faltan a tu kit", "¿Qué armaste con el kit?", "Una idea para tu próximo proyecto"]);
-  assert.deepEqual(s.map(x => x[0]), [7, 14, 21, 45]);
+  assert.deepEqual(s.map(x => x[1]), ["Una semana con el kit", "Los packs que le faltan a tu kit", "¿Qué armaste con el kit?", "Tu Black del mes: 33% menos hasta el 6/2", "Una idea para tu próximo proyecto"]);
+  assert.deepEqual(s.map(x => x[0]), [7, 14, 21, 30, 45]);
   for (const [d] of s) assert.ok(esHabil(dia(d)));
   assert.match(mock.st.mails[0].text, /te queda en USD 50 hasta el 18\/1, con este link: \S+\/api\/sesion-cliente\?c=/);
   assert.match(mock.st.mails[1].text, /Marketing[\s\S]*Segundo cerebro[\s\S]*Ecommerce/);
   for (const m of mock.st.mails) { assert.match(m.text, /\/api\/baja\?c=/); assert.match(m.headers["List-Unsubscribe"], /^<https:.*\/api\/baja/); }
-  assert.doesNotMatch(mock.st.mails[3].text, /con el código/);
+  assert.match(mock.st.mails[3].text, /Pack de Marketing: USD 6 en vez de USD 9[\s\S]*\/api\/black\?c=/);
+  assert.doesNotMatch(mock.st.mails[4].text, /USD|con el código/);
   limpio();
 });
 
@@ -101,14 +102,45 @@ test("Días no hábiles: no sale nada", async () => {
   assert.equal(mock.st.mails.length, 0);
 });
 
-test("Código de cliente: aparece solo si está cargado y si le falta algún pack", async () => {
-  process.env.CLIENTE_CODIGO = "CLIENTE"; process.env.CLIENTE_BENEFICIO = "20% de descuento";
-  await compra();
-  await compra({ email: "otra@ejemplo.test", packs: ["marketing", "cerebro", "ecommerce"] });
-  await correrSeguimiento(dia(45));
-  const texto = m => mock.st.mails.find(x => x.to === m).text;
-  assert.match(texto("comprador@ejemplo.test"), /20% de descuento en los packs que te faltan con el código CLIENTE/);
-  assert.doesNotMatch(texto("otra@ejemplo.test"), /CLIENTE/);
+test("Con sesión y packs pendientes: primero el Black y la otra sesión unos días después", async () => {
+  await compra({ sesion: true, packs: ["marketing", "cerebro"] });
+  const s = await correrHasta(44);
+  assert.deepEqual(s.slice(-2).map(x => x[1]), ["Tu Black del mes: 33% menos hasta el 6/2", "¿Seguimos con tu proyecto?"]);
+  const black = mock.st.mails.at(-2).text;
+  assert.match(black, /el único pack que te falta/);
+  assert.doesNotMatch(black, /Marketing|Segundo cerebro/);
+  limpio();
+});
+
+test("Black del mes: cobra el precio rebajado, entrega el pack y no lo vende dos veces", async () => {
+  const rec = await compra(), ir = u => { const x = new URL(u); return fetch(sitio.url + x.pathname + x.search, { redirect: "manual" }); };
+  const o = ofertaBlack(rec, "marketing");
+  assert.equal((await ir(o.url)).status, 303);
+  const f = mock.st.checkouts.at(-1);
+  assert.equal(f["line_items[0][price_data][unit_amount]"], "600");
+  assert.equal(f.customer_email, rec.email);
+  assert.equal(f.allow_promotion_codes, undefined);
+  const s = Object.assign(mock.st.sesiones.get(f.id), { status: "complete", payment_status: "paid", customer_details: { email: rec.email } });
+  const payload = JSON.stringify({ id: "evt_b", object: "event", type: "checkout.session.completed", data: { object: s } });
+  const firma = new Stripe("sk_test_mock").webhooks.generateTestHeaderString({ payload, secret: "whsec_test_mock" });
+  assert.equal((await fetch(`${sitio.url}/api/stripe-webhook`, { method: "POST", headers: { "Stripe-Signature": firma }, body: payload })).status, 200);
+  const nuevo = await store().get(`stripe:${s.id}`);
+  assert.deepEqual([nuevo.producto, nuevo.packs, nuevo.monto], ["pack", ["marketing"], 6]);
+  const otra = await ir(o.url);
+  assert.equal(otra.status, 200);
+  assert.match(await otra.text(), /Ya tenés este pack/);
+});
+
+test("Black del mes: vencido, con otro pack o con el link tocado no cobra", async () => {
+  const rec = await compra(), antes = mock.st.checkouts.length;
+  const ir = u => { const x = new URL(u); return fetch(sitio.url + x.pathname + x.search, { redirect: "manual" }); };
+  const viejo = ofertaBlack(rec, "marketing", Date.now() - 5 * DIA).url;
+  const r = await ir(viejo);
+  assert.equal(r.status, 410);
+  assert.match(await r.text(), /a USD 9 desde/);
+  assert.equal((await ir(viejo.replace(/v=\d/, "v=9"))).status, 400);
+  assert.equal((await ir(ofertaBlack(rec, "marketing").url.replace("p=marketing", "p=ecommerce"))).status, 400);
+  assert.equal(mock.st.checkouts.length, antes);
 });
 
 test("Baja: abrir el link no alcanza, el botón sí, y después no sale nada", async () => {
