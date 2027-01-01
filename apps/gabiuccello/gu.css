@@ -103,6 +103,10 @@ h4{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 @keyframes float{50%{transform:translateY(-8px)}}
 
 /* marquee */
+.prensa{display:block;width:fit-content;margin:34px auto 0;text-align:center;color:var(--mute);font-size:14px;text-decoration:none}
+.prensa img{display:block;width:230px;height:auto;margin:0 auto 10px}
+.prensa span{text-decoration:underline;text-underline-offset:3px}
+.prensa:hover{color:var(--accent)}
 .logos{padding:10px 0 30px}
 .logos+section{padding-top:90px}
 .logos p{text-align:center;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:22px}

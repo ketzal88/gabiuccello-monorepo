@@ -334,3 +334,6 @@ LANDING = [
     ("1 x Bebida", "1 x Drink"),
     ("Publicado y andando ✓", "Published and running ✓"),
 ]
+
+# Nota en USA News (2027-01-01)
+LANDING += [("Leer la nota (en inglés)", "Read the article")]
