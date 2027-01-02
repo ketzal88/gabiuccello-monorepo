@@ -27,9 +27,9 @@
 
   function grupo() {
     var r = ruta.replace(/^\/en(?=\/|$)/, "");
-    var m = /^\/(kit-construi-con-ia|kit|blog|herramientas|tools|framework|agentes|consultoria|consulting|curso|course|propuestas|materia|taller-ia|links)(?=[\/.]|$)/.exec(r);
+    var m = /^\/(kit-construi-con-ia|kit|blog|herramientas|tools|framework|agentes|consultoria|consulting|curso|course|propuestas|materia|taller-ia|links|aprender-claude-code)(?=[\/.]|$)/.exec(r);
     if (!m) return "home";
-    return { "kit-construi-con-ia": "framework", kit: "framework", tools: "herramientas", consulting: "consultoria", course: "curso" }[m[1]] || m[1];
+    return { "kit-construi-con-ia": "framework", kit: "framework", tools: "herramientas", consulting: "consultoria", course: "curso", "aprender-claude-code": "framework" }[m[1]] || m[1];
   }
 
   window.dataLayer = window.dataLayer || [];

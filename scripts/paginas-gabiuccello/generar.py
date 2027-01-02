@@ -143,6 +143,12 @@ def pagina(p):
 </html>
 """
 
+# En espera: falta que Gabriel confirme si da capacitación a equipos. Para publicarla, vaciar EN_ESPERA
+# y sumar el enlace a mano en consultoria.html (el bloque de enlaces ya va a estar puesto).
+EN_ESPERA = {"consultoria/capacitacion-ia-empresas"}
+if PUB:
+    PAGINAS = [dict(p, faq=[f for f in p["faq"] if not any(e in f[1] for e in EN_ESPERA)]) for p in PAGINAS if p["ruta"] not in EN_ESPERA]
+
 # ---- controles ----
 for p in PAGINAS:
     assert len(p["title"]) <= 60, (len(p["title"]), p["title"]); assert 120 <= len(p["desc"]) <= 155, (len(p["desc"]), p["desc"])
@@ -166,7 +172,7 @@ escribir(APP / "sitemap.xml", sm); escribir(APP / "llms.txt", ll)
 c = leer(APP / "consultoria.html")
 if "/consultoria/ecommerce/" not in c:
     ancla = '    <div class="notfor rv">'; assert c.count(ancla) == 1
-    c = c.replace(ancla, '    <p class="lead center rv">Si tu tema es puntual, mirá la <a class="tlink" href="/consultoria/ecommerce/">consultoría de ecommerce</a>, la <a class="tlink" href="/consultoria/ia-para-pymes/">consultoría de IA para pymes</a> o la <a class="tlink" href="/consultoria/capacitacion-ia-empresas/">capacitación en IA para empresas</a>.</p>\n' + ancla)
+    c = c.replace(ancla, '    <p class="lead center rv">Si tu tema es puntual, mirá la <a class="tlink" href="/consultoria/ecommerce/">consultoría de ecommerce</a> o la <a class="tlink" href="/consultoria/ia-para-pymes/">consultoría de IA para pymes</a>.</p>\n' + ancla)
     escribir(APP / "consultoria.html", c)
 g = leer(APP / "ga.js")
 if "aprender-claude-code" not in g:

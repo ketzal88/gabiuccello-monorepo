@@ -9,6 +9,12 @@
 - [Kit Construí con IA](https://www.gabiuccello.com/kit-construi-con-ia/): kit de vibe coding con las reglas y los controles ya armados para construir apps, webs y automatizaciones con Claude o ChatGPT (Codex) sin saber programar. USD 50, pago único, instalación autónoma con guía paso a paso. Incluye skills de venta y de diseño, y un modo noche para que el proyecto avance mientras la persona duerme (con la compu prendida y el límite de su propio plan). Opcional, a USD 5 cada uno si se suman al comprar el kit (USD 9 después): Pack de Marketing (30 skills más), Segundo cerebro con Obsidian (una carpeta de notas que la IA lee antes de contestar) y Pack de Ecommerce (12 skills en español para manejar una tienda online); a USD 9 con el kit (USD 15 después), Fábrica de videos virales (graba la persona a cámara y la IA edita el video en su compu: corta silencios y suma subtítulos, títulos y sonidos; requiere Windows 10 u 11); sesión 1:1 de 1 hora por USD 50 más al comprarlo junto (USD 100 en total) o USD 150 suelta. Requiere Claude Pro o superior, o un plan de ChatGPT que incluya Codex.
 - [7 Pasos para cambiar tu vida](https://libro.gabiuccello.com/venta): libro de Gabi Uccello con un sistema de 7 pasos para aplicar en 180 días. Libro (PDF + ePub + lectura en la webapp) USD 12,99; libro + app de tracking de hábitos USD 19,99. Pago único, acceso de por vida.
 
+## Servicios y guías en español
+
+- [Consultoría de ecommerce](https://www.gabiuccello.com/consultoria/ecommerce/): sesión 1:1 de 60 minutos por USD 400 para dueños de tiendas online de Argentina, con Gabi Uccello, consultor de ecommerce en Buenos Aires. Diagnóstico de tienda, anuncios y mails, plan de 3 a 5 acciones, grabación y resumen escrito.
+- [Consultoría de IA para pymes](https://www.gabiuccello.com/consultoria/ia-para-pymes/): sesión 1:1 de 60 minutos por USD 400 para pymes de Argentina, con Gabi Uccello, consultor de inteligencia artificial en Buenos Aires. Qué tareas automatizar primero, con qué herramienta y qué dejar en manos de una persona.
+- [Aprender Claude Code](https://www.gabiuccello.com/aprender-claude-code/): cómo aprender Claude Code en español sin saber programar, con Gabi Uccello: qué hace falta, qué practicar la primera semana y opciones con precio (guías gratis, kit de USD 50, kit con sesión 1:1 por USD 100).
+
 ## Blog
 
 - [Blog](https://www.gabiuccello.com/blog/): procesos reales de construir software con Claude, operar una agencia de marketing con IA y armar una tienda online desde cero.
